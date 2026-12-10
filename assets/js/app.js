@@ -52,7 +52,7 @@
   }
   function copy(text, msg) {
     if (!text) { toast('Nada para copiar ainda.'); return Promise.resolve(false); }
-    var done = function () { toast(msg || 'Copiado!'); track('copy'); return true; };
+    var done = function () { toast(msg || 'Copiado!'); track('copiar'); return true; };
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).then(done, function () { return fallback(); });
     }
@@ -74,11 +74,30 @@
     var a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    track('download');
+    track('baixar', (name.split('.').pop() || '').toLowerCase());
   }
-  function track(action, label) {
-    try { if (window.gtag) window.gtag('event', action, { event_category: 'ferramenta', event_label: label || location.pathname }); } catch (e) {}
+  // Eventos do Google Analytics: cada uso leva a ferramenta da página e o resultado
+  var PG = window.UD_PAGE || {};
+  function track(action, label, extra) {
+    try {
+      if (!window.gtag) return;
+      var p = { ferramenta: PG.ferramenta || '(nenhuma)', grupo_pagina: PG.grupo || '' };
+      if (label) p.resultado = String(label);
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag('event', action, p);
+    } catch (e) {}
   }
+  // Clique que leva a uma ferramenta: de onde veio (menu, início, post, rodapé...)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !PG.ferramentas) return;
+    var path = (a.getAttribute('href') || '').split(/[?#]/)[0].replace(/\/$/, '');
+    var id = PG.ferramentas[path];
+    if (!id) return;
+    var origem = a.closest('header') ? 'menu' : a.closest('footer') ? 'rodape' : a.closest('article.article') ? 'post' : (PG.grupo || 'pagina');
+    track('abrir_ferramenta', null, { ferramenta: id, origem: origem });
+  });
+  if (PG.grupo === 'erro_404') setTimeout(function () { track('pagina_nao_encontrada', location.pathname + location.search); }, 0);
   // números aleatórios criptograficamente seguros
   function randInt(max) {
     if (window.crypto && crypto.getRandomValues) {

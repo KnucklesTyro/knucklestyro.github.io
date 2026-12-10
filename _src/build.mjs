@@ -97,6 +97,15 @@ const dataLonga = iso => { const [y, m, d] = iso.split('-').map(Number); return 
 const minutos = html => Math.max(2, Math.round(strip(html).split(' ').length / 200));
 
 // ---------------------------------------------------------------- layout
+// Analytics: grupo de conteúdo + ferramenta da página (relatórios por tipo de página)
+function gaPage(p) {
+  p = String(p || '').replace(/^\/+|\/+$/g, '');
+  const t = TOOLS.find(x => x.path === p);
+  const grupo = !p ? 'inicio' : p === '404' ? 'erro_404' : t ? 'ferramenta' : p === 'blog' ? 'blog_lista' : p.startsWith('blog/') ? 'blog_post' : 'institucional';
+  const info = { grupo, ferramenta: t ? t.id : '(nenhuma)', ferramentas: Object.fromEntries(TOOLS.map(x => ['/' + x.path, x.id])) };
+  return `window.UD_PAGE=${JSON.stringify(info)};`;
+}
+
 function head(o) {
   const title = o.fullTitle || `${o.title} | ${NAME}`;
   const img = o.image ? (o.image.startsWith('http') ? o.image : SITE + o.image) : `${SITE}/assets/img/og.png`;
@@ -131,7 +140,7 @@ ${o.published ? `<meta property="article:published_time" content="${o.published}
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
 ${GA ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>` : ''}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${gaPage(o.path)}gtag('config','${GA}',{content_group:UD_PAGE.grupo,ferramenta:UD_PAGE.ferramenta});</script>` : ''}
 ${ADSENSE ? `<meta name="google-adsense-account" content="${ADSENSE}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>` : ''}
 ${o.ads && CONFIG.monetag ? partial('monetag.html') : ''}
