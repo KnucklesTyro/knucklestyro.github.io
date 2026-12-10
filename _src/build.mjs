@@ -503,6 +503,7 @@ out.set('feed.xml', rss());
 out.set('llms.txt', llms());
 out.set('robots.txt', ROBOTS);
 // ads.txt: autoriza o Google a vender anúncios do site (exigido pelo AdSense)
+if (CONFIG.indexNowKey) out.set(`${CONFIG.indexNowKey}.txt`, CONFIG.indexNowKey);
 if (ADSENSE) out.set('ads.txt', `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 out.set('manifest.webmanifest', MANIFEST);
 

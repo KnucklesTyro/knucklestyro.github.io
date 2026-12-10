@@ -1,0 +1,27 @@
+# Quando um push muda páginas do site, avisa Bing/Yandex (IndexNow) para rastrearem logo.
+# (Os posts agendados avisam pelo workflow "Publicar posts agendados".)
+name: Avisar buscadores
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Esperar o GitHub Pages publicar
+        run: sleep 120
+      - name: Enviar páginas alteradas
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE=HEAD~1; fi
+          node _src/indexnow.mjs "$BEFORE"

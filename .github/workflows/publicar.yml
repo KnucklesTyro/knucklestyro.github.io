@@ -37,3 +37,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Avisar buscadores (IndexNow)
+        if: steps.commit.outputs.mudou == '1'
+        run: |
+          sleep 120   # espera o GitHub Pages publicar
+          node _src/indexnow.mjs HEAD~1 || true
