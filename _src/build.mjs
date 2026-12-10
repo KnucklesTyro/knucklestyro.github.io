@@ -12,7 +12,10 @@ const SRC = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SRC, '..');
 const SITE = 'https://utilidigital.com.br';
 const NAME = 'UtiliDigital';
-const GA = 'G-ENPY20Q61N';
+const CONFIG = JSON.parse(fs.readFileSync(path.join(SRC, 'config.json'), 'utf8'));
+const GA = CONFIG.googleAnalytics;
+// AdSense: "ca-pub-1234567890123456" (aceita também "pub-..."); vazio = desligado
+const ADSENSE = CONFIG.adsenseClient ? 'ca-pub-' + String(CONFIG.adsenseClient).replace(/^(ca-)?pub-/, '').trim() : '';
 const CHECK = process.argv.includes('--check');
 const TODAY = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 
@@ -127,9 +130,11 @@ ${o.published ? `<meta property="article:published_time" content="${o.published}
 <link rel="alternate" type="application/rss+xml" title="Blog ${NAME}" href="/feed.xml">
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${VERSION}">
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>
-${o.ads ? partial('monetag.html') : ''}
+${GA ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA}');</script>` : ''}
+${ADSENSE ? `<meta name="google-adsense-account" content="${ADSENSE}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>` : ''}
+${o.ads && CONFIG.monetag ? partial('monetag.html') : ''}
 ${ld}
 </head>`;
 }
@@ -320,7 +325,7 @@ ${live.length ? `<section class="section"><div class="wrap">
   <div class="posts">${live.map(postCard).join('')}</div>
 </div></section>` : ''}
 <section class="section"><div class="wrap" style="max-width:860px">${faq.length ? faqHtml(faq) : ''}
-  <div class="ad-slot">${partial('adsterra.html')}</div>
+  ${CONFIG.adsterra ? `<div class="ad-slot">${partial('adsterra.html')}</div>` : ''}
 </div></section>`;
   return page({ ...o, ld, ads: false, fullTitle: o.fullTitle }, main);
 }
@@ -488,6 +493,8 @@ out.set('sitemap.xml', sitemap(PAGES));
 out.set('feed.xml', rss());
 out.set('llms.txt', llms());
 out.set('robots.txt', ROBOTS);
+// ads.txt: autoriza o Google a vender anúncios do site (exigido pelo AdSense)
+if (ADSENSE) out.set('ads.txt', `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 out.set('manifest.webmanifest', MANIFEST);
 
 // checagem de links internos

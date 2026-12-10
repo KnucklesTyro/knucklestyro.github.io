@@ -18,5 +18,10 @@ node _src/serve.mjs      # abre em http://localhost:8080 para conferir
 ## Nova ferramenta
 Adicione no catálogo `TOOLS` em `_src/build.mjs` (aparece na home, no menu, no rodapé e no llms.txt), crie a página em `_src/pages/` e o script em `assets/js/`.
 
-## Anúncios
-Os códigos ficam em `_src/partials/` (Monetag em todas as páginas menos a home; Adsterra na home). Para desligar numa página, use `"ads": false` nos metadados dela.
+## Analytics e anúncios
+Tudo em `_src/config.json`:
+- `googleAnalytics`: ID do GA4 (`G-...`).
+- `adsenseClient`: cole o ID de editor do AdSense (`pub-...` ou `ca-pub-...`). O build coloca o código do AdSense e a meta de verificação em todas as páginas e cria o `ads.txt`. Vazio = desligado.
+- `monetag` / `adsterra`: `true` ou `false` para ligar/desligar cada rede.
+
+Depois de mudar, `node _src/build.mjs`, commit e push. Os códigos das redes ficam em `_src/partials/`. Para tirar anúncios de uma página específica, use `"ads": false` nos metadados dela.
