@@ -66,15 +66,15 @@ export const CATS = [
   { id: 'sec', name: 'Segurança, desenvolvimento e extras' },
 ];
 export const TOOLS = [
-  { id: 'cpf-cnpj', path: 'consulta-cpf-cnpj', cat: 'docs', icon: 'idcard', name: 'Validador e Gerador de CPF e CNPJ', short: 'CPF e CNPJ', desc: 'Valide e gere CPF e CNPJ válidos para testes — já com o novo CNPJ alfanumérico.', keys: 'cpf cnpj validar gerar documento receita alfanumerico teste' },
-  { id: 'cnpj', path: 'consulta-cnpj', cat: 'docs', icon: 'building', name: 'Consulta CNPJ grátis', short: 'Consulta CNPJ', desc: 'Razão social, situação na Receita, endereço, atividade e sócios de qualquer empresa.', keys: 'cnpj empresa receita razao social situacao cadastral socios loja confiavel', isNew: true },
-  { id: 'cep', path: 'consulta-cep', cat: 'docs', icon: 'pin', name: 'Consulta CEP', short: 'Consulta CEP', desc: 'Descubra o endereço de um CEP ou o CEP de uma rua, com DDD e código IBGE.', keys: 'cep endereco rua correios logradouro bairro', isNew: true },
-  { id: 'qrcode', path: 'gerador-qrcode', cat: 'qr', icon: 'qr', name: 'Gerador de QR Code', short: 'QR Code', desc: 'QR Code personalizado com suas cores e logo. Baixe em PNG de alta resolução ou SVG.', keys: 'qr code qrcode gerar logo link url' },
-  { id: 'pix', path: 'qrcode-pix', cat: 'qr', icon: 'pix', name: 'Gerador de PIX Copia e Cola e QR Code', short: 'QR Code PIX', desc: 'Crie o código PIX copia e cola e o QR Code oficial, com ou sem valor.', keys: 'pix qr code copia e cola cobranca pagamento chave br code' },
-  { id: 'whatsapp', path: 'qrcode-whatsapp', cat: 'qr', icon: 'chat', name: 'Link e QR Code para WhatsApp', short: 'QR Code WhatsApp', desc: 'Link wa.me com mensagem pronta e QR Code para clientes iniciarem a conversa.', keys: 'whatsapp wa.me link qr code mensagem atendimento' },
-  { id: 'senhas', path: 'gerador-senhas', cat: 'sec', icon: 'key', name: 'Gerador de Senhas Seguras', short: 'Gerador de senhas', desc: 'Senhas fortes e aleatórias com medidor de força. Geradas no seu aparelho.', keys: 'senha password segura forte gerar aleatoria' },
-  { id: 'base64', path: 'upload-base64', cat: 'sec', icon: 'code', name: 'Conversor Base64', short: 'Base64', desc: 'Arquivo ou texto para Base64 e de volta — sem enviar nada para servidores.', keys: 'base64 converter arquivo texto decodificar codificar imagem' },
-  { id: 'rpg', path: 'calculoDano', cat: 'sec', icon: 'dice', name: 'Calculadora de Atributos de RPG', short: 'Atributos de RPG', desc: 'Calcule vida, energia, defesa e dano da sua ficha de RPG de mesa.', keys: 'rpg atributos dano ficha mesa d20' },
+  { id: 'cpf-cnpj', menu: 'Valide e gere para testes', path: 'consulta-cpf-cnpj', cat: 'docs', icon: 'idcard', name: 'Validador e Gerador de CPF e CNPJ', short: 'CPF e CNPJ', desc: 'Valide e gere CPF e CNPJ válidos para testes — já com o novo CNPJ alfanumérico.', keys: 'cpf cnpj validar gerar documento receita alfanumerico teste' },
+  { id: 'cnpj', menu: 'Situação, endereço e sócios', path: 'consulta-cnpj', cat: 'docs', icon: 'building', name: 'Consulta CNPJ grátis', short: 'Consulta CNPJ', desc: 'Razão social, situação na Receita, endereço, atividade e sócios de qualquer empresa.', keys: 'cnpj empresa receita razao social situacao cadastral socios loja confiavel', isNew: true },
+  { id: 'cep', menu: 'Endereço, DDD e código IBGE', path: 'consulta-cep', cat: 'docs', icon: 'pin', name: 'Consulta CEP', short: 'Consulta CEP', desc: 'Descubra o endereço de um CEP ou o CEP de uma rua, com DDD e código IBGE.', keys: 'cep endereco rua correios logradouro bairro', isNew: true },
+  { id: 'qrcode', menu: 'Com suas cores e logo', path: 'gerador-qrcode', cat: 'qr', icon: 'qr', name: 'Gerador de QR Code', short: 'QR Code', desc: 'QR Code personalizado com suas cores e logo. Baixe em PNG de alta resolução ou SVG.', keys: 'qr code qrcode gerar logo link url' },
+  { id: 'pix', menu: 'Copia e cola e QR oficial', path: 'qrcode-pix', cat: 'qr', icon: 'pix', name: 'Gerador de PIX Copia e Cola e QR Code', short: 'QR Code PIX', desc: 'Crie o código PIX copia e cola e o QR Code oficial, com ou sem valor.', keys: 'pix qr code copia e cola cobranca pagamento chave br code' },
+  { id: 'whatsapp', menu: 'Link com mensagem pronta', path: 'qrcode-whatsapp', cat: 'qr', icon: 'chat', name: 'Link e QR Code para WhatsApp', short: 'QR Code WhatsApp', desc: 'Link wa.me com mensagem pronta e QR Code para clientes iniciarem a conversa.', keys: 'whatsapp wa.me link qr code mensagem atendimento' },
+  { id: 'senhas', menu: 'Fortes e aleatórias', path: 'gerador-senhas', cat: 'sec', icon: 'key', name: 'Gerador de Senhas Seguras', short: 'Gerador de senhas', desc: 'Senhas fortes e aleatórias com medidor de força. Geradas no seu aparelho.', keys: 'senha password segura forte gerar aleatoria' },
+  { id: 'base64', menu: 'Arquivo ou texto, sem upload', path: 'upload-base64', cat: 'sec', icon: 'code', name: 'Conversor Base64', short: 'Base64', desc: 'Arquivo ou texto para Base64 e de volta — sem enviar nada para servidores.', keys: 'base64 converter arquivo texto decodificar codificar imagem' },
+  { id: 'rpg', menu: 'Vida, energia, defesa e dano', path: 'calculoDano', cat: 'sec', icon: 'dice', name: 'Calculadora de Atributos de RPG', short: 'Atributos de RPG', desc: 'Calcule vida, energia, defesa e dano da sua ficha de RPG de mesa.', keys: 'rpg atributos dano ficha mesa d20' },
 ];
 const toolById = Object.fromEntries(TOOLS.map(t => [t.id, t]));
 const url = p => (p ? `/${p}` : '/');
@@ -150,7 +150,7 @@ ${ld}
 
 function header(active) {
   const mega = CATS.map(c => `<div><h4>${c.name}</h4>${TOOLS.filter(t => t.cat === c.id).map(t =>
-    `<a href="${url(t.path)}">${icon(t.icon)}<span>${t.short}${t.isNew ? '<span class="new">NOVO</span>' : ''}<small>${esc(t.desc.split(/[.—]/)[0])}</small></span></a>`).join('')}</div>`).join('');
+    `<a href="${url(t.path)}">${icon(t.icon)}<span>${t.short}${t.isNew ? '<span class="new">NOVO</span>' : ''}<small>${esc(t.menu)}</small></span></a>`).join('')}</div>`).join('');
   const cur = p => (active === p ? ' aria-current="page"' : '');
   return `<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
