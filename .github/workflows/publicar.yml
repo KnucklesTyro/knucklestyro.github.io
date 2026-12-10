@@ -1,0 +1,39 @@
+# Publica sozinho os posts agendados (data futura em _src/posts) e atualiza sitemap/feed.
+# Roda todo dia às 06:00 de Brasília e também pode ser disparado à mão na aba Actions.
+name: Publicar posts agendados
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar site
+        run: node _src/build.mjs
+      - name: Commit se algo mudou
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "UtiliDigital Bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Publica posts agendados ($(TZ=America/Sao_Paulo date +%F))"
+            git push
+            echo "mudou=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pedir novo deploy do GitHub Pages
+        if: steps.commit.outputs.mudou == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

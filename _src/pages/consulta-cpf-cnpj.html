@@ -1,0 +1,81 @@
+---
+{
+ "path": "consulta-cpf-cnpj",
+ "tool": "cpf-cnpj",
+ "title": "Validador e Gerador de CPF e CNPJ Online (com CNPJ alfanumérico)",
+ "h1": "Validador e gerador de CPF e CNPJ",
+ "description": "Valide CPF e CNPJ na hora e gere números válidos para testes, com ou sem pontuação, em lote. Já suporta o novo CNPJ alfanumérico da Receita Federal. Grátis.",
+ "lead": "Confira se um CPF ou CNPJ é válido pelo cálculo oficial dos dígitos verificadores, ou gere números válidos para testar sistemas — inclusive no novo formato alfanumérico.",
+ "scripts": ["/assets/js/documentos.js"],
+ "related": ["cnpj", "cep", "pix", "senhas"],
+ "relatedPosts": ["blog/set25/post-cpf-cnpj", "blog/dez26/como-saber-se-loja-online-e-confiavel"],
+ "faq": [
+  {"q": "Como saber se um CPF é válido?", "a": "Digite o número no validador acima. Ele refaz o cálculo dos dois dígitos verificadores (os dois últimos números) com a regra da Receita Federal. Se o cálculo bater, o CPF é <strong>válido no formato</strong> — o que não significa que ele esteja ativo ou pertença a alguém."},
+  {"q": "Validar um CPF mostra o nome do dono?", "a": "Não. Nenhuma ferramenta pública séria mostra o nome a partir do CPF, porque isso é dado pessoal protegido pela LGPD. A situação cadastral oficial só pode ser consultada no site da Receita Federal, informando também a data de nascimento."},
+  {"q": "O que é o CNPJ alfanumérico?", "a": "É o novo formato definido pela Receita Federal (Instrução Normativa RFB nº 2.229/2024): os 12 primeiros caracteres podem ter letras e números, e os 2 últimos continuam sendo dígitos verificadores numéricos. Os CNPJs que já existem não mudam. O validador acima aceita os dois formatos."},
+  {"q": "Posso usar um CPF gerado para me cadastrar em sites?", "a": "Não. Os números gerados servem só para testes de software, treinamentos e exemplos. Usá-los para se passar por outra pessoa ou fraudar cadastros é crime."},
+  {"q": "O que significa a região fiscal do CPF?", "a": "O nono dígito do CPF indica o estado (região fiscal) onde ele foi emitido. Por exemplo, 8 é São Paulo e 7 é Rio de Janeiro ou Espírito Santo. Mostramos essa informação quando o CPF é válido."}
+ ]
+}
+---
+<section class="panel">
+  <div class="panel-head">
+    <div class="seg" role="tablist" aria-label="Tipo de documento">
+      <button type="button" role="tab" data-doc-tab="cpf" aria-selected="true">CPF</button>
+      <button type="button" role="tab" data-doc-tab="cnpj" aria-selected="false">CNPJ</button>
+    </div>
+    <span class="hint">Cálculo oficial da Receita Federal</span>
+  </div>
+
+  <div id="painel-cpf">
+    <form id="cpf-form" novalidate>
+      <div class="field"><label for="cpf-input">Validar CPF</label>
+        <div class="input-group"><input class="input mono" id="cpf-input" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+          <button class="btn" type="submit">Validar</button></div></div>
+    </form>
+    <div class="result" id="cpf-result" role="status"></div>
+    <hr class="divider">
+    <div class="label" style="margin-bottom:10px">Gerar CPF para testes</div>
+    <div class="btn-row">
+      <label class="check"><input type="checkbox" id="cpf-pontuacao" checked> Com pontuação</label>
+      <label class="hint" for="cpf-qtd">Quantidade</label>
+      <select class="input" id="cpf-qtd" style="width:auto"><option>1</option><option>5</option><option>10</option><option>20</option><option>50</option></select>
+      <button class="btn" type="button" id="cpf-gerar">Gerar CPF</button>
+    </div>
+    <div id="cpf-gerados"></div>
+  </div>
+
+  <div id="painel-cnpj" hidden>
+    <form id="cnpj-form" novalidate>
+      <div class="field"><label for="cnpj-input">Validar CNPJ <span class="hint">(numérico ou alfanumérico)</span></label>
+        <div class="input-group"><input class="input mono" id="cnpj-input" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" autocapitalize="characters">
+          <button class="btn" type="submit">Validar</button></div></div>
+    </form>
+    <div class="result" id="cnpj-result" role="status"></div>
+    <hr class="divider">
+    <div class="label" style="margin-bottom:10px">Gerar CNPJ para testes</div>
+    <div class="btn-row">
+      <label class="check"><input type="checkbox" id="cnpj-pontuacao" checked> Com pontuação</label>
+      <label class="check"><input type="checkbox" id="cnpj-alfa"> Alfanumérico (novo)</label>
+      <label class="hint" for="cnpj-qtd">Quantidade</label>
+      <select class="input" id="cnpj-qtd" style="width:auto"><option>1</option><option>5</option><option>10</option><option>20</option><option>50</option></select>
+      <button class="btn" type="button" id="cnpj-gerar">Gerar CNPJ</button>
+    </div>
+    <div id="cnpj-gerados"></div>
+  </div>
+</section>
+<div class="callout"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Quer ver <strong>os dados de uma empresa</strong> (razão social, situação, endereço e sócios)? Use a <a href="/consulta-cnpj">Consulta CNPJ grátis</a>.</p></div>
+<!-- conteudo -->
+<h2>Como funciona a validação de CPF e CNPJ</h2>
+<p>Todo CPF tem 11 dígitos e todo CNPJ tem 14 caracteres. Os <strong>dois últimos são dígitos verificadores</strong>: eles são calculados a partir dos anteriores com uma conta de módulo 11 definida pela Receita Federal. Se alguém digita um número errado, a conta não fecha e o documento é recusado. É isso que o nosso validador faz, em milissegundos e sem enviar nada para a internet.</p>
+<h3>Passo a passo</h3>
+<ol>
+  <li>Escolha <strong>CPF</strong> ou <strong>CNPJ</strong> no topo da ferramenta.</li>
+  <li>Digite ou cole o número — a máscara é aplicada sozinha, com ou sem pontos.</li>
+  <li>Clique em <strong>Validar</strong>. Você vê na hora se o número é válido e, no CPF, a região fiscal de emissão.</li>
+  <li>Para testes, use <strong>Gerar</strong>: escolha a quantidade (até 50) e copie um a um ou todos de uma vez.</li>
+</ol>
+<h3>Para que serve um gerador de CPF e CNPJ?</h3>
+<p>Desenvolvedores e equipes de QA precisam de números que passem na validação para testar formulários, APIs e bancos de dados sem usar dados de pessoas reais — o que também ajuda a cumprir a LGPD. Os números gerados aqui são aleatórios, criados com o gerador criptográfico do navegador, e <strong>não pertencem a ninguém</strong>.</p>
+<h3>O novo CNPJ alfanumérico</h3>
+<p>Com o esgotamento das combinações numéricas, a Receita Federal criou o <strong>CNPJ alfanumérico</strong>: a raiz (8 primeiros caracteres) e a ordem do estabelecimento (4 seguintes) podem misturar letras e números, como <code>12.ABC.345/01DE-35</code>. Os dígitos verificadores continuam numéricos e o cálculo usa o valor de cada caractere na tabela ASCII menos 48. Os CNPJs existentes continuam iguais. Se o seu sistema ainda só aceita números, gere exemplos alfanuméricos aqui para testar a adaptação.</p>

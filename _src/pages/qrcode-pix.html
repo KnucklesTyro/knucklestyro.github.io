@@ -1,0 +1,56 @@
+---
+{
+ "path": "qrcode-pix",
+ "tool": "pix",
+ "title": "Gerador de PIX Copia e Cola e QR Code PIX Grátis (com valor)",
+ "h1": "Gerador de PIX copia e cola e QR Code",
+ "description": "Gere o código PIX copia e cola e o QR Code PIX oficial (BR Code do Banco Central) a partir da sua chave, com ou sem valor. Grátis, sem cadastro e sem taxa.",
+ "lead": "Informe sua chave PIX e receba na hora o código copia e cola e o QR Code no padrão oficial do Banco Central — com valor fixo ou livre, pronto para imprimir ou mandar para o cliente.",
+ "scripts": ["/assets/js/vendor/qrcode-generator.min.js", "/assets/js/qr.js", "/assets/js/pix.js"],
+ "bodyAttrs": "data-qr-name=\"qrcode-pix\"",
+ "related": ["whatsapp", "qrcode", "cnpj"],
+ "relatedPosts": ["blog/dez26/golpes-pix-fim-de-ano", "blog/out25/post-qrcode-com-logo"],
+ "faq": [
+  {"q": "Por que não basta colocar a chave PIX num QR Code comum?", "a": "Porque o aplicativo do banco não reconhece. O PIX exige um texto no padrão <strong>BR Code</strong> (EMV), com identificação do recebedor, cidade, moeda e um código de verificação (CRC). Este gerador monta exatamente esse texto — o mesmo que os bancos geram."},
+  {"q": "O dinheiro passa pela UtiliDigital?", "a": "Não. O código só contém os dados da sua chave; o pagamento vai direto do banco de quem paga para a sua conta. Nós não vemos, não intermediamos e não guardamos nada — o código é gerado no seu navegador."},
+  {"q": "Qual a diferença entre PIX com valor e sem valor?", "a": "Com valor, quem paga já vê o total preenchido (bom para cobranças específicas). Sem valor, o QR Code pode ser usado para sempre e a pessoa digita quanto vai pagar (bom para balcão, doações e cartazes)."},
+  {"q": "O QR Code PIX expira?", "a": "Não. É um PIX <strong>estático</strong>, que vale enquanto a chave existir na sua conta. Se você trocar ou excluir a chave, gere um novo código."},
+  {"q": "Preciso preencher nome e cidade exatamente como no banco?", "a": "Não é obrigatório ser idêntico — o banco confirma o nome verdadeiro do titular da chave antes do pagamento. Mas use o seu nome ou o da empresa para o cliente reconhecer na hora. Acentos são removidos automaticamente, como exige o padrão."},
+  {"q": "Como o cliente confere se o PIX é meu mesmo?", "a": "Antes de confirmar, todo app de banco mostra o <strong>nome do recebedor</strong> e parte do documento. Oriente seus clientes a conferir — e faça você mesmo um teste de R$ 0,01 antes de divulgar o QR Code."}
+ ]
+}
+---
+<section class="panel">
+  <form id="pix-form" novalidate>
+    <div class="grid-2">
+      <div class="field"><label for="pix-tipo">Tipo de chave</label>
+        <select class="input" id="pix-tipo"><option value="cpf">CPF ou CNPJ</option><option value="tel">Celular</option><option value="email">E-mail</option><option value="evp">Chave aleatória</option></select></div>
+      <div class="field"><label for="pix-chave">Chave PIX</label><input class="input mono" id="pix-chave" autocomplete="off" placeholder="000.000.000-00 ou 00.000.000/0000-00"></div>
+      <div class="field"><label for="pix-nome">Nome de quem recebe</label><input class="input" id="pix-nome" maxlength="25" autocomplete="name" placeholder="Maria Silva ou Padaria Bom Pão"><span class="hint">Até 25 caracteres</span></div>
+      <div class="field"><label for="pix-cidade">Cidade</label><input class="input" id="pix-cidade" maxlength="15" autocomplete="address-level2" placeholder="São Paulo"><span class="hint">Até 15 caracteres</span></div>
+      <div class="field"><label for="pix-valor">Valor <span class="hint">(opcional)</span></label><input class="input mono" id="pix-valor" inputmode="numeric" placeholder="0,00"><span class="hint">Em branco = quem paga digita o valor</span></div>
+      <div class="field"><label for="pix-txid">Identificador <span class="hint">(opcional)</span></label><input class="input mono" id="pix-txid" maxlength="25" placeholder="PEDIDO123"><span class="hint">Letras e números, para você reconhecer o pagamento</span></div>
+    </div>
+    <div class="field"><label for="pix-desc">Mensagem <span class="hint">(opcional)</span></label><input class="input" id="pix-desc" maxlength="40" placeholder="Ex.: Pedido 123"></div>
+    <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Gerar PIX</button>
+  </form>
+  <div class="result" id="pix-result" role="status"></div>
+  <div id="pix-code-wrap" hidden>
+    <div class="label" style="margin-top:18px">PIX copia e cola</div>
+    <pre class="codebox" id="pix-code"></pre>
+    <div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="pix-copy"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar código PIX</button></div>
+  </div>
+</section>
+<!-- qr-studio: QR Code do PIX -->
+<!-- conteudo -->
+<h2>Como gerar um PIX copia e cola</h2>
+<ol>
+  <li>Escolha o <strong>tipo de chave</strong> e digite a sua chave PIX cadastrada no banco.</li>
+  <li>Preencha seu <strong>nome</strong> (ou da empresa) e a <strong>cidade</strong> — são campos obrigatórios do padrão PIX.</li>
+  <li>Se for uma cobrança específica, informe o <strong>valor</strong>. Para um QR Code fixo de balcão, deixe em branco.</li>
+  <li>Clique em <strong>Gerar PIX</strong>, copie o código ou baixe o QR Code em PNG/SVG.</li>
+  <li>Faça um <strong>pagamento-teste</strong> de R$ 0,01 e confira se o nome que aparece é o seu.</li>
+</ol>
+<h3>Para quem é este gerador</h3>
+<p>Para quem recebe PIX no dia a dia e quer praticidade: <strong>MEIs, autônomos, lojas, feirantes, prestadores de serviço, igrejas e vaquinhas</strong>. Você imprime o QR Code no balcão, coloca no cardápio, na etiqueta ou manda o copia e cola pelo WhatsApp — sem maquininha e sem taxa.</p>
+<div class="callout"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><p><strong>Segurança:</strong> cole sempre o QR Code impresso por dentro de um suporte ou plastificado. Golpistas colam adesivos com outro QR Code por cima dos verdadeiros — saiba se proteger no artigo <a href="/blog/dez26/golpes-pix-fim-de-ano">golpes de PIX no fim de ano</a>.</p></div>

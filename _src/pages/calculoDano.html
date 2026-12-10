@@ -1,0 +1,32 @@
+---
+{
+ "path": "calculoDano",
+ "tool": "rpg",
+ "title": "Calculadora de Atributos de RPG: vida, defesa, ataque e dano",
+ "h1": "Calculadora de atributos de RPG",
+ "description": "Calcule vida, energia, defesa, ataque e dano físico e mágico da sua ficha de RPG de mesa a partir dos atributos do personagem. Grátis e instantâneo.",
+ "lead": "Preencha os atributos do personagem e veja na hora vida, energia, defesa, ataque e dano — ótimo para montar fichas e acelerar a mesa.",
+ "scripts": ["/assets/js/rpg.js"],
+ "related": ["senhas", "qrcode"],
+ "faq": [
+  {"q": "Quais fórmulas a calculadora usa?", "a": "Vida = 20 + Vitalidade × 5; Energia = 10 + Energia × 3; Defesa = 10 + Velocidade; Ataque = 1d20 + Precisão; Dano físico = Arma + Força; Dano mágico = Arma + Magia."},
+  {"q": "Serve para D&amp;D ou Tormenta?", "a": "As fórmulas são de um sistema próprio e simples, pensado para mesas caseiras. Para sistemas comerciais, use as regras do livro do sistema."}
+ ]
+}
+---
+<section class="panel">
+  <form id="rpg-form" novalidate>
+    <div class="grid-2">
+      <div class="field"><label for="forca">Força</label><input class="input" type="number" id="forca" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="precisao">Precisão</label><input class="input" type="number" id="precisao" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="energia">Energia</label><input class="input" type="number" id="energia" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="velocidade">Velocidade</label><input class="input" type="number" id="velocidade" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="vitalidade">Vitalidade</label><input class="input" type="number" id="vitalidade" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="magia">Magia</label><input class="input" type="number" id="magia" value="0" min="0" inputmode="numeric"></div>
+      <div class="field"><label for="arma">Dano da arma</label><input class="input" type="number" id="arma" value="0" min="0" inputmode="numeric"></div>
+    </div>
+  </form>
+  <div class="kv" id="rpg-out" aria-live="polite"></div>
+  <div class="btn-row" style="margin-top:14px"><button type="button" class="btn btn-ghost" id="rpg-copy">Copiar ficha</button><button type="button" class="btn btn-ghost" id="rpg-roll">Rolar ataque (1d20)</button></div>
+  <div class="result" id="rpg-roll-out" role="status"></div>
+</section>

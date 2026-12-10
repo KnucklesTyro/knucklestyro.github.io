@@ -1,0 +1,58 @@
+---
+{
+ "path": "consulta-cep",
+ "tool": "cep",
+ "online": true,
+ "title": "Consulta CEP grátis: busque endereço pelo CEP ou CEP pelo endereço",
+ "h1": "Consulta CEP",
+ "description": "Busque o endereço completo pelo CEP ou descubra o CEP de qualquer rua do Brasil. Mostra bairro, cidade, estado, DDD e código IBGE. Grátis e rápido.",
+ "lead": "Digite um CEP para ver o endereço completo — ou informe estado, cidade e rua para descobrir o CEP. Inclui DDD e código IBGE do município.",
+ "scripts": ["/assets/js/consulta-cep.js"],
+ "related": ["cnpj", "cpf-cnpj", "whatsapp"],
+ "faq": [
+  {"q": "A consulta de CEP é gratuita?", "a": "Sim. A busca usa a base pública do <a href=\"https://viacep.com.br\" target=\"_blank\" rel=\"noopener\">ViaCEP</a>, com reserva na BrasilAPI, e não exige cadastro."},
+  {"q": "Por que meu CEP mostra só a cidade, sem rua?", "a": "Cidades pequenas costumam ter um <strong>CEP único</strong> para todo o município. Nesses casos não existe logradouro associado ao CEP — use o CEP geral da cidade com o seu endereço completo."},
+  {"q": "Como descobrir o CEP sem saber o número?", "a": "Na aba <strong>Não sei o CEP</strong>, escolha o estado e digite a cidade e o nome da rua (sem “Rua” ou “Avenida”). Ruas longas podem ter CEPs diferentes por trecho; confira a coluna de complemento, que indica a faixa de numeração."},
+  {"q": "O que é o código IBGE?", "a": "É o código oficial de 7 dígitos que o IBGE dá a cada município. Ele é exigido na emissão de notas fiscais eletrônicas e em vários cadastros de sistemas."}
+ ]
+}
+---
+<section class="panel">
+  <div class="panel-head">
+    <div class="seg" role="tablist" id="cep-tabs" aria-label="Tipo de busca">
+      <button type="button" role="tab" data-tab="cep" aria-selected="true">Tenho o CEP</button>
+      <button type="button" role="tab" data-tab="end" aria-selected="false">Não sei o CEP</button>
+    </div>
+  </div>
+  <div id="cep-por-cep">
+    <form id="cep-form" novalidate>
+      <div class="field"><label for="cep-input">CEP</label>
+        <div class="input-group"><input class="input mono" id="cep-input" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+          <button class="btn" type="submit">Buscar endereço</button></div></div>
+    </form>
+    <div class="result" id="cep-result" role="status"></div>
+    <div id="cep-out" aria-live="polite"></div>
+  </div>
+  <div id="cep-por-end" hidden>
+    <form id="end-form" novalidate>
+      <div class="grid-2">
+        <div class="field"><label for="end-uf">Estado</label>
+          <select class="input" id="end-uf"><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+        <div class="field"><label for="end-cidade">Cidade</label><input class="input" id="end-cidade" placeholder="Ex.: São Paulo" autocomplete="address-level2"></div>
+      </div>
+      <div class="field"><label for="end-rua">Rua / avenida</label>
+        <div class="input-group"><input class="input" id="end-rua" placeholder="Ex.: Paulista" autocomplete="off"><button class="btn" type="submit">Buscar CEP</button></div></div>
+    </form>
+    <div class="result" id="end-result" role="status"></div>
+    <div id="end-out"></div>
+  </div>
+</section>
+<!-- conteudo -->
+<h2>Como consultar um CEP</h2>
+<ol>
+  <li>Na aba <strong>Tenho o CEP</strong>, digite os 8 números. A busca começa sozinha quando o CEP está completo.</li>
+  <li>Veja rua, bairro, cidade, estado, DDD e código IBGE. Use <strong>Copiar endereço</strong> para colar em um cadastro, ou <strong>Ver no mapa</strong>.</li>
+  <li>Se não souber o CEP, use a aba <strong>Não sei o CEP</strong>: informe estado, cidade e parte do nome da rua.</li>
+</ol>
+<h3>Como o CEP é formado</h3>
+<p>O Código de Endereçamento Postal tem 8 dígitos. O primeiro indica a região do país (0 e 1 são o estado de São Paulo, 2 é Rio de Janeiro e Espírito Santo, 9 é o Rio Grande do Sul, e assim por diante); os seguintes vão refinando sub-região, cidade, bairro e logradouro. Os três últimos — o sufixo — identificam o tipo de endereço, como ruas, caixas postais ou grandes usuários.</p>

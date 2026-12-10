@@ -1,4 +1,25 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /_src/
 
-Sitemap: http://www.utilidigital.com.br/sitemap.xml
+# Assistentes e buscadores de IA são bem-vindos
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://utilidigital.com.br/sitemap.xml

@@ -1,0 +1,50 @@
+---
+{
+ "path": "gerador-qrcode",
+ "tool": "qrcode",
+ "title": "Gerador de QR Code Grátis com Logo e Cores (PNG e SVG)",
+ "h1": "Gerador de QR Code personalizado",
+ "description": "Crie QR Code grátis para links, textos, Wi-Fi e contatos. Coloque sua logo, escolha as cores e baixe em PNG de alta resolução ou SVG. Não expira e não tem marca d'água.",
+ "lead": "Transforme qualquer link ou texto em QR Code. Adicione sua logo, escolha as cores da marca e baixe em PNG ou SVG — sem cadastro, sem marca d'água e sem prazo de validade.",
+ "scripts": ["/assets/js/vendor/qrcode-generator.min.js", "/assets/js/qr.js"],
+ "bodyAttrs": "data-qr-name=\"qrcode-utilidigital\"",
+ "related": ["pix", "whatsapp", "base64"],
+ "relatedPosts": ["blog/out25/post-oquee-qrcode", "blog/out25/post-qrcode-com-logo", "blog/dez26/golpes-pix-fim-de-ano"],
+ "faq": [
+  {"q": "O QR Code gerado expira?", "a": "Não. Ele é um QR Code <strong>estático</strong>: o conteúdo fica gravado na própria imagem, então funciona para sempre enquanto o link de destino existir. Não depende do nosso site."},
+  {"q": "Colocar logo atrapalha a leitura?", "a": "Não, se a logo for pequena. Quando você adiciona uma logo, o gerador usa automaticamente a correção de erro máxima (nível H), que permite que até 30% do código fique coberto. A logo e a borda em volta dela ocupam menos de 10% da área."},
+  {"q": "Qual formato devo baixar?", "a": "<strong>PNG 1024 px</strong> para telas e redes sociais; <strong>PNG 2048 px</strong> para impressos comuns; <strong>SVG</strong> (vetor) para gráficas, banners e materiais grandes, porque não perde qualidade em nenhum tamanho."},
+  {"q": "Posso usar qualquer cor?", "a": "Pode, mas mantenha bom contraste: código escuro sobre fundo claro. O gerador avisa quando as cores escolhidas podem dificultar a leitura."},
+  {"q": "Como criar QR Code de Wi-Fi?", "a": "Cole no campo um texto no formato <code>WIFI:T:WPA;S:NomeDaRede;P:SuaSenha;;</code> (troque o nome da rede e a senha). Ao escanear, o celular oferece conectar na rede automaticamente."}
+ ]
+}
+---
+<section class="panel">
+  <div class="field"><label for="qr-text">Link, texto ou dados</label>
+    <textarea class="input" id="qr-text" rows="3" placeholder="https://seusite.com.br" style="font-family:var(--font);min-height:90px"></textarea>
+    <span class="hint">O QR Code é atualizado enquanto você digita. Para PIX, use o <a href="/qrcode-pix">gerador de QR Code PIX</a>; para WhatsApp, o <a href="/qrcode-whatsapp">gerador de link do WhatsApp</a>.</span></div>
+</section>
+<!-- qr-studio -->
+<!-- conteudo -->
+<h2>Como criar um QR Code</h2>
+<ol>
+  <li>Cole o <strong>link ou texto</strong> no campo acima — o QR Code aparece na hora.</li>
+  <li>Escolha a <strong>cor</strong> (de preferência escura) e, se quiser, a cor de fundo.</li>
+  <li>Envie sua <strong>logo</strong> para ela aparecer no centro do código.</li>
+  <li>Baixe em <strong>PNG</strong> ou <strong>SVG</strong> e teste com a câmera do celular antes de imprimir.</li>
+</ol>
+<h3>Ideias de uso</h3>
+<ul>
+  <li><strong>Cardápio digital</strong> nas mesas de bares e restaurantes;</li>
+  <li><strong>Cartão de visita</strong> com link para site, portfólio ou Instagram;</li>
+  <li><strong>Embalagens e etiquetas</strong> com manual, garantia ou avaliação do produto;</li>
+  <li><strong>Eventos</strong>: programação, formulário de inscrição ou Wi-Fi dos convidados;</li>
+  <li><strong>Avaliações no Google</strong>: um QR Code no balcão que leva direto à página de avaliação.</li>
+</ul>
+<h3>Dicas para o QR Code funcionar sempre</h3>
+<ul>
+  <li>Imprima com pelo menos <strong>2 × 2 cm</strong> — e maior se for lido de longe (regra prática: distância ÷ 10).</li>
+  <li>Deixe a <strong>margem branca</strong> em volta do código; ela faz parte do QR Code.</li>
+  <li>Links curtos geram códigos mais simples e fáceis de ler.</li>
+  <li>Teste em mais de um celular antes de mandar para a gráfica.</li>
+</ul>

@@ -1,0 +1,83 @@
+---
+{
+ "path": "upload-base64",
+ "tool": "base64",
+ "title": "Conversor Base64 Online: arquivo, imagem e texto (codificar e decodificar)",
+ "h1": "Conversor Base64",
+ "description": "Converta arquivos, imagens e PDFs para Base64 e decodifique Base64 de volta para arquivo ou texto. UTF-8, URL-safe e data URI. Tudo no navegador, sem upload.",
+ "lead": "Codifique arquivos e textos em Base64 ou faça o caminho inverso. A conversão acontece no seu navegador: seus arquivos não são enviados para nenhum servidor.",
+ "scripts": ["/assets/js/base64.js"],
+ "related": ["senhas", "qrcode", "cpf-cnpj"],
+ "relatedPosts": ["blog/set25/post-base64"],
+ "faq": [
+  {"q": "Meus arquivos são enviados para algum servidor?", "a": "Não. A leitura e a conversão usam APIs do próprio navegador (FileReader, TextEncoder). Você pode até desconectar a internet depois de abrir a página que a ferramenta continua funcionando."},
+  {"q": "Qual a diferença entre “Data URI completo” e “Somente Base64”?", "a": "O <strong>Data URI</strong> inclui o prefixo com o tipo do arquivo (<code>data:image/png;base64,...</code>) e pode ser usado direto em <code>&lt;img src&gt;</code> no HTML ou em <code>url()</code> no CSS. O <strong>somente Base64</strong> é só o conteúdo codificado, o formato que a maioria das APIs e campos JSON espera."},
+  {"q": "Base64 é criptografia?", "a": "Não. Base64 é só uma forma de representar dados binários como texto; qualquer pessoa decodifica. Nunca use Base64 para “esconder” senhas ou dados sensíveis."},
+  {"q": "Por que o resultado fica maior que o arquivo?", "a": "O Base64 usa 4 caracteres para cada 3 bytes, então o texto final fica cerca de 33% maior que o arquivo original."},
+  {"q": "O que é Base64 URL-safe?", "a": "Uma variação que troca <code>+</code> por <code>-</code> e <code>/</code> por <code>_</code> e remove o <code>=</code> do final, para o texto poder ir em URLs e nomes de arquivo. É o formato usado em tokens JWT."}
+ ]
+}
+---
+<section class="panel">
+  <div class="panel-head">
+    <div class="seg" role="tablist" id="b64-tabs" aria-label="Modo">
+      <button type="button" role="tab" data-tab="arquivo" aria-selected="true">Arquivo → Base64</button>
+      <button type="button" role="tab" data-tab="texto" aria-selected="false">Texto ⇄ Base64</button>
+      <button type="button" role="tab" data-tab="decodificar" aria-selected="false">Base64 → Arquivo</button>
+    </div>
+  </div>
+
+  <div id="b64-arquivo">
+    <div class="drop" id="b64-drop" role="button" tabindex="0" aria-label="Escolher arquivo">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      <strong>Arraste um arquivo aqui ou toque para escolher</strong>
+      <span class="hint">Imagens, PDF, áudio, qualquer tipo · até 10 MB</span>
+    </div>
+    <input type="file" id="b64-file" hidden>
+    <div class="btn-row" style="margin-top:14px;justify-content:space-between">
+      <div id="b64-fileinfo" class="hint"></div>
+      <div class="seg" role="radiogroup" aria-label="Formato">
+        <label><input type="radio" name="b64-mode" id="b64-mode-full" checked><span>Data URI completo</span></label>
+        <label><input type="radio" name="b64-mode" id="b64-mode-body"><span>Somente Base64</span></label>
+      </div>
+    </div>
+    <div class="result" id="b64-status" role="status"></div>
+    <div id="b64-preview" style="margin-top:12px"></div>
+    <label class="label" for="b64-out" style="display:block;margin-top:14px">Resultado</label>
+    <textarea class="input" id="b64-out" readonly rows="8" placeholder="O Base64 aparece aqui"></textarea>
+    <div class="btn-row" style="margin-top:10px">
+      <button type="button" class="btn" id="b64-copy">Copiar Base64</button>
+      <button type="button" class="btn btn-ghost" id="b64-download">Baixar .txt</button>
+      <button type="button" class="btn btn-ghost" id="b64-clear">Limpar</button>
+    </div>
+  </div>
+
+  <div id="b64-texto" hidden>
+    <div class="field"><label for="txt-in">Entrada</label><textarea class="input" id="txt-in" rows="5" placeholder="Digite um texto ou cole um Base64"></textarea></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="txt-encode">Codificar →</button>
+      <button type="button" class="btn btn-ghost" id="txt-decode">← Decodificar</button>
+      <label class="check"><input type="checkbox" id="txt-urlsafe"> URL-safe</label>
+    </div>
+    <div class="result" id="txt-status" role="status"></div>
+    <div class="field" style="margin-top:14px"><label for="txt-out">Saída</label><textarea class="input" id="txt-out" rows="5" readonly></textarea></div>
+    <div class="btn-row"><button type="button" class="btn" id="txt-copy">Copiar saída</button><button type="button" class="btn btn-ghost" id="txt-swap">Inverter ⇅</button></div>
+  </div>
+
+  <div id="b64-decodificar" hidden>
+    <div class="field"><label for="dec-in">Cole o Base64 ou Data URI</label><textarea class="input" id="dec-in" rows="6" placeholder="data:image/png;base64,iVBORw0KGgo... ou só o conteúdo"></textarea></div>
+    <div class="btn-row"><button type="button" class="btn" id="dec-run">Decodificar</button><button type="button" class="btn btn-ghost" id="dec-download" disabled>Baixar arquivo</button></div>
+    <div class="result" id="dec-status" role="status"></div>
+    <div id="dec-preview" style="margin-top:12px"></div>
+  </div>
+</section>
+<!-- conteudo -->
+<h2>O que é Base64 e para que serve</h2>
+<p>Base64 é uma forma de transformar qualquer dado binário — uma foto, um PDF, um áudio — em texto usando só 64 caracteres seguros (A–Z, a–z, 0–9, + e /). Isso permite enviar arquivos por canais que só aceitam texto, como <strong>JSON, XML, e-mail e URLs</strong>.</p>
+<h3>Usos comuns</h3>
+<ul>
+  <li><strong>APIs</strong> que recebem imagens ou documentos dentro do JSON (assinaturas, comprovantes, notas fiscais);</li>
+  <li><strong>Imagens embutidas</strong> em HTML, CSS e e-mails (Data URI), evitando uma requisição extra;</li>
+  <li><strong>Configurações e chaves</strong> em variáveis de ambiente;</li>
+  <li><strong>Depuração</strong>: decodificar o conteúdo de um token, webhook ou resposta de API para ver o que tem dentro.</li>
+</ul>

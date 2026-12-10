@@ -1,0 +1,51 @@
+---
+{
+ "path": "qrcode-whatsapp",
+ "tool": "whatsapp",
+ "title": "Gerador de Link e QR Code para WhatsApp com Mensagem (wa.me)",
+ "h1": "Link e QR Code para WhatsApp",
+ "description": "Crie um link wa.me e um QR Code que abrem a conversa no seu WhatsApp com mensagem pronta. Ideal para Instagram, cartões, vitrines e atendimento. Grátis.",
+ "lead": "Digite seu número e uma mensagem de boas-vindas: você recebe um link wa.me e um QR Code que abrem a conversa direto no seu WhatsApp, sem o cliente precisar salvar o contato.",
+ "scripts": ["/assets/js/vendor/qrcode-generator.min.js", "/assets/js/qr.js", "/assets/js/whatsapp.js"],
+ "bodyAttrs": "data-qr-name=\"qrcode-whatsapp\"",
+ "related": ["pix", "qrcode", "cep"],
+ "relatedPosts": ["blog/out25/post-qrcode-com-logo"],
+ "faq": [
+  {"q": "Como funciona o link wa.me?", "a": "É o formato oficial de link do WhatsApp: <code>https://wa.me/55DDDNUMERO</code>. Quem toca no link (ou escaneia o QR Code) abre uma conversa com você, mesmo sem ter seu número salvo. Funciona no celular e no WhatsApp Web."},
+  {"q": "Posso deixar uma mensagem já escrita?", "a": "Sim. O texto que você colocar em “Mensagem pronta” aparece digitado na caixa do cliente — ele só precisa tocar em enviar. Use algo como “Olá! Vi seu anúncio e quero um orçamento”."},
+  {"q": "Funciona com WhatsApp Business?", "a": "Sim, o link é o mesmo para o WhatsApp comum e o Business."},
+  {"q": "O link ou o QR Code expiram?", "a": "Não. Eles funcionam enquanto o número estiver ativo no WhatsApp."}
+ ]
+}
+---
+<section class="panel">
+  <form id="wa-form" novalidate>
+    <div class="field"><label for="wa-tel">Seu número de WhatsApp</label>
+      <div class="input-group"><select class="input" id="wa-ddi" style="max-width:120px" aria-label="Código do país"><option value="55">🇧🇷 +55</option><option value="351">🇵🇹 +351</option><option value="1">🇺🇸 +1</option><option value="54">🇦🇷 +54</option><option value="595">🇵🇾 +595</option><option value="598">🇺🇾 +598</option></select>
+        <input class="input mono" id="wa-tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 98765-4321"></div></div>
+    <div class="field"><label for="wa-msg">Mensagem pronta <span class="hint">(opcional · <span id="wa-count">0</span> caracteres)</span></label>
+      <textarea class="input" id="wa-msg" rows="3" style="font-family:var(--font);min-height:90px" placeholder="Olá! Vim pelo site e gostaria de mais informações."></textarea></div>
+    <button class="btn" type="submit">Gerar link e QR Code</button>
+  </form>
+  <div class="result" id="wa-result" role="status"></div>
+  <div id="wa-link-wrap" hidden>
+    <div class="output"><code id="wa-link"></code></div>
+    <div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="wa-copy">Copiar link</button><a class="btn btn-ghost" id="wa-open" href="#" target="_blank" rel="noopener">Testar link ↗</a></div>
+  </div>
+</section>
+<!-- qr-studio: QR Code do WhatsApp -->
+<!-- conteudo -->
+<h2>Como criar seu link de WhatsApp</h2>
+<ol>
+  <li>Digite seu número com <strong>DDD</strong> (o código do Brasil, +55, já vem selecionado).</li>
+  <li>Escreva uma <strong>mensagem pronta</strong> curta, que facilite o primeiro contato.</li>
+  <li>Clique em <strong>Gerar</strong>, copie o link e teste. Personalize o QR Code com a sua logo e baixe.</li>
+</ol>
+<h3>Onde usar</h3>
+<ul>
+  <li><strong>Bio do Instagram e TikTok</strong> — o link wa.me leva direto para o atendimento;</li>
+  <li><strong>Vitrine, balcão e cardápio</strong> — QR Code para pedidos e reservas;</li>
+  <li><strong>Cartão de visita, panfleto e adesivo de carro</strong>;</li>
+  <li><strong>Anúncios e e-mails</strong> — um botão “Fale conosco” que abre o WhatsApp.</li>
+</ul>
+<p>Combine com o <a href="/qrcode-pix">QR Code PIX</a> para receber pagamentos no mesmo material.</p>

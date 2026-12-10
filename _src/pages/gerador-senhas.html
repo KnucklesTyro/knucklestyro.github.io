@@ -1,0 +1,53 @@
+---
+{
+ "path": "gerador-senhas",
+ "tool": "senhas",
+ "title": "Gerador de Senhas Seguras e Fortes Online (com medidor de força)",
+ "h1": "Gerador de senhas seguras",
+ "description": "Gere senhas fortes e aleatórias de 6 a 64 caracteres, com letras, números e símbolos, e veja a força de cada uma. Criadas no seu navegador com criptografia. Grátis.",
+ "lead": "Crie senhas fortes e realmente aleatórias em um clique. Elas são geradas no seu aparelho com o gerador criptográfico do navegador — nunca passam pela internet.",
+ "scripts": ["/assets/js/senhas.js"],
+ "related": ["base64", "qrcode", "cpf-cnpj"],
+ "relatedPosts": ["blog/set25/posts-criar-senhas", "blog/set25/posts-2fa", "blog/set25/post-senhas"],
+ "faq": [
+  {"q": "As senhas geradas são seguras?", "a": "Sim. Usamos <code>crypto.getRandomValues</code>, o gerador de números aleatórios criptográfico do navegador — o mesmo tipo usado por gerenciadores de senha. E como tudo acontece no seu aparelho, ninguém (nem nós) vê a senha."},
+  {"q": "Qual o tamanho ideal de uma senha?", "a": "Para contas importantes, <strong>16 caracteres ou mais</strong> misturando letras maiúsculas, minúsculas, números e símbolos. O medidor mostra a entropia em bits: acima de 80 bits a senha é considerada muito forte."},
+  {"q": "Para que serve “evitar caracteres parecidos”?", "a": "Remove caracteres que se confundem, como <code>l</code>, <code>1</code>, <code>I</code>, <code>O</code> e <code>0</code>. Útil quando a senha vai ser lida ou digitada à mão, por exemplo de um papel ou em uma TV."},
+  {"q": "Como vou lembrar de uma senha aleatória?", "a": "Não precisa lembrar: guarde-a em um <strong>gerenciador de senhas</strong> (Bitwarden, 1Password, o do Google ou da Apple) e ative a <a href=\"/blog/set25/posts-2fa\">verificação em duas etapas</a>. Assim você só memoriza uma senha mestra."}
+ ]
+}
+---
+<section class="panel">
+  <div class="field">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="pw-len">Tamanho</label><strong><span id="pw-len-label">16</span> caracteres</strong></div>
+    <input type="range" id="pw-len" min="6" max="64" value="16">
+  </div>
+  <div class="grid-2">
+    <label class="check"><input type="checkbox" id="pw-lower" checked> Letras minúsculas (a–z)</label>
+    <label class="check"><input type="checkbox" id="pw-upper" checked> Letras maiúsculas (A–Z)</label>
+    <label class="check"><input type="checkbox" id="pw-digits" checked> Números (0–9)</label>
+    <label class="check"><input type="checkbox" id="pw-symbols" checked> Símbolos (!@#$%&amp;*?)</label>
+    <label class="check"><input type="checkbox" id="pw-ambig"> Evitar caracteres parecidos (l, 1, O, 0)</label>
+    <label class="check"><input type="checkbox" id="pw-repeat"> Sem repetições e sequências (aa, 12, ab)</label>
+  </div>
+  <hr class="divider">
+  <div class="btn-row">
+    <button type="button" class="btn" id="pw-gerar"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Gerar nova senha</button>
+    <label class="hint" for="pw-qtd">Quantidade</label>
+    <select class="input" id="pw-qtd" style="width:auto"><option>1</option><option>3</option><option>5</option><option>10</option></select>
+  </div>
+  <div class="result" id="pw-result" role="status"></div>
+  <div class="pw-list" id="pw-out" aria-live="polite" style="margin-top:16px"></div>
+  <div class="meter" aria-hidden="true"><i id="pw-meter"></i></div>
+  <p class="hint" id="pw-strength" style="margin-top:8px"></p>
+</section>
+<!-- conteudo -->
+<h2>O que torna uma senha forte</h2>
+<p>A força de uma senha depende de <strong>quantas combinações</strong> um atacante teria que testar para descobri-la. Isso cresce com o <strong>tamanho</strong> e com a <strong>variedade de caracteres</strong>. Uma senha de 8 letras minúsculas tem cerca de 200 bilhões de combinações — parece muito, mas um computador moderno testa isso em segundos. Já 16 caracteres misturando letras, números e símbolos passam de 10<sup>30</sup> combinações.</p>
+<h3>Boas práticas</h3>
+<ul>
+  <li><strong>Uma senha diferente para cada site.</strong> Quando um serviço vaza, os criminosos testam a mesma senha em bancos, e-mails e redes sociais.</li>
+  <li><strong>Nada de dados pessoais</strong>: datas, nomes de filhos e pets, placas e times são os primeiros palpites.</li>
+  <li><strong>Use um gerenciador de senhas</strong> e ative a <strong>verificação em duas etapas</strong> nas contas importantes.</li>
+  <li>Troque imediatamente a senha de qualquer serviço que avisar sobre vazamento.</li>
+</ul>

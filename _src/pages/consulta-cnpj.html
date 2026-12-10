@@ -1,0 +1,51 @@
+---
+{
+ "path": "consulta-cnpj",
+ "tool": "cnpj",
+ "online": true,
+ "title": "Consulta CNPJ Grátis: razão social, situação, endereço e sócios",
+ "h1": "Consulta CNPJ grátis",
+ "description": "Consulte qualquer CNPJ de graça: razão social, nome fantasia, situação na Receita Federal, data de abertura, endereço, atividade (CNAE), Simples/MEI e sócios. Sem cadastro.",
+ "lead": "Digite o CNPJ e veja na hora os dados públicos da empresa na Receita Federal: se está ativa, há quanto tempo existe, onde fica, o que faz e quem são os sócios.",
+ "scripts": ["/assets/js/consulta-cnpj.js"],
+ "related": ["cpf-cnpj", "cep", "pix"],
+ "relatedPosts": ["blog/dez26/como-saber-se-loja-online-e-confiavel", "blog/dez26/golpes-pix-fim-de-ano", "blog/set25/post-phishing"],
+ "faq": [
+  {"q": "A consulta de CNPJ é gratuita?", "a": "Sim, sem limite de uso razoável e sem cadastro. Os dados de CNPJ são públicos por lei e vêm da base aberta da Receita Federal."},
+  {"q": "De onde vêm os dados?", "a": "Da base pública de CNPJ da Receita Federal, acessada pela <a href=\"https://brasilapi.com.br\" target=\"_blank\" rel=\"noopener\">BrasilAPI</a> (projeto aberto) e, se ela estiver fora do ar, pela CNPJ.ws. A Receita atualiza essa base periodicamente, então mudanças muito recentes podem levar alguns dias para aparecer."},
+  {"q": "O que significa situação cadastral “Ativa”, “Inapta” ou “Baixada”?", "a": "<strong>Ativa</strong>: a empresa está regular no cadastro. <strong>Suspensa</strong>: há pendência temporária. <strong>Inapta</strong>: deixou de entregar declarações obrigatórias. <strong>Baixada</strong>: a empresa foi encerrada. Desconfie de quem vende ou cobra usando um CNPJ que não está ativo."},
+  {"q": "Como usar a consulta para saber se uma loja é confiável?", "a": "Confira se o CNPJ mostrado no rodapé do site existe, está <strong>ativo</strong>, tem uma atividade compatível com o que a loja vende e não foi aberto há poucas semanas. Depois compare a razão social com o nome que aparece no PIX ou no boleto. Veja mais dicas no <a href=\"/blog\">nosso blog</a>."},
+  {"q": "Consigo consultar CPF da mesma forma?", "a": "Não. Dados de CPF são pessoais e protegidos pela LGPD; não existe consulta pública de nome por CPF. Você pode apenas <a href=\"/consulta-cpf-cnpj\">validar se o número de CPF é válido</a>."}
+ ]
+}
+---
+<section class="panel">
+  <form id="cnpj-q-form" novalidate>
+    <div class="field"><label for="cnpj-q">CNPJ da empresa</label>
+      <div class="input-group"><input class="input mono" id="cnpj-q" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" autocapitalize="characters" autofocus>
+        <button class="btn" type="submit" id="cnpj-q-btn"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Consultar</button></div>
+      <span class="hint">Dica: o CNPJ costuma estar no rodapé de lojas online, na nota fiscal e no comprovante do PIX.</span></div>
+  </form>
+  <div class="result" id="cnpj-q-result" role="status"></div>
+  <div id="cnpj-q-out" aria-live="polite"></div>
+</section>
+<!-- conteudo -->
+<h2>O que a consulta de CNPJ mostra</h2>
+<p>O CNPJ (Cadastro Nacional da Pessoa Jurídica) é o “CPF” das empresas. Os dados cadastrais de todo CNPJ são públicos, e a consulta acima reúne os mais úteis em um só lugar:</p>
+<ul>
+  <li><strong>Razão social e nome fantasia</strong> — o nome oficial e o nome comercial;</li>
+  <li><strong>Situação cadastral</strong> — se a empresa está ativa, suspensa, inapta ou baixada, e desde quando;</li>
+  <li><strong>Data de abertura</strong> e idade da empresa;</li>
+  <li><strong>Atividade principal e secundárias</strong> (códigos CNAE);</li>
+  <li><strong>Endereço, telefone e e-mail</strong> cadastrados;</li>
+  <li><strong>Porte, natureza jurídica, capital social</strong> e opção pelo Simples Nacional ou MEI;</li>
+  <li><strong>Quadro de sócios e administradores</strong>.</li>
+</ul>
+<h3>Quando consultar um CNPJ</h3>
+<ul>
+  <li><strong>Antes de comprar em uma loja desconhecida</strong>: lojas falsas costumam não ter CNPJ, usar o de outra empresa ou um aberto há poucos dias.</li>
+  <li><strong>Antes de pagar um PIX ou boleto</strong>: o nome do recebedor deve bater com a razão social da empresa.</li>
+  <li><strong>Para cadastrar clientes e fornecedores</strong> sem digitar endereço e razão social à mão.</li>
+  <li><strong>Para conferir parceiros</strong> antes de assinar contratos.</li>
+</ul>
+<div class="callout warn"><svg class="icon" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg><p>CNPJ ativo não é garantia de honestidade — é o primeiro filtro. Combine a consulta com reputação em sites de reclamação, canais oficiais da marca e o nome do recebedor no pagamento.</p></div>
