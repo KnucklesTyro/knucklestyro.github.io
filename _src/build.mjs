@@ -82,14 +82,14 @@ const abs = p => SITE + url(p);
 
 // ---------------------------------------------------------------- leitura de conteúdo
 function readDoc(file) {
-  const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
+  const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) throw new Error(`Sem bloco de metadados: ${file}`);
   let meta;
   try { meta = JSON.parse(m[1]); } catch (e) { throw new Error(`JSON inválido em ${file}: ${e.message}`); }
   return { ...meta, body: m[2], file };
 }
-const partial = n => fs.readFileSync(path.join(SRC, 'partials', n), 'utf8').trim();
+const partial = n => fs.readFileSync(path.join(SRC, 'partials', n), 'utf8').replace(/\r\n/g, '\n').trim();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -486,7 +486,7 @@ const MANIFEST = JSON.stringify({ name: NAME, short_name: NAME, lang: 'pt-BR', s
 const VERSION = (() => {
   let h = 0;
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/js')).filter(f => f.endsWith('.js')).map(f => 'assets/js/' + f).concat('assets/css/site.css')) {
-    for (const ch of fs.readFileSync(path.join(ROOT, f), 'utf8')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    for (const ch of fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   }
   return h.toString(36);
 })();
