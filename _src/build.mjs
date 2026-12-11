@@ -30,6 +30,8 @@ const P = {
   chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 10.5c.5 1.5 2 3 3.5 3.5l1-1 2 .8-.3 1.4c-3 .4-6.6-3.2-6.2-6.2l1.4-.3.8 2Z"/>',
   key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
   code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  braces: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/>',
+  filecode: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M10 12l-2 2.5 2 2.5M14 12l2 2.5-2 2.5"/>',
   dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>',
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
@@ -63,7 +65,8 @@ const LOGO = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><de
 export const CATS = [
   { id: 'docs', name: 'Documentos e consultas' },
   { id: 'qr', name: 'QR Code e pagamentos' },
-  { id: 'sec', name: 'Segurança, desenvolvimento e extras' },
+  { id: 'dev', name: 'Desenvolvimento' },
+  { id: 'sec', name: 'Segurança e extras' },
 ];
 export const TOOLS = [
   { id: 'cpf-cnpj', menu: 'Valide e gere para testes', path: 'consulta-cpf-cnpj', cat: 'docs', icon: 'idcard', name: 'Validador e Gerador de CPF e CNPJ', short: 'CPF e CNPJ', desc: 'Valide e gere CPF e CNPJ válidos para testes — já com o novo CNPJ alfanumérico.', keys: 'cpf cnpj validar gerar documento receita alfanumerico teste' },
@@ -73,7 +76,9 @@ export const TOOLS = [
   { id: 'pix', menu: 'Copia e cola e QR oficial', path: 'qrcode-pix', cat: 'qr', icon: 'pix', name: 'Gerador de PIX Copia e Cola e QR Code', short: 'QR Code PIX', desc: 'Crie o código PIX copia e cola e o QR Code oficial, com ou sem valor.', keys: 'pix qr code copia e cola cobranca pagamento chave br code' },
   { id: 'whatsapp', menu: 'Link com mensagem pronta', path: 'qrcode-whatsapp', cat: 'qr', icon: 'chat', name: 'Link e QR Code para WhatsApp', short: 'QR Code WhatsApp', desc: 'Link wa.me com mensagem pronta e QR Code para clientes iniciarem a conversa.', keys: 'whatsapp wa.me link qr code mensagem atendimento' },
   { id: 'senhas', menu: 'Fortes e aleatórias', path: 'gerador-senhas', cat: 'sec', icon: 'key', name: 'Gerador de Senhas Seguras', short: 'Gerador de senhas', desc: 'Senhas fortes e aleatórias com medidor de força. Geradas no seu aparelho.', keys: 'senha password segura forte gerar aleatoria' },
-  { id: 'base64', menu: 'Arquivo ou texto, sem upload', path: 'upload-base64', cat: 'sec', icon: 'code', name: 'Conversor Base64', short: 'Base64', desc: 'Arquivo ou texto para Base64 e de volta — sem enviar nada para servidores.', keys: 'base64 converter arquivo texto decodificar codificar imagem' },
+  { id: 'json', menu: 'Embeleze e ache erros', path: 'formatador-json', cat: 'dev', icon: 'braces', name: 'Formatador e Validador de JSON', short: 'Formatador JSON', desc: 'Embeleze, minifique e valide JSON, com a linha de cada erro explicada e reparo automático.', keys: 'json formatar formatador validar validador embelezar beautify minificar erro api', isNew: true },
+  { id: 'xml', menu: 'Valide até XML de NF-e', path: 'formatador-xml', cat: 'dev', icon: 'filecode', name: 'Formatador e Validador de XML', short: 'Formatador XML', desc: 'Formate e valide XML com explicação de cada erro. Lê o XML da nota fiscal (NF-e).', keys: 'xml formatar formatador validar validador nfe nota fiscal embelezar minificar', isNew: true },
+  { id: 'base64', menu: 'Arquivo ou texto, sem upload', path: 'upload-base64', cat: 'dev', icon: 'code', name: 'Conversor Base64', short: 'Base64', desc: 'Arquivo ou texto para Base64 e de volta — sem enviar nada para servidores.', keys: 'base64 converter arquivo texto decodificar codificar imagem' },
   { id: 'rpg', menu: 'Vida, energia, defesa e dano', path: 'calculoDano', cat: 'sec', icon: 'dice', name: 'Calculadora de Atributos de RPG', short: 'Atributos de RPG', desc: 'Calcule vida, energia, defesa e dano da sua ficha de RPG de mesa.', keys: 'rpg atributos dano ficha mesa d20' },
 ];
 const toolById = Object.fromEntries(TOOLS.map(t => [t.id, t]));
@@ -181,7 +186,7 @@ function footer() {
       <div><a class="brand" href="/">${LOGO}<span>Utili<b>Digital</b></span></a>
         <p class="about">Ferramentas online gratuitas para o dia a dia: documentos, PIX, QR Code e segurança. Sem cadastro, direto no navegador.</p></div>
       ${col('Ferramentas', TOOLS.slice(0, 6).map(t => [url(t.path), t.short]))}
-      ${col('Mais', [['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/calculoDano', 'Atributos de RPG'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
+      ${col('Mais', [['/formatador-json', 'Formatador JSON'], ['/formatador-xml', 'Formatador XML'], ['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/calculoDano', 'Atributos de RPG'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
       ${col('Institucional', [['/contato', 'Contato'], ['/politica-privacidade', 'Política de Privacidade'], ['/termos-uso', 'Termos de Uso']])}
     </div>
     <div class="foot-bottom"><span>© 2025–${TODAY.slice(0, 4)} ${NAME}. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
@@ -298,7 +303,7 @@ function renderHome(o) {
   const main = `<section class="hero">
   <div class="wrap hero-grid">
     <div>
-    <span class="eyebrow"><span class="dot"></span>Novo: Consulta CNPJ e Consulta CEP</span>
+    <span class="eyebrow"><span class="dot"></span>Novo: Formatador de JSON e XML</span>
     <h1>Ferramentas digitais que <span class="grad">resolvem em segundos</span>.</h1>
     <p class="lead">${o.lead}</p>
     <label class="search" for="tool-search">${icon('search')}<span class="sr-only">Buscar ferramenta</span>

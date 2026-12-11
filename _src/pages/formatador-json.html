@@ -1,0 +1,100 @@
+---
+{
+ "path": "formatador-json",
+ "tool": "json",
+ "title": "Formatador e Validador de JSON Online: embelezar, minificar e achar erros",
+ "h1": "Formatador e Validador de JSON",
+ "description": "Formate (embeleze), minifique e valide JSON online. Mostra a linha e a coluna de cada erro com explicação em português e repara vírgulas, aspas e comentários. Grátis e sem enviar dados.",
+ "lead": "Cole seu JSON para deixá-lo legível, compactá-lo ou descobrir exatamente onde está o erro — com a linha, a coluna e o que fazer para corrigir. Tudo acontece no seu navegador.",
+ "scripts": ["/assets/js/formatador.js"],
+ "related": ["xml", "base64", "senhas"],
+ "faq": [
+  {"q": "Meu JSON é enviado para algum servidor?", "a": "Não. A análise e a formatação rodam inteiramente no seu navegador. Você pode colar respostas de API, configurações e dados internos sem que nada saia do seu aparelho."},
+  {"q": "Qual a diferença entre formatar e minificar?", "a": "<strong>Formatar</strong> (ou embelezar) coloca cada item numa linha, com recuo, para ficar fácil de ler. <strong>Minificar</strong> remove todos os espaços e quebras de linha desnecessários, deixando o JSON o menor possível para enviar ou guardar. Os dados são exatamente os mesmos nos dois casos."},
+  {"q": "O que o botão Reparar corrige?", "a": "Os erros mais comuns de quem copia JSON de código JavaScript, Python ou de editores de texto: vírgula sobrando no final, aspas simples, aspas curvas, nomes de campo sem aspas, comentários, <code>True</code>/<code>False</code>/<code>None</code> do Python, <code>NaN</code>, vírgulas e fechamentos que faltam. Ele sempre mostra o que mudou e permite desfazer."},
+  {"q": "Por que um JSON válido aparece com “pontos de atenção”?", "a": "São coisas que o padrão permite, mas que costumam causar bugs: <strong>campos repetidos</strong> no mesmo objeto (a maioria dos sistemas fica só com o último) e <strong>números grandes demais</strong> para o JavaScript guardar com exatidão, como IDs de 19 dígitos."},
+  {"q": "A formatação altera os meus números?", "a": "Não. Diferente de muitas ferramentas, este formatador mantém os números exatamente como estavam — inclusive números enormes e casas decimais como <code>1.50</code> — e preserva a ordem dos campos (a menos que você ative “Ordenar campos”)."}
+ ]
+}
+---
+<section class="panel" data-fmt="json">
+  <div class="field">
+    <label for="fmt-in">JSON de entrada</label>
+    <textarea class="input fmt-area" id="fmt-in" rows="14" spellcheck="false" autocomplete="off" placeholder='Cole aqui, ex.: {"nome": "Maria", "idade": 30}'></textarea>
+    <span class="hint">Dica: arraste um arquivo .json para o campo · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> formata</span>
+  </div>
+  <div class="btn-row fmt-bar">
+    <button type="button" class="btn" id="fmt-pretty">Formatar</button>
+    <button type="button" class="btn btn-ghost" id="fmt-check">Encontrar problemas</button>
+    <button type="button" class="btn btn-ghost" id="fmt-repair">Reparar</button>
+    <button type="button" class="btn btn-ghost" id="fmt-min">Minificar</button>
+  </div>
+  <div class="btn-row fmt-bar2">
+    <button type="button" class="btn btn-ghost btn-sm" id="fmt-open">Abrir arquivo</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="fmt-sample">Exemplo</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="fmt-clear">Limpar</button>
+    <input type="file" id="fmt-file" accept=".json,.txt,.geojson,application/json,text/plain" hidden>
+    <span class="fmt-opts">
+      <select class="input" id="fmt-indent" aria-label="Recuo"><option value="2">2 espaços</option><option value="4">4 espaços</option><option value="tab">Tabulação</option></select>
+      <label class="check"><input type="checkbox" id="fmt-sort"> Ordenar campos</label>
+    </span>
+  </div>
+  <div class="result" id="fmt-status" role="status" aria-live="polite"></div>
+  <div id="fmt-where" class="fmt-where" hidden>
+    <pre class="codebox"></pre>
+    <button type="button" class="btn btn-ghost btn-sm" id="fmt-goto">Mostrar o erro no texto</button>
+  </div>
+  <div id="fmt-warn"></div>
+  <div class="field" style="margin-top:16px">
+    <label for="fmt-out">Resultado</label>
+    <textarea class="input fmt-area" id="fmt-out" rows="14" readonly spellcheck="false" placeholder="O JSON formatado aparece aqui"></textarea>
+    <span class="hint" id="fmt-stats"></span>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn" id="fmt-copy">Copiar</button>
+    <button type="button" class="btn btn-ghost" id="fmt-download">Baixar .json</button>
+    <button type="button" class="btn btn-ghost" id="fmt-use">Usar como entrada</button>
+  </div>
+  <script type="text/plain" id="fmt-sample-data">
+{'pedido': 1042, cliente: {"nome": "Maria Souza", "cpf": "123.456.789-09", "ativo": True},
+ "itens": [
+   {"produto": "Caneca", "qtd": 2, "preco": 29.90},
+   {"produto": "Camiseta", "qtd": 1, "preco": 59.90,},
+ ],
+ // entrega expressa
+ "entrega": null
+}</script>
+</section>
+<!-- conteudo -->
+<h2>Como usar o formatador de JSON</h2>
+<ol>
+  <li><strong>Cole</strong> o JSON no campo de entrada, arraste um arquivo <code>.json</code> ou clique em <strong>Abrir arquivo</strong>.</li>
+  <li>Clique em <strong>Formatar</strong> para deixá-lo legível, ou em <strong>Minificar</strong> para compactá-lo.</li>
+  <li>Se houver um erro, a ferramenta mostra a <strong>linha e a coluna</strong>, um trecho com uma seta apontando o lugar e uma explicação do que fazer.</li>
+  <li>Use <strong>Reparar</strong> para corrigir automaticamente os erros mais comuns — e confira o que mudou.</li>
+</ol>
+<p>Experimente o botão <strong>Exemplo</strong>: ele carrega um JSON com cinco erros típicos (aspas simples, campo sem aspas, <code>True</code> do Python, vírgula sobrando e comentário) para você ver o validador e o reparo funcionando.</p>
+
+<h2>Os erros de JSON mais comuns</h2>
+<ul>
+  <li><strong>Vírgula sobrando</strong> depois do último item: <code>[1, 2, 3,]</code>. JavaScript aceita; JSON não.</li>
+  <li><strong>Aspas simples</strong>: <code>{'nome': 'Ana'}</code>. O JSON só aceita aspas duplas.</li>
+  <li><strong>Nome de campo sem aspas</strong>: <code>{nome: "Ana"}</code>. Em JSON, todo nome de campo é um texto entre aspas.</li>
+  <li><strong>Comentários</strong> com <code>//</code> ou <code>/* */</code>: não fazem parte do padrão.</li>
+  <li><strong>Valores do Python ou JavaScript</strong>: <code>True</code>, <code>None</code>, <code>undefined</code>, <code>NaN</code>. Use <code>true</code>, <code>false</code> e <code>null</code>.</li>
+  <li><strong>Vírgula como separador decimal</strong>: <code>1,5</code>. Em JSON é sempre ponto: <code>1.5</code>.</li>
+  <li><strong>Barra invertida</strong> em caminhos do Windows: <code>"C:\pasta"</code> precisa ser <code>"C:\\pasta"</code>.</li>
+  <li><strong>Falta de vírgula</strong> entre itens, normalmente depois de colar um bloco novo.</li>
+</ul>
+
+<h2>O que é JSON</h2>
+<p>JSON (JavaScript Object Notation) é o formato de texto mais usado para trocar dados entre sistemas: respostas de APIs, arquivos de configuração, integrações com bancos, marketplaces, PIX, ERPs e aplicativos. Ele tem só seis tipos de valor — <strong>objeto</strong> <code>{ }</code>, <strong>lista</strong> <code>[ ]</code>, <strong>texto</strong> entre aspas, <strong>número</strong>, <code>true</code>/<code>false</code> e <code>null</code> — e regras rígidas, por isso um único caractere fora do lugar faz o sistema recusar o arquivo inteiro.</p>
+
+<h2>Por que usar este validador</h2>
+<ul>
+  <li><strong>Mensagens em português</strong> que dizem o que está errado e como corrigir, em vez de “Unexpected token”.</li>
+  <li><strong>Encontra problemas que outros não mostram</strong>, como campos duplicados e números que perdem precisão.</li>
+  <li><strong>Não altera seus dados</strong>: números e a ordem dos campos são preservados.</li>
+  <li><strong>Privado</strong>: nada é enviado para servidores, ideal para dados de clientes e chaves de API.</li>
+</ul>
+<p>Trabalha também com XML? Use o <a href="/formatador-xml">formatador e validador de XML</a>, que inclui leitura de XML de nota fiscal.</p>

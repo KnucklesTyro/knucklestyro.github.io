@@ -14,6 +14,8 @@ Contato: contato.utilidigital@gmail.com
 - [Gerador de PIX Copia e Cola e QR Code](https://utilidigital.com.br/qrcode-pix): Crie o código PIX copia e cola e o QR Code oficial, com ou sem valor.
 - [Link e QR Code para WhatsApp](https://utilidigital.com.br/qrcode-whatsapp): Link wa.me com mensagem pronta e QR Code para clientes iniciarem a conversa.
 - [Gerador de Senhas Seguras](https://utilidigital.com.br/gerador-senhas): Senhas fortes e aleatórias com medidor de força. Geradas no seu aparelho.
+- [Formatador e Validador de JSON](https://utilidigital.com.br/formatador-json): Embeleze, minifique e valide JSON, com a linha de cada erro explicada e reparo automático.
+- [Formatador e Validador de XML](https://utilidigital.com.br/formatador-xml): Formate e valide XML com explicação de cada erro. Lê o XML da nota fiscal (NF-e).
 - [Conversor Base64](https://utilidigital.com.br/upload-base64): Arquivo ou texto para Base64 e de volta — sem enviar nada para servidores.
 - [Calculadora de Atributos de RPG](https://utilidigital.com.br/calculoDano): Calcule vida, energia, defesa e dano da sua ficha de RPG de mesa.
 

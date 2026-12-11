@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://utilidigital.com.br/calculoDano</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cep</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cnpj</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cpf-cnpj</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/contato</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/gerador-qrcode</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/gerador-senhas</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://utilidigital.com.br/calculoDano</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cep</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cnpj</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cpf-cnpj</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/contato</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/formatador-json</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/formatador-xml</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/gerador-qrcode</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/gerador-senhas</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://utilidigital.com.br/politica-privacidade</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://utilidigital.com.br/qrcode-pix</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://utilidigital.com.br/qrcode-whatsapp</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://utilidigital.com.br/qrcode-pix</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://utilidigital.com.br/qrcode-whatsapp</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://utilidigital.com.br/termos-uso</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://utilidigital.com.br/upload-base64</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://utilidigital.com.br/upload-base64</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/dez26/golpes-pix-fim-de-ano</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/out25/post-qrcode-com-logo</loc><lastmod>2025-10-07</lastmod></url>
