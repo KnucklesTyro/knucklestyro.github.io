@@ -1,0 +1,75 @@
+---
+{
+ "title": "Como ler o XML da nota fiscal (NF-e): o que significa cada parte",
+ "description": "Recebeu o XML de uma NF-e e não entende nada? Veja como abrir o arquivo, onde ficam emitente, produtos, impostos e valor total, e o que significa cada número da chave de acesso.",
+ "date": "2026-12-26",
+ "path": "blog/dez26/como-ler-xml-nota-fiscal",
+ "image": "/assets/img/blog/como-ler-xml-nota-fiscal.webp",
+ "imageAlt": "Capa: Como ler o XML da nota fiscal",
+ "category": "Desenvolvimento",
+ "tool": "xml",
+ "ctaTitle": "Abra o XML da sua nota",
+ "ctaText": "Formate o arquivo e veja chave, emitente, destinatário e valor total — sem instalar nada.",
+ "faq": [
+  {"q": "Preciso guardar o XML da nota fiscal?", "a": "Empresas que emitem ou recebem NF-e devem guardar o arquivo XML (não só o DANFE impresso) pelo prazo exigido pela legislação fiscal, em geral de pelo menos cinco anos. Para o consumidor pessoa física não há essa obrigação, mas o XML ajuda em garantias e trocas."},
+  {"q": "O DANFE é a nota fiscal?", "a": "Não. A nota fiscal eletrônica é o arquivo XML assinado digitalmente. O DANFE é só uma representação impressa simplificada, que acompanha a mercadoria e permite consultar a nota pela chave de acesso."},
+  {"q": "Como saber se uma NF-e é verdadeira?", "a": "Consulte a chave de acesso de 44 dígitos no Portal da Nota Fiscal Eletrônica ou no site da Secretaria da Fazenda do estado do emitente. A nota precisa aparecer como <strong>autorizada</strong>, com os mesmos dados do arquivo."}
+ ]
+}
+---
+<p>Comprou algo pela internet, pediu a nota fiscal e recebeu um arquivo <strong>.xml</strong>? Ao abrir, aparece uma parede de texto com tags como <code>&lt;emit&gt;</code>, <code>&lt;det&gt;</code> e <code>&lt;ICMSTot&gt;</code>. Parece difícil, mas o XML da NF-e segue sempre a mesma estrutura. Em poucos minutos você aprende a encontrar tudo o que importa.</p>
+
+<h2>Primeiro: deixe o arquivo legível</h2>
+<p>O XML da nota costuma vir “minificado”, tudo numa linha só. Abra o arquivo no <a href="/formatador-xml">formatador de XML</a> e clique em <strong>Formatar</strong>: cada informação fica numa linha, com recuo mostrando o que está dentro do quê. A ferramenta também reconhece a NF-e e mostra um resumo com chave, número, data, emitente, destinatário e valor total. O arquivo não sai do seu computador.</p>
+<!--cta-->
+
+<h2>As partes principais do XML</h2>
+<p>Quase toda nota recebida vem dentro de um <code>&lt;nfeProc&gt;</code>, que junta duas coisas: a nota em si (<code>&lt;NFe&gt;</code>) e o <strong>protocolo de autorização</strong> da SEFAZ (<code>&lt;protNFe&gt;</code>). Dentro da nota, as informações ficam em <code>&lt;infNFe&gt;</code>, dividido em blocos:</p>
+<ul>
+  <li><code>&lt;ide&gt;</code> — <strong>identificação</strong>: número da nota (<code>nNF</code>), série, data e hora de emissão (<code>dhEmi</code>), se é de entrada ou saída e o modelo (55 = NF-e, 65 = NFC-e).</li>
+  <li><code>&lt;emit&gt;</code> — <strong>emitente</strong>: quem vendeu. CNPJ, razão social (<code>xNome</code>), nome fantasia, endereço e inscrição estadual.</li>
+  <li><code>&lt;dest&gt;</code> — <strong>destinatário</strong>: quem comprou. CPF ou CNPJ, nome e endereço.</li>
+  <li><code>&lt;det&gt;</code> — <strong>itens</strong>: um bloco para cada produto, numerado (<code>nItem="1"</code>, <code>"2"</code>…).</li>
+  <li><code>&lt;total&gt;</code> — <strong>totais</strong>: valores dos produtos, frete, descontos, impostos e o valor final.</li>
+  <li><code>&lt;transp&gt;</code> — <strong>transporte</strong>: modalidade do frete e transportadora.</li>
+  <li><code>&lt;pag&gt;</code> — <strong>pagamento</strong>: forma de pagamento (dinheiro, cartão, PIX…) e valor.</li>
+  <li><code>&lt;infAdic&gt;</code> — <strong>informações adicionais</strong>: observações livres do vendedor.</li>
+</ul>
+<p>No fim vem a <code>&lt;Signature&gt;</code>, a assinatura digital que garante que ninguém alterou o arquivo.</p>
+
+<h2>Dentro de cada item</h2>
+<p>Em cada <code>&lt;det&gt;</code>, o bloco <code>&lt;prod&gt;</code> traz os dados do produto:</p>
+<ul>
+  <li><code>xProd</code> — descrição do produto;</li>
+  <li><code>qCom</code> e <code>uCom</code> — quantidade e unidade (UN, KG, CX…);</li>
+  <li><code>vUnCom</code> — valor unitário;</li>
+  <li><code>vProd</code> — valor total do item;</li>
+  <li><code>NCM</code> — código de classificação fiscal da mercadoria;</li>
+  <li><code>CFOP</code> — código que indica o tipo de operação (venda, devolução, transferência…).</li>
+</ul>
+<p>Logo abaixo, o bloco <code>&lt;imposto&gt;</code> detalha os tributos daquele item.</p>
+
+<h2>Onde está o valor total</h2>
+<p>Procure <code>&lt;ICMSTot&gt;</code>, dentro de <code>&lt;total&gt;</code>. O campo <code>vNF</code> é o <strong>valor total da nota</strong>. Ao lado aparecem <code>vProd</code> (soma dos produtos), <code>vFrete</code>, <code>vDesc</code> (descontos) e os impostos. O campo <code>vTotTrib</code>, quando existe, mostra a estimativa de tributos que a lei manda informar ao consumidor.</p>
+
+<h2>A chave de acesso, número por número</h2>
+<p>A chave de 44 dígitos fica no atributo <code>Id</code> de <code>&lt;infNFe&gt;</code> (depois do prefixo “NFe”) e identifica a nota em todo o país. Ela não é aleatória:</p>
+<ul>
+  <li><strong>2 dígitos</strong> — código do estado do emitente (35 = São Paulo, 33 = Rio de Janeiro, 31 = Minas Gerais…);</li>
+  <li><strong>4 dígitos</strong> — ano e mês da emissão (2412 = dezembro de 2024);</li>
+  <li><strong>14 dígitos</strong> — CNPJ do emitente;</li>
+  <li><strong>2 dígitos</strong> — modelo (55 = NF-e, 65 = NFC-e);</li>
+  <li><strong>3 dígitos</strong> — série;</li>
+  <li><strong>9 dígitos</strong> — número da nota;</li>
+  <li><strong>1 dígito</strong> — forma de emissão;</li>
+  <li><strong>8 dígitos</strong> — código numérico gerado pelo emitente;</li>
+  <li><strong>1 dígito</strong> — dígito verificador.</li>
+</ul>
+<p>Com os 14 dígitos do CNPJ em mãos, faça uma <a href="/consulta-cnpj">consulta de CNPJ</a> para conferir a empresa que vendeu.</p>
+
+<h2>A nota foi autorizada?</h2>
+<p>No bloco <code>&lt;protNFe&gt;</code>, o campo <code>cStat</code> com o código <strong>100</strong> e a mensagem “Autorizado o uso da NF-e” (em <code>xMotivo</code>) indicam que a SEFAZ aprovou a nota. O número do protocolo fica em <code>nProt</code>. Para ter certeza, consulte a chave de acesso no Portal da Nota Fiscal Eletrônica.</p>
+
+<h2>Cuidado ao editar</h2>
+<p>Use o XML formatado só para <strong>ler</strong>. Como a nota é assinada digitalmente, qualquer alteração — até um espaço — invalida a assinatura. Para guardar ou enviar ao contador, use sempre o <strong>arquivo original</strong>.</p>
+<p>Se o arquivo não abrir ou o sistema disser que o XML é inválido, o <a href="/formatador-xml">validador de XML</a> aponta a linha e o motivo do erro — normalmente um arquivo cortado no download ou um <code>&amp;</code> solto num nome de empresa.</p>

@@ -452,3 +452,4 @@ input[type="file"]::file-selector-button {
 .fmt-where .caret { color: var(--bad); font-weight: 700; }
 @media (max-width: 640px) { .fmt-opts { margin-left: 0; width: 100%; } }
 .hint kbd { font: 600 .72rem var(--mono); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; background: var(--surface-2); }
+.prose .codebox, .article .codebox { margin-bottom: 16px; }

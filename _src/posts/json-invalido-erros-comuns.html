@@ -1,0 +1,79 @@
+---
+{
+ "title": "JSON inválido? Os 8 erros mais comuns e como corrigir cada um",
+ "description": "“Unexpected token”, “JSON.parse: unexpected character”: entenda o que essas mensagens querem dizer, veja os 8 erros de JSON mais comuns com exemplos e corrija em segundos.",
+ "date": "2026-12-19",
+ "path": "blog/dez26/json-invalido-erros-comuns",
+ "image": "/assets/img/blog/json-invalido-erros-comuns.webp",
+ "imageAlt": "Capa: JSON inválido — os 8 erros mais comuns",
+ "category": "Desenvolvimento",
+ "tool": "json",
+ "ctaTitle": "Descubra o erro do seu JSON",
+ "ctaText": "Cole o JSON e veja a linha, a coluna e a explicação do problema — ou use o reparo automático.",
+ "faq": [
+  {"q": "O que significa “Unexpected token” no JSON?", "a": "Que o leitor encontrou um caractere que não podia estar naquele lugar — uma vírgula sobrando, uma aspa simples, uma letra sem aspas. A mensagem diz qual caractere e, às vezes, a posição (contada em caracteres desde o início). Um validador mostra a linha e a coluna exatas."},
+  {"q": "JSON aceita comentários?", "a": "Não. O padrão do JSON não tem comentários. Alguns programas aceitam variações como JSONC ou JSON5 em arquivos de configuração, mas APIs e a maioria dos sistemas recusam. Para documentar, use um campo como <code>\"_obs\"</code> ou um arquivo separado."},
+  {"q": "Qual a diferença entre JSON e um objeto JavaScript?", "a": "O JSON é mais rígido: nomes de campo sempre entre aspas duplas, textos só com aspas duplas, sem vírgula no final, sem comentários, sem <code>undefined</code>, funções ou datas. Todo JSON é um objeto JavaScript válido, mas nem todo objeto JavaScript é JSON."}
+ ]
+}
+---
+<p>Você colou um JSON numa API, numa configuração ou num sistema de integração e recebeu de volta algo como <code>Unexpected token } in JSON at position 1487</code>. A mensagem é verdadeira, mas pouco ajuda: <strong>onde</strong> fica a posição 1487? E por que aquele <code>}</code> está errado?</p>
+<p>A boa notícia é que quase todo JSON inválido cai em um destes oito erros. Conhecendo-os, você resolve em segundos.</p>
+
+<h2>Como ler a mensagem de erro</h2>
+<p>Cada linguagem escreve o erro de um jeito, mas a informação é a mesma: <strong>qual caractere</strong> foi inesperado e <strong>onde</strong>.</p>
+<ul>
+  <li><strong>Chrome e Node.js:</strong> <code>Unexpected token } in JSON at position 1487</code> ou <code>Expected double-quoted property name</code>.</li>
+  <li><strong>Firefox:</strong> <code>JSON.parse: unexpected character at line 12 column 5</code>.</li>
+  <li><strong>Python:</strong> <code>json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 12 column 5</code>.</li>
+</ul>
+<p>“Position” conta caracteres desde o começo do texto, o que é difícil de achar a olho. Cole o JSON no <a href="/formatador-json">validador de JSON</a> e ele mostra a linha, a coluna e uma seta no ponto exato, com a explicação em português.</p>
+<!--cta-->
+
+<h2>1. Vírgula sobrando no final</h2>
+<p>O erro número um. JavaScript aceita, o JSON não.</p>
+<pre class="codebox">{"nome": "Ana", "idade": 30,}   ✗
+{"nome": "Ana", "idade": 30}    ✓</pre>
+<p>Acontece muito quando você apaga o último item de uma lista e esquece a vírgula do penúltimo.</p>
+
+<h2>2. Aspas simples</h2>
+<p>Em JSON, textos e nomes de campo usam <strong>somente aspas duplas</strong>.</p>
+<pre class="codebox">{'nome': 'Ana'}    ✗
+{"nome": "Ana"}    ✓</pre>
+<p>É comum em dados copiados de código Python, que imprime dicionários com aspas simples. Em Python, gere o JSON com <code>json.dumps()</code> em vez de <code>print()</code>.</p>
+
+<h2>3. Nome de campo sem aspas</h2>
+<pre class="codebox">{nome: "Ana"}      ✗
+{"nome": "Ana"}    ✓</pre>
+
+<h2>4. Falta de vírgula entre itens</h2>
+<p>Ao colar um bloco novo no meio de outro, é fácil esquecer a vírgula de ligação. O erro aparece no item <strong>seguinte</strong>, não onde a vírgula falta — por isso olhe a linha anterior à indicada.</p>
+<pre class="codebox">{"a": 1
+ "b": 2}           ✗
+{"a": 1,
+ "b": 2}           ✓</pre>
+
+<h2>5. Comentários</h2>
+<p>JSON não tem comentários. Linhas com <code>//</code> ou blocos <code>/* */</code> fazem a leitura falhar.</p>
+
+<h2>6. True, None, undefined e NaN</h2>
+<p>Os únicos valores especiais do JSON são <code>true</code>, <code>false</code> e <code>null</code>, sempre em minúsculas. <code>True</code> e <code>None</code> (Python), <code>undefined</code> e <code>NaN</code> (JavaScript) não existem.</p>
+
+<h2>7. Vírgula como separador decimal</h2>
+<p>Em português escrevemos 29,90, mas em JSON o número é <code>29.90</code>. Com vírgula, o leitor entende dois valores separados (29 e 90) — e o erro aparece mais adiante. Valores em reais costumam vir de planilhas; confira esse ponto em integrações de preços e pedidos.</p>
+
+<h2>8. Barra invertida e quebra de linha dentro de textos</h2>
+<p>A barra <code>\</code> é um caractere especial em JSON. Caminhos do Windows precisam dela dobrada:</p>
+<pre class="codebox">{"pasta": "C:\notas"}      ✗
+{"pasta": "C:\\notas"}     ✓</pre>
+<p>Pelo mesmo motivo, um texto não pode quebrar de linha no meio: use <code>\n</code> no lugar da quebra.</p>
+
+<h2>Bônus: JSON válido que ainda dá problema</h2>
+<ul>
+  <li><strong>Campo repetido</strong> no mesmo objeto — <code>{"id": 1, "id": 2}</code> é aceito, mas a maioria dos sistemas guarda só o último valor, e o bug fica escondido.</li>
+  <li><strong>Números enormes</strong> — IDs com 17 dígitos ou mais podem ser arredondados por JavaScript. Se é um código, envie como texto: <code>"id": "12345678901234567890"</code>.</li>
+</ul>
+<p>O validador do UtiliDigital mostra esses dois casos como “pontos de atenção”, mesmo quando o JSON é válido.</p>
+
+<h2>Correção rápida</h2>
+<p>Para JSON copiado de código, planilha ou editor de texto, o botão <strong>Reparar</strong> do <a href="/formatador-json">formatador de JSON</a> corrige de uma vez vírgulas sobrando, aspas simples e curvas, campos sem aspas, comentários e valores como <code>True</code> e <code>None</code> — e lista tudo o que mudou. Se você trabalha com nota fiscal ou integrações antigas, veja também o <a href="/formatador-xml">validador de XML</a>.</p>
