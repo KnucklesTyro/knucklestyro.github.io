@@ -1,10 +1,11 @@
 # Publica sozinho os posts agendados (data futura em _src/posts) e atualiza sitemap/feed.
-# Roda todo dia às 06:00 de Brasília e também pode ser disparado à mão na aba Actions.
+# Tenta várias vezes por dia (o agendador do GitHub atrasa horas ou pula execuções);
+# se não há post novo, não faz nada. Também pode ser disparado à mão na aba Actions.
 name: Publicar posts agendados
 
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "7 3,6,9,11,13,16,19,22 * * *"   # UTC; 3 = 00:07 de Brasília
   workflow_dispatch:
 
 permissions:
