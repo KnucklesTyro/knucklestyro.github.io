@@ -399,9 +399,19 @@ function renderBlog() {
 }
 
 // ---------------------------------------------------------------- arquivos auxiliares
+// data real da última mudança: se a página gerada é igual à que está no disco, mantém a do sitemap atual
+function lastmodFor(p) {
+  const read = f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n') : '';
+  const file = (p.path || 'index') + '.html';
+  const loc = `<loc>${abs(p.path)}</loc><lastmod>`;
+  const map = read('sitemap.xml');
+  const at = map.indexOf(loc);
+  if (at < 0 || read(file) !== out.get(file)) return TODAY;
+  return map.slice(at + loc.length, at + loc.length + 10);
+}
 function sitemap(pages) {
   const items = [
-    ...pages.filter(p => !p.noindex).map(p => ({ loc: abs(p.path), lastmod: p.updated || TODAY })),
+    ...pages.filter(p => !p.noindex).map(p => ({ loc: abs(p.path), lastmod: p.updated || lastmodFor(p) })),
     { loc: abs('blog'), lastmod: POSTS.filter(isLive)[0]?.date || TODAY },
     ...POSTS.filter(isLive).map(p => ({ loc: abs(p.path), lastmod: p.updated || p.date })),
   ];
