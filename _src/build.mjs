@@ -187,7 +187,7 @@ function footer() {
         <p class="about">Ferramentas online gratuitas para o dia a dia: documentos, PIX, QR Code e segurança. Sem cadastro, direto no navegador.</p></div>
       ${col('Ferramentas', TOOLS.slice(0, 6).map(t => [url(t.path), t.short]))}
       ${col('Mais', [['/formatador-json', 'Formatador JSON'], ['/formatador-xml', 'Formatador XML'], ['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/calculoDano', 'Atributos de RPG'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
-      ${col('Institucional', [['/contato', 'Contato'], ['/politica-privacidade', 'Política de Privacidade'], ['/termos-uso', 'Termos de Uso']])}
+      ${col('Institucional', [['/sobre', 'Sobre'], ['/contato', 'Contato'], ['/politica-privacidade', 'Política de Privacidade'], ['/termos-uso', 'Termos de Uso']])}
     </div>
     <div class="foot-bottom"><span>© 2025–${TODAY.slice(0, 4)} ${NAME}. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
   </div>
@@ -466,6 +466,7 @@ ${live.map(p => `- [${p.title}](${abs(p.path)}): ${p.description}`).join('\n')}
 
 - [Política de Privacidade](${abs('politica-privacidade')})
 - [Termos de Uso](${abs('termos-uso')})
+- [Sobre](${abs('sobre')})
 - [Contato](${abs('contato')})
 `;
 }

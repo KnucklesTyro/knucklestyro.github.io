@@ -367,6 +367,7 @@ input[type="file"]::file-selector-button {
 /* ---------- Content (SEO text / articles) ---------- */
 .prose { color: var(--text-2); font-size: 1.02rem; line-height: 1.75; }
 .prose h2 { margin-top: 1.8em; color: var(--text); }
+.layout.single .prose > h2:first-child { margin-top: 0; }
 .prose h3 { margin-top: 1.5em; color: var(--text); }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.1em; }
 .prose li { margin: .35em 0; }
