@@ -1,0 +1,106 @@
+---
+{
+ "path": "pegar-cor-imagem",
+ "tool": "cor-imagem",
+ "title": "Pegar Cor de Imagem Online: código HEX, RGB e CMYK de qualquer pixel",
+ "h1": "Pegar cor de imagem",
+ "description": "Envie uma imagem e clique em qualquer ponto para ver a cor em HEX, RGB, CMYK e HSL. Conta-gotas com lupa, cores principais da imagem e histórico. Grátis e sem enviar a imagem.",
+ "lead": "Envie uma foto, um print ou um logotipo e clique em qualquer ponto para descobrir o código exato da cor. A imagem é aberta no seu navegador e não é enviada para nenhum servidor.",
+ "scripts": ["/assets/js/cor-imagem.js"],
+ "related": ["qrcode", "base64", "json"],
+ "faq": [
+  {"q": "Minha imagem é enviada para algum servidor?", "a": "Não. A imagem é aberta e lida pelo próprio navegador, com o recurso de canvas do HTML. Nada sai do seu aparelho: você pode até desligar a internet depois de abrir a página."},
+  {"q": "O CMYK mostrado é o mesmo que a gráfica vai usar?", "a": "É uma conversão matemática direta do RGB, ótima como ponto de partida. A gráfica usa perfis de cor (como o FOGRA ou o SWOP) que mudam um pouco os valores. Para impressão profissional, confirme a cor no programa de design com o perfil da gráfica."},
+  {"q": "Por que a cor parece um pouco diferente da que eu esperava?", "a": "Fotos em JPG têm compressão, que mistura levemente pixels vizinhos, e as bordas de textos e formas têm pixels de transição. Para pegar a cor de uma área, use a amostra <strong>3×3</strong> ou <strong>5×5</strong>, que tira a média dos pixels em volta."},
+  {"q": "Funciona no celular?", "a": "Sim. Toque na imagem e arraste o dedo: uma lupa aparece acima do dedo mostrando os pixels. Ao soltar, a cor fica guardada no histórico."},
+  {"q": "Qual a diferença entre HEX, RGB, CMYK e HSL?", "a": "São jeitos diferentes de escrever a mesma cor. <strong>HEX</strong> (#1F6FEB) e <strong>RGB</strong> são usados em sites, apps e no Canva. <strong>CMYK</strong> é o padrão da impressão. <strong>HSL</strong> separa tom, saturação e luminosidade, o que facilita criar variações mais claras ou escuras."},
+  {"q": "Consigo pegar a cor de um print da tela?", "a": "Sim. Tire o print (no Windows, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) e cole aqui com <kbd>Ctrl</kbd>+<kbd>V</kbd>. Não precisa salvar o arquivo."}
+ ]
+}
+---
+<section class="panel pk">
+  <div class="pk-grid">
+    <div class="pk-main">
+      <div class="pk-stage" id="pk-stage">
+        <div class="drop" id="pk-drop" role="button" tabindex="0" aria-label="Escolher imagem">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          <strong>Arraste uma imagem aqui ou toque para escolher</strong>
+          <span class="hint">JPG, PNG, WebP, GIF, BMP ou SVG · ou cole um print com <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+        </div>
+        <div class="pk-canvas-wrap">
+          <canvas id="pk-view" hidden aria-label="Imagem: clique para pegar a cor do ponto"></canvas>
+          <span class="pk-mark" id="pk-mark" hidden></span>
+          <div class="pk-loupe" id="pk-loupe-box" hidden aria-hidden="true"><canvas id="pk-loupe"></canvas><span id="pk-loupe-hex"></span></div>
+        </div>
+      </div>
+      <div class="pk-quick" id="pk-quick" hidden><span class="pk-dot" id="pk-quick-dot"></span><code id="pk-quick-hex"></code><button type="button" class="btn btn-sm" id="pk-quick-copy" data-copy="">Copiar</button><a href="#pk-swatch" class="hint">RGB e CMYK ↓</a></div>
+      <input type="file" id="pk-file" accept="image/*" hidden>
+      <div class="pk-bar">
+        <span class="hint" id="pk-info"></span>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="pk-open">Abrir imagem</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pk-sample">Imagem de exemplo</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pk-clear">Limpar</button>
+        </div>
+      </div>
+      <p class="hint" id="pk-tip" hidden>Passe o mouse para ver a lupa e clique para guardar a cor. No celular, toque e arraste. Com a imagem selecionada, as setas do teclado movem o ponto 1 pixel (com <kbd>Shift</kbd>, 10).</p>
+      <div class="result" id="pk-status" role="status"></div>
+    </div>
+
+    <aside class="pk-side" aria-label="Cor escolhida">
+      <div class="pk-swatch" id="pk-swatch" aria-live="polite"><span>Clique na imagem</span></div>
+      <dl class="pk-values empty" id="pk-values">
+        <div><dt>HEX</dt><dd><code id="pk-hex">—</code><button type="button" class="btn btn-ghost btn-sm pk-cp" id="pk-hex-copy" data-copy="" disabled aria-label="Copiar HEX" title="Copiar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+        <div><dt>RGB</dt><dd><code id="pk-rgb">—</code><button type="button" class="btn btn-ghost btn-sm pk-cp" id="pk-rgb-copy" data-copy="" disabled aria-label="Copiar RGB" title="Copiar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+        <div><dt>CMYK</dt><dd><code id="pk-cmyk">—</code><button type="button" class="btn btn-ghost btn-sm pk-cp" id="pk-cmyk-copy" data-copy="" disabled aria-label="Copiar CMYK" title="Copiar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+        <div><dt>HSL</dt><dd><code id="pk-hsl">—</code><button type="button" class="btn btn-ghost btn-sm pk-cp" id="pk-hsl-copy" data-copy="" disabled aria-label="Copiar HSL" title="Copiar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></dd></div>
+      </dl>
+      <p class="hint" id="pk-alpha" hidden></p>
+      <div class="pk-opt">
+        <span class="label">Amostra</span>
+        <div class="seg" role="radiogroup" aria-label="Tamanho da amostra">
+          <label><input type="radio" name="pk-sample" value="1" checked><span>1 pixel</span></label>
+          <label><input type="radio" name="pk-sample" value="3"><span>3×3</span></label>
+          <label><input type="radio" name="pk-sample" value="5"><span>5×5</span></label>
+        </div>
+      </div>
+      <div class="pk-block" id="pk-palette-wrap" hidden>
+        <span class="label">Cores principais da imagem</span>
+        <div class="pk-chips" id="pk-palette"></div>
+      </div>
+      <div class="pk-block">
+        <span class="label">Suas cores</span>
+        <div class="pk-chips" id="pk-history"></div>
+        <div class="btn-row" id="pk-history-actions" hidden>
+          <button type="button" class="btn btn-ghost btn-sm" id="pk-history-copy">Copiar todas (HEX)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pk-history-clear">Limpar</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<!-- conteudo -->
+<h2>Como pegar a cor de uma imagem</h2>
+<ol>
+  <li><strong>Abra a imagem:</strong> arraste o arquivo para o quadro, toque para escolher ou cole um print com <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+  <li><strong>Mire com a lupa:</strong> ao passar o mouse, a lupa amplia os pixels em volta para você acertar o ponto exato. No celular, toque e arraste o dedo.</li>
+  <li><strong>Clique para guardar:</strong> a cor aparece em HEX, RGB, CMYK e HSL, cada formato com seu botão de copiar, e entra na lista "Suas cores".</li>
+</ol>
+<p>As <strong>cores principais da imagem</strong> aparecem sozinhas assim que a imagem abre. Elas ajudam a montar uma paleta a partir de um logotipo ou de uma foto de produto.</p>
+
+<h2>Para que serve</h2>
+<ul>
+  <li><strong>Identidade visual:</strong> descobrir o código exato da cor de um logotipo para usar no site, no Canva ou no Instagram.</li>
+  <li><strong>Impressão:</strong> ter o CMYK aproximado de uma cor para passar para a gráfica.</li>
+  <li><strong>Sites e apps:</strong> copiar o HEX ou o RGB de um print para usar no CSS ou no Figma.</li>
+  <li><strong>Combinar cores:</strong> tirar a paleta de uma foto que você gostou para usar numa apresentação ou numa arte.</li>
+</ul>
+
+<h2>Os formatos de cor, em uma frase cada</h2>
+<ul>
+  <li><strong>HEX</strong> (<code>#1F6FEB</code>): a cor em hexadecimal, o formato mais usado em sites, no Canva e em programas de design.</li>
+  <li><strong>RGB</strong> (<code>rgb(31, 111, 235)</code>): quanto de vermelho, verde e azul, de 0 a 255. É como a tela forma as cores.</li>
+  <li><strong>CMYK</strong> (<code>cmyk(87%, 53%, 0%, 8%)</code>): ciano, magenta, amarelo e preto, as tintas da impressão.</li>
+  <li><strong>HSL</strong> (<code>hsl(216, 83%, 52%)</code>): tom, saturação e luminosidade. Mudando só a luminosidade, você cria versões mais claras ou mais escuras da mesma cor.</li>
+</ul>
+<p>Vai usar a cor num QR Code? No <a href="/gerador-qrcode">Gerador de QR Code</a> você escolhe as cores do QR: use o HEX que pegou aqui para deixá-lo com as cores da sua marca.</p>
