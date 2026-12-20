@@ -1,28 +1,88 @@
 ---
 {
- "title": "Boas Práticas para Criar e Guardar Senhas com Segurança",
- "description": "Como criar senhas fortes, onde guardá-las com segurança e por que um gerenciador de senhas é a melhor escolha.",
+ "title": "Senhas seguras: guia completo para criar, guardar e trocar",
+ "description": "O que realmente deixa uma senha forte, onde guardar, quando trocar e o que fazer se ela vazar. Com contas de tempo, exemplos e um plano de 30 minutos.",
  "date": "2025-09-22",
+ "updated": "2026-12-20",
  "path": "blog/set25/posts-criar-senhas",
  "image": "/assets/img/blog/senhas.webp",
  "category": "Segurança",
- "tool": "senhas"
+ "tool": "senhas",
+ "ctaTitle": "Crie uma senha forte agora",
+ "ctaText": "De 6 a 64 caracteres, gerada no seu aparelho e com medidor de força.",
+ "faq": [
+  {"q": "Preciso trocar minhas senhas todo mês?", "a": "Não. O NIST, órgão de padrões dos Estados Unidos, orienta os sites a <strong>não exigir troca periódica</strong>. Troque quando houver sinal de vazamento, invasão ou se você contou a senha a alguém."},
+  {"q": "Posso anotar a senha em papel?", "a": "Pode, desde que o papel fique em um lugar seguro em casa. O CERT.br inclui essa opção ao lado do gerenciador de senhas. O que não dá é colar no monitor ou deixar em um bloco de notas sem proteção no celular."},
+  {"q": "É seguro salvar a senha no navegador?", "a": "Para a maioria das pessoas, sim, e é bem melhor do que repetir a mesma senha. O cuidado é proteger o aparelho com bloqueio de tela e a conta do navegador com verificação em duas etapas."},
+  {"q": "O que é melhor: senha curta cheia de símbolos ou senha longa?", "a": "Longa. Cada caractere a mais multiplica o número de combinações, enquanto trocar uma letra por símbolo em uma palavra conhecida (como S3nh@) é um truque que os programas de invasão já testam."}
+ ],
+ "sources": [
+  {"t": "CERT.br: fascículo Autenticação, da Cartilha de Segurança para Internet", "u": "https://cartilha.cert.br/fasciculos/autenticacao/fasciculo-autenticacao.pdf"},
+  {"t": "NIST SP 800-63B-4: requisitos para senhas (em inglês)", "u": "https://pages.nist.gov/800-63-4/sp800-63b.html"},
+  {"t": "Have I Been Pwned: consulta de e-mails em vazamentos conhecidos (em inglês)", "u": "https://haveibeenpwned.com"}
+ ]
 }
 ---
-<p>Manter suas senhas seguras é uma das medidas mais importantes para proteger seus dados pessoais e profissionais. Uma senha fraca ou mal armazenada pode facilitar ataques e acessos indevidos às suas contas.</p>
-<h2>1. Crie Senhas Fortes</h2>
+<p>A maior parte das contas não é invadida por um gênio que adivinhou a senha. O caminho comum é mais simples: um site qualquer vaza, a lista de e-mails e senhas circula, e programas testam a mesma combinação no e-mail, no banco e nas redes sociais de cada pessoa. Se você repete senha, um vazamento em uma loja pequena abre a porta de tudo.</p>
+<p>Por isso, este guia começa por uma regra e deixa o resto em segundo lugar: <strong>uma senha diferente para cada conta</strong>.</p>
+
+<h2>O que deixa uma senha forte</h2>
+<p>Força é a quantidade de tentativas que alguém precisa fazer até acertar. Ela depende do tamanho, da variedade de caracteres e, principalmente, de a senha ser aleatória. Veja como o tamanho muda a conta:</p>
+<div class="table-wrap"><table>
+<tr><th>Senha aleatória</th><th>Combinações possíveis</th><th>Tempo para testar todas*</th></tr>
+<tr><td>8 letras minúsculas</td><td>cerca de 209 bilhões</td><td>21 segundos</td></tr>
+<tr><td>8 letras e números</td><td>cerca de 218 trilhões</td><td>6 horas</td></tr>
+<tr><td>8 com símbolos</td><td>cerca de 6 quatrilhões</td><td>7 dias</td></tr>
+<tr><td>12 com símbolos</td><td>cerca de 476 sextilhões</td><td>1,5 milhão de anos</td></tr>
+</table></div>
+<p><small>* Conta nossa, supondo um ataque de 10 bilhões de tentativas por segundo contra uma base vazada e mal protegida. Na tela de login de um site, que limita tentativas, seria muito mais lento.</small></p>
+<p>A tabela só vale para senhas <strong>sorteadas</strong>. “Flamengo2026!” tem 13 caracteres, maiúscula, número e símbolo, e mesmo assim é fraca: time, ano e ponto de exclamação no fim estão entre os primeiros palpites.</p>
+
+<h3>O que evitar</h3>
 <ul>
-<li>Use pelo menos 12 caracteres.</li>
-<li>Misture letras maiúsculas, minúsculas, números e símbolos.</li>
-<li>Evite informações óbvias, como datas de aniversário ou nomes de familiares.</li>
+  <li>Nome, apelido, data de nascimento, placa, time, nome de filho ou de pet.</li>
+  <li>Sequências de teclado, como <code>qwerty</code>, <code>123456</code> e <code>1q2w3e</code>.</li>
+  <li>Palavra comum com letras trocadas: <code>S3nh@F0rt3</code>.</li>
+  <li>Uma senha “base” com o nome do site no fim, como <code>Maria#insta</code> e <code>Maria#banco</code>. Quem descobre uma, deduz as outras.</li>
 </ul>
-<h2>2. Não Reutilize Senhas</h2>
-<p>Usar a mesma senha em vários serviços é um erro comum. Se um site for comprometido, todos os outros estarão em risco. Prefira senhas únicas para cada conta.</p>
-<h2>3. Utilize um Gerenciador de Senhas</h2>
-<p>Ferramentas de gerenciamento de senhas ajudam a criar e armazenar combinações seguras, evitando que você precise memorizar todas elas.</p>
-<h2>4. Ative a Autenticação de Dois Fatores (2FA)</h2>
-<p>Mesmo que sua senha seja descoberta, a 2FA adiciona uma camada extra de segurança, exigindo um código adicional para acessar sua conta.</p>
-<h2>5. Guarde Senhas com Segurança</h2>
-<p>Jamais anote suas senhas em papéis soltos ou blocos de notas do celular. Prefira cofres digitais ou apps de senhas confiáveis.</p>
-<h2>Conclusão</h2>
-<p>Criar e guardar senhas fortes não precisa ser complicado. Com as práticas corretas, você mantém suas contas mais protegidas e reduz o risco de ataques cibernéticos.</p>
+
+<h2>Dois jeitos de criar uma senha boa</h2>
+<h3>1. Deixe um gerador sortear</h3>
+<p>Serve para quase tudo, porque você não vai digitar nem decorar. Use <strong>16 caracteres ou mais</strong>, com letras, números e símbolos. O nosso <a href="/gerador-senhas">gerador de senhas</a> faz o sorteio no seu aparelho e mostra a força do resultado.</p>
+<h3>2. Monte uma frase com palavras aleatórias</h3>
+<p>Serve para as poucas senhas que você precisa lembrar: a do e-mail principal, a do computador e a do gerenciador de senhas. O CERT.br sugere, por exemplo, três palavras aleatórias, reforçadas com outros caracteres. Prefira quatro ou mais:</p>
+<div class="codebox">girafa-Boleto-neblina-47-tamanco</div>
+<p>As palavras não podem ter relação entre si, nem vir de música, versículo ou frase famosa. E não use o exemplo acima: a partir do momento em que ele foi publicado, deixou de ser secreto.</p>
+<!--cta-->
+
+<h2>Onde guardar</h2>
+<div class="table-wrap"><table>
+<tr><th>Opção</th><th>Bom para</th><th>Cuidado</th></tr>
+<tr><td>Gerenciador de senhas (Bitwarden, 1Password e outros)</td><td>Quem usa celular e computador de marcas diferentes</td><td>A senha mestra precisa ser a melhor que você tem</td></tr>
+<tr><td>Senhas do Google ou da Apple</td><td>Quem quer o mais simples, já instalado</td><td>Proteja a conta com duas etapas e o aparelho com bloqueio</td></tr>
+<tr><td>Papel em lugar seguro, em casa</td><td>Pessoas mais velhas e códigos de reserva</td><td>Nunca na carteira nem ao lado do computador</td></tr>
+<tr><td>Bloco de notas, WhatsApp ou e-mail para si mesmo</td><td>Nada</td><td>Quem pegar o celular desbloqueado leva tudo</td></tr>
+</table></div>
+<p>Um ganho pouco lembrado do gerenciador: ele só preenche a senha no endereço certo. Se você cair em uma página falsa do banco, o campo fica vazio, e isso já é um aviso. Explicamos esse tipo de página no guia de <a href="/blog/set25/post-phishing">phishing</a>.</p>
+
+<h2>Quando trocar (e quando não precisa)</h2>
+<p>A velha regra de trocar a cada 90 dias saiu de moda por um bom motivo: as pessoas passam de <code>Senha01</code> para <code>Senha02</code>. A norma atual do NIST diz que os sites não devem exigir troca periódica, e sim forçar a troca quando houver evidência de que a senha foi comprometida. Na prática, troque quando:</p>
+<ul>
+  <li>o serviço avisar sobre um vazamento;</li>
+  <li>o celular ou navegador disser que a senha apareceu em uma lista vazada;</li>
+  <li>você tiver digitado a senha em um site suspeito ou em um computador público;</li>
+  <li>alguém que sabia a senha não deveria mais ter acesso.</li>
+</ul>
+<p>Se a senha era repetida, troque em <strong>todos</strong> os lugares em que ela era usada.</p>
+
+<h2>Plano de 30 minutos</h2>
+<ol>
+  <li><strong>E-mail principal (10 min).</strong> É a conta mais importante, porque é por ela que se recuperam as outras. Crie uma senha nova e ative a <a href="/blog/set25/posts-2fa">verificação em duas etapas</a>.</li>
+  <li><strong>Gerenciador (5 min).</strong> Escolha um e crie a senha mestra com a técnica das palavras.</li>
+  <li><strong>Banco, gov.br e WhatsApp (10 min).</strong> Senhas únicas e duas etapas em todos.</li>
+  <li><strong>Consulta de vazamentos (5 min).</strong> Digite seu e-mail no Have I Been Pwned. Ele mostra em quais vazamentos conhecidos o endereço aparece. Troque as senhas desses sites.</li>
+</ol>
+<p>O resto pode ser aos poucos: sempre que entrar em um site com senha repetida, aproveite e troque.</p>
+
+<h2>Senha boa não resolve tudo</h2>
+<p>Ela não protege contra entregar a senha a um golpista nem contra um aparelho infectado. Complete com três hábitos: mantenha celular e navegador atualizados, instale aplicativos só pelas lojas oficiais e não confie em um site só porque ele tem <strong>cadeado</strong>. O cadeado indica que a conexão é protegida, não que o dono do site é honesto. Páginas de golpe também têm.</p>

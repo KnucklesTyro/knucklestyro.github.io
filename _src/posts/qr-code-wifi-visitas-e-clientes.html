@@ -1,0 +1,76 @@
+---
+{
+ "title": "QR Code de Wi-Fi: como criar e deixar visitas e clientes conectarem sozinhos",
+ "description": "Monte um QR Code que conecta na rede sem ditar a senha. Veja o texto certo, o que fazer com símbolos na senha e por que usar uma rede de visitantes.",
+ "date": "2027-01-09",
+ "path": "blog/jan27/qr-code-wifi-visitas-e-clientes",
+ "image": "/assets/img/blog/qr-code-wifi.webp",
+ "imageAlt": "Capa: como criar um QR Code de Wi-Fi",
+ "category": "QR Code",
+ "tool": "qrcode",
+ "ctaTitle": "Gere o QR Code da sua rede",
+ "ctaText": "Cole o texto do Wi-Fi e baixe em PNG ou SVG, pronto para imprimir.",
+ "faq": [
+  {"q": "Quem lê o código consegue ver a senha?", "a": "Sim. A senha está escrita no código e qualquer leitor de QR Code mostra o texto. Por isso, use uma rede de visitantes, não a principal."},
+  {"q": "Mudei a senha. O QR Code continua funcionando?", "a": "Não. A senha antiga está gravada na imagem. Gere outro código e troque o impresso."},
+  {"q": "A senha fica guardada no site ao gerar o código?", "a": "No nosso gerador, não. O QR Code é desenhado no seu navegador e o texto não é enviado para nenhum servidor."}
+ ]
+}
+---
+<p>“Qual é a senha do Wi-Fi?” Em casa, é a pergunta de toda visita. Em um café ou salão, interrompe o atendimento várias vezes por dia. Com um QR Code na parede, a pessoa aponta a câmera, toca em conectar e pronto: ninguém dita letra maiúscula, underline e arroba.</p>
+
+<h2>O texto que vai dentro do código</h2>
+<p>O QR Code de Wi-Fi é um texto em um formato combinado, que as câmeras de iPhone e Android reconhecem:</p>
+<div class="codebox">WIFI:T:WPA;S:NomeDaRede;P:SenhaDaRede;;</div>
+<div class="table-wrap"><table>
+<tr><th>Parte</th><th>O que é</th></tr>
+<tr><td><code>T:WPA</code></td><td>Tipo de segurança. Use <code>WPA</code> também para WPA2, o mais comum.</td></tr>
+<tr><td><code>S:</code></td><td>Nome da rede, idêntico ao que aparece no celular, com maiúsculas e espaços.</td></tr>
+<tr><td><code>P:</code></td><td>A senha.</td></tr>
+<tr><td><code>;;</code></td><td>Fim do texto. Os dois pontos e vírgulas são necessários.</td></tr>
+</table></div>
+<p>Exemplo para uma rede chamada <em>Cafe Central Visitantes</em>:</p>
+<div class="codebox">WIFI:T:WPA;S:Cafe Central Visitantes;P:paodequeijo2027;;</div>
+<p>Rede sem senha usa <code>T:nopass</code>. Rede oculta precisa de <code>H:true;</code> antes do último ponto e vírgula.</p>
+
+<h3>Senha com símbolo: o detalhe que quebra o código</h3>
+<p>Alguns símbolos fazem parte do próprio formato. Se a senha ou o nome da rede tiver <code>;</code> <code>,</code> <code>:</code> <code>"</code> ou <code>\</code>, coloque uma barra invertida antes. A senha <code>casa;123</code> entra assim:</p>
+<div class="codebox">WIFI:T:WPA;S:MinhaRede;P:casa\;123;;</div>
+<p>Para evitar dor de cabeça, use na rede de visitantes uma senha longa só com letras e números.</p>
+
+<h2>Passo a passo</h2>
+<ol>
+  <li>Copie o modelo e troque o nome da rede e a senha.</li>
+  <li>Cole no <a href="/gerador-qrcode">gerador de QR Code</a>. O código aparece na hora.</li>
+  <li>Baixe em PNG para imprimir em casa ou em SVG para a gráfica.</li>
+  <li>Teste com o Wi-Fi do celular <strong>desconectado dessa rede</strong>. Se já estiver conectado, você não vai saber se funcionou.</li>
+</ol>
+<!--cta-->
+
+<h2>Não entregue a rede principal</h2>
+<p>Quem entra na sua rede pode enxergar outros aparelhos conectados nela: impressora, câmera, computador do caixa. E o código entrega a senha a qualquer pessoa que o fotografar. A solução está no próprio roteador:</p>
+<ol>
+  <li>Acesse as configurações do roteador pelo aplicativo da operadora ou do fabricante.</li>
+  <li>Procure <strong>Rede de visitantes</strong> ou <em>Guest</em>.</li>
+  <li>Ative, dê outro nome e outra senha e deixe marcada a opção que impede o acesso à rede local.</li>
+  <li>Se houver limite de velocidade, use: um cliente vendo vídeo não derruba a máquina de cartão.</li>
+</ol>
+<p>Se o roteador não tiver essa opção, vale pedir à operadora. Em comércio, nunca deixe o sistema de vendas na mesma rede dos clientes.</p>
+
+<h2>Como deixar no ambiente</h2>
+<ul>
+  <li><strong>Escreva o que fazer:</strong> “Aponte a câmera para conectar no Wi-Fi”.</li>
+  <li><strong>Inclua o nome da rede e a senha</strong> em letra pequena. Notebook não costuma ler QR Code, e celulares antigos também podem falhar.</li>
+  <li><strong>Tamanho:</strong> 4 cm de lado na mesa, 10 cm ou mais na parede.</li>
+  <li><strong>Longe da rua:</strong> um código visível pela vitrine dá internet grátis para a calçada inteira.</li>
+</ul>
+
+<h2>Quando não funciona</h2>
+<div class="table-wrap"><table>
+<tr><th>Problema</th><th>Causa provável</th></tr>
+<tr><td>A câmera mostra só o texto</td><td>Falta o <code>WIFI:</code> no início ou o <code>;;</code> no fim</td></tr>
+<tr><td>Diz que não encontrou a rede</td><td>Nome com maiúscula ou espaço diferente</td></tr>
+<tr><td>Pede a senha de novo</td><td>Senha errada ou símbolo sem a barra invertida</td></tr>
+<tr><td>Conecta em um celular e não em outro</td><td>Rede só em 5 GHz ou só em WPA3, que aparelhos antigos não suportam</td></tr>
+</table></div>
+<p>Para um celular só, nem precisa de gerador: no Android, abra a rede nas configurações de Wi-Fi e toque em compartilhar, e o aparelho mostra um QR Code na tela. O impresso compensa quando a pergunta se repete.</p>

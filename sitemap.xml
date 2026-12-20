@@ -1,34 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://utilidigital.com.br/calculoDano</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cep</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cnpj</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/consulta-cpf-cnpj</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/contato</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/formatador-json</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/formatador-xml</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/gerador-qrcode</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/gerador-senhas</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://utilidigital.com.br/pegar-cor-imagem</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cep</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cnpj</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/consulta-cpf-cnpj</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/contato</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/formatador-json</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/formatador-xml</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/gerador-qrcode</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/gerador-senhas</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/pegar-cor-imagem</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://utilidigital.com.br/politica-privacidade</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://utilidigital.com.br/qrcode-pix</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/qrcode-whatsapp</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://utilidigital.com.br/sobre</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://utilidigital.com.br/qrcode-pix</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/qrcode-whatsapp</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/sobre</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://utilidigital.com.br/termos-uso</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://utilidigital.com.br/upload-base64</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://utilidigital.com.br/upload-base64</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/dez26/json-invalido-erros-comuns</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/dez26/consulta-cnpj-o-que-significa</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/dez26/como-saber-se-loja-online-e-confiavel</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://utilidigital.com.br/blog/dez26/golpes-pix-fim-de-ano</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/out25/post-qrcode-com-logo</loc><lastmod>2025-10-07</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/out25/post-oquee-qrcode</loc><lastmod>2025-10-03</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/posts-2fa</loc><lastmod>2025-09-23</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/posts-criar-senhas</loc><lastmod>2025-09-22</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/post-phishing</loc><lastmod>2025-09-22</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/post-dicas-seguranca-digital</loc><lastmod>2025-09-20</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/post-cpf-cnpj</loc><lastmod>2025-09-19</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/post-base64</loc><lastmod>2025-09-17</lastmod></url>
-  <url><loc>https://utilidigital.com.br/blog/set25/post-senhas</loc><lastmod>2025-09-17</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/out25/post-qrcode-com-logo</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/out25/post-oquee-qrcode</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/set25/posts-2fa</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/set25/post-phishing</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/set25/posts-criar-senhas</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/set25/post-cpf-cnpj</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://utilidigital.com.br/blog/set25/post-base64</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

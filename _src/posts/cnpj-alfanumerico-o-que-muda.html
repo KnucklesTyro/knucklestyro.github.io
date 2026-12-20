@@ -1,0 +1,91 @@
+---
+{
+ "title": "CNPJ com letras: o que mudou e o que conferir no seu sistema",
+ "description": "O CNPJ alfanumérico começou em julho de 2026. Veja quem recebe, por que o seu número não muda, como é feita a conta dos dígitos e o que testar em planilhas e sistemas.",
+ "date": "2027-01-13",
+ "path": "blog/jan27/cnpj-alfanumerico-o-que-muda",
+ "image": "/assets/img/blog/cnpj-alfanumerico.webp",
+ "imageAlt": "Capa: CNPJ com letras, o que mudou",
+ "category": "Documentos",
+ "tool": "cpf-cnpj",
+ "ctaTitle": "Teste com um CNPJ com letras",
+ "ctaText": "Valide ou gere CNPJs alfanuméricos de teste, com a conta oficial dos dígitos.",
+ "faq": [
+  {"q": "Preciso trocar o CNPJ da minha empresa?", "a": "Não. A Receita Federal informa que os números existentes continuam iguais e que nenhuma providência é necessária junto aos órgãos públicos."},
+  {"q": "Um MEI novo pode receber CNPJ com letras?", "a": "Pode. Segundo a Receita, quem já é MEI mantém o número, mas novas inscrições podem vir no formato alfanumérico."},
+  {"q": "As letras indicam o estado ou o tipo de empresa?", "a": "Não. A Receita afirma que elas são aleatórias e não têm relação com estado, natureza jurídica ou atividade."}
+ ],
+ "sources": [
+  {"t": "Receita Federal: página do CNPJ alfanumérico", "u": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico"},
+  {"t": "Receita Federal: perguntas e respostas sobre o CNPJ alfanumérico (PDF)", "u": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf"}
+ ]
+}
+---
+<p>Se aparecer um CNPJ como <code>12.ABC.345/01DE-35</code>, não é erro de digitação. Desde julho de 2026, novas inscrições podem ter letras. O motivo é simples: a procura por números cresceu, e incluir letras multiplica as combinações sem mudar o tamanho.</p>
+
+<h2>O que mudou e o que ficou igual</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Antes</th><th>Agora, em inscrições novas</th></tr>
+<tr><td>Tamanho</td><td>14</td><td>14</td></tr>
+<tr><td>Raiz (8 primeiros)</td><td>Só números</td><td>Números e letras de A a Z</td></tr>
+<tr><td>Ordem (4 seguintes)</td><td>Só números</td><td>Números e letras de A a Z</td></tr>
+<tr><td>Dígitos finais (2)</td><td>Só números</td><td>Só números</td></tr>
+<tr><td>Pontuação</td><td>00.000.000/0000-00</td><td>A mesma</td></tr>
+</table></div>
+<p>Três pontos que geram dúvida, conforme as respostas da Receita Federal:</p>
+<ul>
+  <li><strong>Quem já tem CNPJ não faz nada.</strong> O número continua válido.</li>
+  <li><strong>Uma filial nova pode ter letras</strong>, mesmo que a matriz seja só de números, como <code>12.345.678/000A-08</code>.</li>
+  <li><strong>Os dois formatos convivem.</strong> Uma inscrição nova ainda pode sair só com números.</li>
+</ul>
+
+<h2>Como fica a conta dos dígitos</h2>
+<p>O método é o mesmo de antes, o módulo 11. A novidade é transformar cada caractere em número: pega-se o código dele na tabela ASCII e subtrai-se 48. Assim, <code>0</code> a <code>9</code> continuam valendo 0 a 9, <code>A</code> vale 17, <code>B</code> vale 18, até <code>Z</code>, que vale 42.</p>
+<p>Este é o exemplo oficial, <code>12.ABC.345/01DE</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Caractere</th><td>1</td><td>2</td><td>A</td><td>B</td><td>C</td><td>3</td><td>4</td><td>5</td><td>0</td><td>1</td><td>D</td><td>E</td></tr>
+<tr><th>Valor</th><td>1</td><td>2</td><td>17</td><td>18</td><td>19</td><td>3</td><td>4</td><td>5</td><td>0</td><td>1</td><td>20</td><td>21</td></tr>
+<tr><th>Peso</th><td>5</td><td>4</td><td>3</td><td>2</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td></tr>
+<tr><th>Produto</th><td>5</td><td>8</td><td>51</td><td>36</td><td>171</td><td>24</td><td>28</td><td>30</td><td>0</td><td>4</td><td>60</td><td>42</td></tr>
+</table></div>
+<p>A soma dá 459. O resto da divisão por 11 é 8, e 11 − 8 = <strong>3</strong>, o primeiro dígito. Repetindo com ele no fim, a soma é 424, o resto é 6, e o segundo dígito é <strong>5</strong>. Quando o resto é 0 ou 1, o dígito é 0.</p>
+<p>Em JavaScript, a mesma conta cabe em poucas linhas e serve para os dois formatos:</p>
+<div class="codebox">function digito(texto) {
+  let soma = 0, peso = 2;
+  for (let i = texto.length - 1; i >= 0; i--) {
+    soma += (texto.charCodeAt(i) - 48) * peso;
+    peso = peso === 9 ? 2 : peso + 1;
+  }
+  const resto = soma % 11;
+  return resto < 2 ? 0 : 11 - resto;
+}
+const base = '12ABC34501DE';
+const d1 = digito(base);       // 3
+const d2 = digito(base + d1);  // 5</div>
+<!--cta-->
+
+<h2>O que conferir no seu negócio</h2>
+<h3>Se você usa planilha</h3>
+<ul>
+  <li>A coluna de CNPJ deve estar como <strong>texto</strong>. Como número, ela também apaga zeros à esquerda.</li>
+  <li>Fórmulas que removem tudo que não é número vão estragar o CNPJ com letras.</li>
+</ul>
+<h3>Se você tem sistema ou loja virtual</h3>
+<ul>
+  <li><strong>Campo do formulário:</strong> no celular, o teclado só de números impede digitar letras.</li>
+  <li><strong>Máscara e validação:</strong> a expressão <code>\d{14}</code> precisa virar <code>[0-9A-Z]{12}\d{2}</code>.</li>
+  <li><strong>Banco de dados:</strong> a coluna deve ser de texto, com 14 caracteres.</li>
+  <li><strong>Letras minúsculas:</strong> converta para maiúsculas antes de validar e de gravar.</li>
+  <li><strong>Integrações:</strong> emissor de nota, boleto, transportadora e relatórios. Pergunte a cada fornecedor se já aceita.</li>
+  <li><strong>Regra da matriz:</strong> não presuma que 0001 é sempre a matriz. A Receita avisa que o sufixo indica a matriz só no momento da criação.</li>
+</ul>
+
+<h2>Um teste de 10 minutos</h2>
+<ol>
+  <li>Gere um CNPJ alfanumérico no <a href="/consulta-cpf-cnpj">nosso gerador</a>. Use apenas em ambiente de teste.</li>
+  <li>Cadastre um cliente fictício com ele.</li>
+  <li>Salve, feche, abra de novo e veja se o número voltou igual.</li>
+  <li>Busque por ele e exporte o cadastro.</li>
+</ol>
+<p>Se falhar em qualquer etapa, você descobriu antes do cliente. A Receita alerta que sistemas desatualizados podem ter dificuldade para emitir nota e para trocar dados com fornecedores.</p>
+<p>Para entender as outras informações do cadastro, veja <a href="/blog/dez26/consulta-cnpj-o-que-significa">o que significa cada parte da consulta CNPJ</a>.</p>

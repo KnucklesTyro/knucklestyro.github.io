@@ -1,27 +1,84 @@
 ---
 {
- "title": "Como usar o Conversor Base64 Online",
- "description": "Entenda o que é Base64, por que ele é usado em APIs, e-mails e HTML, e como converter arquivos em texto (e de volta) no navegador.",
+ "title": "Base64: o que é, quando usar e quando evitar (com exemplos)",
+ "description": "Entenda o Base64 com um exemplo feito à mão, veja quanto o arquivo cresce na prática e conheça os erros comuns em APIs, JSON, HTML e e-mail.",
  "date": "2025-09-17",
+ "updated": "2026-12-20",
  "path": "blog/set25/post-base64",
  "image": "/assets/img/blog/base64.webp",
  "category": "Desenvolvimento",
- "tool": "base64"
+ "tool": "base64",
+ "faq": [
+  {"q": "Base64 protege minha senha ou meu arquivo?", "a": "Não. Qualquer pessoa decodifica em um segundo, sem chave nenhuma. Para proteger, use criptografia; para guardar senhas em um sistema, use um hash próprio para isso, como Argon2 ou bcrypt."},
+  {"q": "O que significa o = no final?", "a": "É preenchimento. O Base64 trabalha em blocos de 3 bytes. Se sobrar 1 byte, o resultado termina em ==; se sobrarem 2, termina em =. Se o tamanho for múltiplo de 3, não há sinal nenhum."},
+  {"q": "Por que o texto volta com caracteres estranhos no lugar dos acentos?", "a": "Porque foi codificado em uma tabela de caracteres e lido em outra. Use UTF-8 dos dois lados. Em JavaScript, <code>btoa</code> sozinho não lida com UTF-8: converta antes com <code>TextEncoder</code>."}
+ ],
+ "sources": [
+  {"t": "RFC 4648: The Base16, Base32, and Base64 Data Encodings (em inglês)", "u": "https://www.rfc-editor.org/rfc/rfc4648"}
+ ]
 }
 ---
-<p>O <strong>Base64</strong> é um método de codificação que transforma dados como imagens, documentos ou qualquer arquivo em um texto seguro. Esse formato é muito usado em transmissões pela internet, pois garante que a informação não seja corrompida durante o envio.</p>
-<h2>Quando usar Base64?</h2>
+<p>Base64 é um jeito de escrever qualquer arquivo usando só 64 caracteres comuns: letras, números, <code>+</code> e <code>/</code>. Ele existe porque muitos canais só transportam texto. Um campo de JSON, por exemplo, não aceita os bytes de uma foto, mas aceita a foto escrita em Base64.</p>
+
+<h2>Um exemplo feito à mão</h2>
+<p>O Base64 pega <strong>3 bytes</strong> (24 bits), divide em <strong>4 grupos de 6 bits</strong> e troca cada grupo por um caractere. Veja com a palavra <code>Oi!</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Passo</th><th>Resultado</th></tr>
+<tr><td>Letras</td><td>O, i, !</td></tr>
+<tr><td>Em bits (8 por letra)</td><td><code>01001111 01101001 00100001</code></td></tr>
+<tr><td>Regrupado de 6 em 6</td><td><code>010011 110110 100100 100001</code></td></tr>
+<tr><td>Em números</td><td>19, 54, 36, 33</td></tr>
+<tr><td>Na tabela do Base64</td><td><strong><code>T2kh</code></strong></td></tr>
+</table></div>
+<p>E quando não há 3 bytes? Entra o preenchimento: <code>Oi</code> vira <code>T2k=</code> e <code>O</code> vira <code>Tw==</code>. É só isso. Não há senha, chave nem segredo no processo.</p>
+
+<h2>Quanto o arquivo cresce</h2>
+<p>Como 3 bytes viram 4 caracteres, o aumento é sempre de cerca de 33%. Medimos com arquivos deste próprio site:</p>
+<div class="table-wrap"><table>
+<tr><th>Arquivo</th><th>Original</th><th>Em Base64</th><th>Base64 com gzip</th></tr>
+<tr><td>Ícone PNG</td><td>15.795 bytes</td><td>21.060</td><td>15.900</td></tr>
+<tr><td>Imagem PNG de compartilhamento</td><td>169.913 bytes</td><td>226.552</td><td>170.386</td></tr>
+<tr><td>Capa em WebP</td><td>25.830 bytes</td><td>34.440</td><td>25.976</td></tr>
+</table></div>
+<p>A última coluna mostra algo útil: se o servidor comprime a resposta com gzip, quase todo o excesso some <strong>na transmissão</strong>. Mas o texto inteiro ainda ocupa memória e precisa ser decodificado no aparelho de quem recebe.</p>
+
+<h2>Quando vale a pena</h2>
 <ul>
-<li>Ao enviar arquivos em formulários web;</li>
-<li>Para embutir imagens diretamente em códigos HTML ou CSS;</li>
-<li>Na transmissão de dados por e-mail;</li>
-<li>Em integrações de sistemas que precisam de segurança e padronização.</li>
+  <li><strong>Enviar um documento dentro de um JSON</strong>: comprovante, assinatura ou nota, quando a API pede assim.</li>
+  <li><strong>Ícones bem pequenos</strong> embutidos no HTML ou no CSS, para evitar um pedido a mais ao servidor.</li>
+  <li><strong>Anexos de e-mail</strong>: o seu programa já faz isso sem você ver.</li>
+  <li><strong>Investigar um problema</strong>: abrir o conteúdo de um token ou a resposta de um serviço.</li>
 </ul>
-<h2>Como funciona nossa ferramenta?</h2>
-<p>O conversor Base64 da <strong>UtiliDigital</strong> permite transformar qualquer arquivo em código Base64 com apenas alguns cliques:</p>
-<ol>
-<li>Selecione o arquivo desejado (imagem, PDF, texto, etc.);</li>
-<li>A ferramenta gera automaticamente a versão em Base64;</li>
-<li>Copie o resultado e use em seus projetos ou sistemas.</li>
-</ol>
-<p>➡ Experimente agora mesmo em nossa página de <a href="/upload-base64">Upload para Base64</a>.</p>
+<h2>Quando evitar</h2>
+<ul>
+  <li><strong>Fotos e vídeos em páginas.</strong> A imagem embutida no HTML não fica guardada em separado no navegador, então é baixada de novo a cada página.</li>
+  <li><strong>Arquivos grandes em APIs.</strong> Prefira o envio direto do arquivo (<code>multipart/form-data</code>) ou um link temporário para upload.</li>
+  <li><strong>Imagens no banco de dados.</strong> Guarde o arquivo em um armazenamento próprio e, no banco, apenas o endereço.</li>
+  <li><strong>Esconder informação.</strong> Base64 não é criptografia.</li>
+</ul>
+<!--cta-->
+
+<h2>Os quatro erros que mais aparecem</h2>
+<h3>1. Mandar o prefixo junto</h3>
+<p>O navegador costuma devolver o arquivo assim:</p>
+<div class="codebox">data:image/png;base64,iVBORw0KGgo...</div>
+<p>Esse começo, até a vírgula, é o <em>data URI</em>. Ele é necessário no <code>src</code> de uma imagem, mas a maioria das APIs quer só o que vem depois. No nosso <a href="/upload-base64">conversor</a> dá para escolher entre os dois.</p>
+<h3>2. Usar a versão comum em um link</h3>
+<p>Os sinais <code>+</code>, <code>/</code> e <code>=</code> têm significado próprio em endereços. Para links e tokens existe a versão URL-safe, que usa <code>-</code> e <code>_</code> no lugar dos dois primeiros e, em geral, dispensa o <code>=</code>. Se um lado usa uma versão e o outro espera a outra, a decodificação falha.</p>
+<h3>3. Copiar com quebra de linha</h3>
+<p>Alguns programas quebram o texto a cada 76 caracteres, herança do e-mail. Dentro de um JSON, essa quebra torna o arquivo inválido. Se isso acontecer, o <a href="/formatador-json">validador de JSON</a> aponta a linha.</p>
+<h3>4. Perder os acentos</h3>
+<p>Em UTF-8, <code>Olá</code> vira <code>T2zDoQ==</code>. São 4 bytes, porque o “á” ocupa dois. Se a sua conversão deu outro resultado, um dos lados não está em UTF-8.</p>
+
+<h2>Como reconhecer o arquivo pelo começo</h2>
+<p>O início do Base64 denuncia o tipo, porque cada formato começa sempre com os mesmos bytes:</p>
+<div class="table-wrap"><table>
+<tr><th>Começa com</th><th>É um</th></tr>
+<tr><td><code>iVBORw0KGgo</code></td><td>PNG</td></tr>
+<tr><td><code>/9j/</code></td><td>JPG</td></tr>
+<tr><td><code>JVBERi0</code></td><td>PDF</td></tr>
+<tr><td><code>UEsDB</code></td><td>ZIP, DOCX ou XLSX</td></tr>
+<tr><td><code>PD94bWwg</code></td><td>XML</td></tr>
+<tr><td><code>eyJ</code></td><td>JSON (ou um token JWT)</td></tr>
+</table></div>
+<p>É um truque simples para descobrir por que a API recusou o “PDF” que, na verdade, era uma foto.</p>

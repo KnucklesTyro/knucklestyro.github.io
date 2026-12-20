@@ -138,7 +138,8 @@ function head(o) {
 <meta name="twitter:title" content="${esc(o.ogTitle || o.title)}">
 <meta name="twitter:description" content="${esc(o.description)}">
 <meta name="twitter:image" content="${img}">
-${o.published ? `<meta property="article:published_time" content="${o.published}">` : ''}
+${o.published ? `<meta property="article:published_time" content="${o.published}">` : ''}${o.modified ? `
+<meta property="article:modified_time" content="${o.modified}">` : ''}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
@@ -188,7 +189,7 @@ function footer() {
       <div><a class="brand" href="/">${LOGO}<span>Utili<b>Digital</b></span></a>
         <p class="about">Ferramentas online gratuitas para o dia a dia: documentos, PIX, QR Code e segurança. Sem cadastro, direto no navegador.</p></div>
       ${col('Ferramentas', TOOLS.slice(0, 6).map(t => [url(t.path), t.short]))}
-      ${col('Mais', [['/pegar-cor-imagem', 'Cor da imagem'], ['/formatador-json', 'Formatador JSON'], ['/formatador-xml', 'Formatador XML'], ['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/calculoDano', 'Atributos de RPG'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
+      ${col('Mais', [['/pegar-cor-imagem', 'Cor da imagem'], ['/formatador-json', 'Formatador JSON'], ['/formatador-xml', 'Formatador XML'], ['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
       ${col('Institucional', [['/sobre', 'Sobre'], ['/contato', 'Contato'], ['/politica-privacidade', 'Política de Privacidade'], ['/termos-uso', 'Termos de Uso']])}
     </div>
     <div class="foot-bottom"><span>© 2025–${TODAY.slice(0, 4)} ${NAME}. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
@@ -348,6 +349,24 @@ ${live.length ? `<section class="section"><div class="wrap">
 
 // ---------------------------------------------------------------- blog
 let POSTS = [];
+const AUTOR = 'Equipe UtiliDigital';
+// artigos antigos que foram unidos a outro: o endereço continua existindo e leva ao novo
+const REDIRECTS = {
+  'blog/set25/post-senhas': 'blog/set25/posts-criar-senhas',
+  'blog/set25/post-dicas-seguranca-digital': 'blog/set25/posts-criar-senhas',
+};
+const redirectPage = to => `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Este artigo mudou de endereço | ${NAME}</title>
+<link rel="canonical" href="${abs(to)}">
+<meta http-equiv="refresh" content="0; url=${url(to)}">
+</head>
+<body><p>Este artigo mudou de endereço. <a href="${url(to)}">Continuar para o guia atualizado</a>.</p></body>
+</html>
+`;
 const isLive = p => p.date <= TODAY && !p.draft;
 const postCard = p => `<a class="post-card" href="${url(p.path)}" data-category="${esc(p.category)}">
   <div class="thumb"><img src="${p.image}" alt="" loading="lazy" width="1200" height="675"></div>
@@ -361,7 +380,8 @@ function renderPost(p) {
   const ld = [ldCrumbs(trail), {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, image: SITE + p.image,
     datePublished: p.date, dateModified: p.updated || p.date, inLanguage: 'pt-BR', mainEntityOfPage: abs(p.path),
-    author: { '@type': 'Organization', name: NAME, url: SITE + '/' }, publisher: ORG, articleSection: p.category,
+    author: { '@type': 'Organization', name: AUTOR, url: abs('sobre') }, publisher: ORG, articleSection: p.category,
+    ...(p.sources?.length ? { citation: p.sources.map(s => s.u) } : {}),
   }];
   if (p.faq?.length) ld.push(ldFaq(p.faq));
   const cta = tool ? `<div class="article-cta"><div><strong>${esc(p.ctaTitle || tool.name)}</strong><span>${esc(p.ctaText || tool.desc)}</span></div><a class="btn" href="${url(tool.path)}">Usar grátis ${icon('arrow')}</a></div>` : '';
@@ -371,6 +391,7 @@ function renderPost(p) {
   <article class="article">
     <header class="article-head">
       <div class="meta"><span class="badge info">${esc(p.category)}</span><time datetime="${p.date}">${dataLonga(p.date)}</time><span>· ${minutos(p.body)} min de leitura</span></div>
+      <p class="byline">Por <a href="/sobre">${AUTOR}</a>${p.updated ? ` · Atualizado em <time datetime="${p.updated}">${dataLonga(p.updated)}</time>` : ''}</p>
       <h1>${esc(p.title)}</h1>
       <p class="lead muted" style="font-size:1.12rem">${esc(p.description)}</p>
     </header>
@@ -378,12 +399,13 @@ function renderPost(p) {
     <div class="prose">${body}</div>
     ${body.includes('article-cta') ? '' : cta}
     ${p.faq?.length ? faqHtml(p.faq) : ''}
+    ${p.sources?.length ? `<section class="sources"><h2>Fontes</h2><ul>${p.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ul><p>Encontrou um erro? <a href="/contato">Avise a gente</a> e corrigimos o texto.</p></section>` : ''}
     <div class="share">Gostou? <button type="button" class="btn btn-ghost btn-sm" data-share>${icon('share')}Compartilhar</button>
       <a class="btn btn-ghost btn-sm" href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + ' ' + abs(p.path))}" target="_blank" rel="noopener">${icon('chat')}WhatsApp</a></div>
   </article>
   ${others.length ? `<section class="section"><div class="section-head"><h2>Continue lendo</h2></div><div class="posts">${others.map(postCard).join('')}</div></section>` : ''}
 </div>`;
-  return page({ title: p.title, description: p.description, path: p.path, image: p.image, ogType: 'article', published: p.date, ld, ads: true, scripts: [] }, main);
+  return page({ title: p.title, description: p.description, path: p.path, image: p.image, ogType: 'article', published: p.date, modified: p.updated, ld, ads: true, scripts: [] }, main);
 }
 
 function renderBlog() {
@@ -516,6 +538,7 @@ const out = new Map();
 for (const p of PAGES) out.set((p.path || 'index') + '.html', renderPage(p));
 out.set('blog.html', renderBlog());
 for (const p of POSTS.filter(isLive)) out.set(p.path + '.html', renderPost(p));
+for (const [from, to] of Object.entries(REDIRECTS)) out.set(from + '.html', redirectPage(to));
 out.set('sitemap.xml', sitemap(PAGES));
 out.set('feed.xml', rss());
 out.set('llms.txt', llms());

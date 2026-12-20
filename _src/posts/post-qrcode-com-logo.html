@@ -1,29 +1,75 @@
 ---
 {
- "title": "Gerar QR Code com logo: por que isso é importante para empresas",
- "description": "Inserir a logo no QR Code aumenta a confiança, o reconhecimento da marca e as leituras. Veja por que e como fazer sem prejudicar a leitura.",
+ "title": "QR Code com logo: testamos até que tamanho ele continua funcionando",
+ "description": "Quanto da área a logo pode cobrir sem estragar a leitura? Fizemos o teste nos 4 níveis de correção. Veja o resultado, as regras de cor e o tamanho de impressão.",
  "date": "2025-10-07",
+ "updated": "2026-12-20",
  "path": "blog/out25/post-qrcode-com-logo",
  "image": "/assets/img/blog/qrcode-logo.webp",
  "category": "QR Code",
- "tool": "qrcode"
+ "tool": "qrcode",
+ "ctaTitle": "Crie o seu QR Code com logo",
+ "ctaText": "Grátis, sem marca d'água, em PNG ou SVG, com a correção máxima ligada.",
+ "faq": [
+  {"q": "Posso colocar a logo fora do centro?", "a": "Evite os três cantos com quadrados grandes: são eles que dizem ao leitor onde o código começa. Sem um deles, a leitura costuma falhar, seja qual for o nível de correção. O centro é o lugar mais seguro."},
+  {"q": "Logo com fundo transparente funciona?", "a": "Funciona, mas deixe uma borda lisa em volta, da cor do fundo do código. Sem a borda, o leitor mistura os traços da logo com os quadradinhos."},
+  {"q": "O QR Code com logo vale para PIX?", "a": "Sim. A logo muda só a aparência. O código PIX é longo, então imprima um pouco maior e teste com o aplicativo de mais de um banco."}
+ ],
+ "sources": [
+  {"t": "DENSO WAVE: níveis de correção de erro do QR Code (em inglês)", "u": "https://www.qrcode.com/en/about/error_correction.html"},
+  {"t": "DENSO WAVE: margem obrigatória em volta do código (em inglês)", "u": "https://www.qrcode.com/en/howto/code.html"}
+ ]
 }
 ---
-<article>
-<p>Se você administra um negócio, já deve ter visto QR Codes em cardápios, embalagens ou anúncios. Mas você sabia que **inserir sua logo dentro do QR Code** pode fazer uma diferença enorme em imagem, confiança e reconhecimento da marca?</p>
-<h2>✅ Benefícios de usar logo no QR Code</h2>
-<ul>
-<li><strong>Identidade visual:</strong> QR Codes com logo reforçam sua marca e ajudam o cliente a confiar que o código é oficial.</li>
-<li><strong>Diferencial competitivo:</strong> códigos comuns com várias cores parecidas se misturam; um QR Code com logo destaca.</li>
-<li><strong>Uso em materiais visuais:</strong> embalagens, flyers, outdoors, menus — uma marca visível no código torna o visual mais profissional.</li>
-<li><strong>Confiança e segurança:</strong> usuários tendem a escanear códigos que parecem confiáveis (logo ajuda nisso).</li>
-</ul>
-<h2>🛠 Como gerar um QR Code com logo</h2>
+<p>Colocar a logo no meio do QR Code cobre uma parte dos dados. Ainda assim ele funciona, porque o código guarda informação repetida para se recuperar de sujeira e rasgos. A logo aproveita essa folga. A pergunta que interessa é: <strong>qual o limite?</strong></p>
+
+<h2>O teste</h2>
+<p>O QR Code tem quatro níveis de correção: L, M, Q e H, do menor para o maior. Geramos códigos com três endereços de tamanhos diferentes (27, 98 e 123 caracteres), nos quatro níveis. Em cada um, colocamos um quadrado no centro e aumentamos aos poucos até um programa leitor não conseguir mais ler. Este é o maior quadrado que ainda funcionou, em relação ao lado do código:</p>
+<div class="table-wrap"><table>
+<tr><th>Nível</th><th>27 caracteres</th><th>98 caracteres</th><th>123 caracteres</th></tr>
+<tr><td>L (mínimo)</td><td>24%</td><td>22%</td><td>24%</td></tr>
+<tr><td>M</td><td>33%</td><td>34%</td><td>33%</td></tr>
+<tr><td>Q</td><td>35%</td><td>44%</td><td>41%</td></tr>
+<tr><td><strong>H (máximo)</strong></td><td><strong>47%</strong></td><td><strong>45%</strong></td><td><strong>49%</strong></td></tr>
+</table></div>
+<p>No nível H, o quadrado chegou a quase metade do <em>lado</em>, o que dá de 20% a 24% da <em>área</em>. No nível L, parou perto de 5% da área.</p>
+<p><strong>Os limites do teste:</strong> usamos um único programa leitor e imagens perfeitas, sem câmera tremida, reflexo, papel amassado ou sombra. No balcão de uma loja, parte da correção já é gasta com isso. Trate os números como teto, não como meta.</p>
+
+<h2>O que fazer com esse resultado</h2>
 <ol>
-<li>Escolha o link ou texto que será usado no QR Code.</li>
-<li>Defina a cor principal do código, que combine com sua marca.</li>
-<li>Adicione a logo em PNG (transparente se possível), centralizando no código.</li>
-<li>Baixe em alta qualidade para impressão ou uso digital.</li>
+  <li><strong>Use o nível H</strong> sempre que houver logo. No nosso <a href="/gerador-qrcode">gerador</a>, ele liga sozinho quando você envia a imagem.</li>
+  <li><strong>Mantenha a logo em até 25% ou 30% do lado.</strong> Sobra folga para o mundo real.</li>
+  <li><strong>Encurte o link.</strong> O nível H aumenta a quantidade de quadradinhos: nosso endereço de 98 caracteres foi de 37 para 53 por lado ao sair do L para o H. Mais quadradinhos no mesmo espaço significam quadradinhos menores e mais difíceis de ler.</li>
 </ol>
-<p>Quer ver isso na prática? Use nosso <a href="/gerador-qrcode" target="_blank">Gerador de QR Code com logo</a> e experimente! É grátis, simples e eficiente.</p>
-</article>
+<!--cta-->
+
+<h2>Cores: o que funciona e o que dá errado</h2>
+<ul>
+  <li><strong>Código escuro em fundo claro.</strong> É o que todo leitor espera. O contrário funciona em parte dos celulares e falha em outros.</li>
+  <li><strong>Cuidado com amarelo, laranja claro e verde-limão.</strong> Na tela parecem fortes, mas para a câmera ficam próximos do branco.</li>
+  <li><strong>Não coloque o código sobre foto.</strong> Use um retângulo liso por trás.</li>
+  <li><strong>Deixe a margem.</strong> A criadora do QR Code pede 4 quadradinhos vazios em todos os lados. É o espaço que designers mais cortam, e um motivo comum de falha.</li>
+</ul>
+<p>Para usar o tom exato da sua marca, descubra o código da cor com o <a href="/pegar-cor-imagem">seletor de cor de imagem</a> e cole no gerador.</p>
+
+<h2>Que tamanho imprimir</h2>
+<p>A regra prática é dividir a distância de leitura por 10:</p>
+<div class="table-wrap"><table>
+<tr><th>Onde</th><th>Distância</th><th>Lado mínimo</th></tr>
+<tr><td>Cartão de visita, embalagem</td><td>20 cm</td><td>2 cm</td></tr>
+<tr><td>Mesa de restaurante, balcão</td><td>40 cm</td><td>4 cm</td></tr>
+<tr><td>Cartaz na vitrine</td><td>1,5 m</td><td>15 cm</td></tr>
+<tr><td>Faixa ou banner</td><td>4 m</td><td>40 cm</td></tr>
+</table></div>
+<p>Com link longo e logo, aumente uns 30%. Para a gráfica, mande em <strong>SVG</strong>, que não perde nitidez em tamanho nenhum.</p>
+
+<h2>Antes de mandar imprimir 1.000 unidades</h2>
+<ol>
+  <li>Imprima <strong>um</strong>, no tamanho final e no papel final. Papel brilhante reflete luz.</li>
+  <li>Leia com pelo menos um iPhone e um Android, um deles mais antigo.</li>
+  <li>Teste de noite, com a luz do local.</li>
+  <li>Confira se o link abre bem no celular e se a página vai continuar existindo. O endereço fica gravado na imagem e não dá para trocar depois.</li>
+</ol>
+
+<h2>A logo também ajuda na segurança</h2>
+<p>Golpistas colam QR Codes falsos por cima dos verdadeiros em mesas e balcões. Um código com a sua marca e a sua cor deixa a troca mais visível para você e para o cliente. Não é proteção garantida, já que qualquer um pode copiar uma logo. Por isso, confira o material de vez em quando e oriente o cliente a ler o nome de quem vai receber antes de <a href="/blog/dez26/golpes-pix-fim-de-ano">pagar por PIX</a>.</p>

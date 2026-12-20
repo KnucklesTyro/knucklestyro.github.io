@@ -1,0 +1,79 @@
+---
+{
+ "title": "Boleto falso: como ler os números e conferir antes de pagar",
+ "description": "Os 47 números do boleto mostram o banco, o vencimento e o valor. Aprenda a ler cada parte, faça a checagem de 1 minuto e saiba o que fazer se já pagou.",
+ "date": "2027-01-20",
+ "path": "blog/jan27/boleto-falso-como-conferir",
+ "image": "/assets/img/blog/boleto-falso-como-conferir.webp",
+ "imageAlt": "Capa: boleto falso, como conferir antes de pagar",
+ "category": "Segurança",
+ "tool": "cnpj",
+ "ctaTitle": "Confira quem vai receber",
+ "ctaText": "Consulte o CNPJ do beneficiário e veja se é mesmo a empresa que você contratou.",
+ "faq": [
+  {"q": "Paguei um boleto falso. Dá para cancelar?", "a": "Às vezes. Se foi agendado, cancele no aplicativo. Se já foi pago, ligue imediatamente para o banco, conte que foi fraude e peça a contestação. Não há garantia de devolução, e cada hora conta."},
+  {"q": "O código de barras não lê. É sinal de golpe?", "a": "É um alerta. Alguns boletos adulterados têm o código riscado para forçar você a digitar os números trocados. Peça a segunda via pelo canal oficial da empresa."},
+  {"q": "O que é DDA?", "a": "Débito Direto Autorizado. Você ativa no banco e passa a ver no aplicativo os boletos registrados no seu CPF ou CNPJ. Nada é debitado sozinho: você decide o que pagar."}
+ ],
+ "sources": [
+  {"t": "CERT.br: fascículo Golpes: Evite Fraudes", "u": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"},
+  {"t": "Santander: especificação do código de barras e da linha digitável (PDF)", "u": "https://cms.santander.com.br/sites/WPS/documentos/arq-cobranca-barras-port-jul22/25-05-06_134319_codigo-de+barras-santander-abril-2025-v36-ptbr.pdf"}
+ ]
+}
+---
+<p>Janeiro junta IPTU, IPVA, matrícula, material escolar e fatura das compras de Natal. Com tanta cobrança chegando, um boleto a mais passa despercebido. O falso pode copiar a logo, as cores e até o seu nome. O que ele não consegue esconder é <strong>para quem o dinheiro vai</strong>.</p>
+
+<h2>A checagem de 1 minuto</h2>
+<ol>
+  <li><strong>Você deve mesmo essa conta?</strong> Boleto de serviço que você não contratou é golpe ou propaganda disfarçada.</li>
+  <li>Leia o código no aplicativo do banco e <strong>pare na tela de confirmação</strong>.</li>
+  <li>Confira o <strong>nome e o CNPJ do beneficiário</strong>. Essa informação vem do registro do boleto, não do papel.</li>
+  <li>Confira o <strong>valor e o vencimento</strong>.</li>
+  <li>Se algo não bater, cancele e fale com a empresa por um telefone que <strong>não</strong> esteja no boleto.</li>
+</ol>
+<p>Se fizer só uma coisa, faça a número 3.</p>
+<!--cta-->
+
+<h2>E se o nome for diferente?</h2>
+<p>Nem sempre é golpe. Muitas lojas e escolas cobram por uma empresa de pagamentos, e o nome dela aparece no lugar ou ao lado do da loja. Para separar os casos:</p>
+<ul>
+  <li>Veja se o aplicativo mostra um <strong>beneficiário final</strong> com o nome que você espera.</li>
+  <li>Faça a <a href="/consulta-cnpj">consulta do CNPJ</a>. Empresa de pagamentos tem atividade ligada a isso. Uma loja de roupas aberta há um mês cobrando a sua conta de luz não faz sentido.</li>
+  <li>Se o beneficiário for uma <strong>pessoa física</strong> em conta de empresa grande, não pague.</li>
+</ul>
+
+<h2>O que os números dizem</h2>
+<p>O boleto bancário tem 47 números na linha digitável. Não é preciso decorar, mas três partes ajudam a desconfiar:</p>
+<div class="table-wrap"><table>
+<tr><th>Posição</th><th>O que é</th><th>Exemplo</th></tr>
+<tr><td>3 primeiros</td><td>Código do banco</td><td><code>341</code> = Itaú</td></tr>
+<tr><td>Os 4 antes do valor</td><td>Vencimento, contado em dias</td><td><code>1001</code> = 23/02/2025</td></tr>
+<tr><td>10 últimos</td><td>Valor em centavos, com zeros à esquerda</td><td><code>0000015000</code> = R$ 150,00</td></tr>
+</table></div>
+<p>Códigos comuns: <code>001</code> Banco do Brasil, <code>033</code> Santander, <code>077</code> Inter, <code>104</code> Caixa, <code>237</code> Bradesco, <code>260</code> Nubank, <code>341</code> Itaú, <code>748</code> Sicredi e <code>756</code> Sicoob.</p>
+<p>Dois sinais claros: a <strong>logo de um banco com o código de outro</strong> e o <strong>valor impresso diferente dos últimos dígitos</strong>. Se os números baterem, isso não prova que o boleto é verdadeiro, porque um golpista pode emitir um boleto real em nome dele. A prova continua sendo o beneficiário.</p>
+<p>Contas de luz, água, telefone e tributos seguem outro padrão: têm 48 números e começam com <code>8</code>. Nelas, confira o nome da concessionária ou do órgão na tela do banco.</p>
+<h3>Por que um vencimento pode parecer errado</h3>
+<p>O contador de dias chegou a 9999 em 21 de fevereiro de 2025 e recomeçou em 1000 no dia seguinte. Um programa antigo pode mostrar uma data de 2000 para um boleto atual. Nesse caso, quem está desatualizado é o programa.</p>
+
+<h2>Como o boleto falso chega até você</h2>
+<ul>
+  <li><strong>Por e-mail ou WhatsApp</strong>, imitando operadora, escola ou loja, às vezes com “5% de desconto se pagar hoje”.</li>
+  <li><strong>Por uma página falsa de segunda via</strong>, que aparece como anúncio na busca. Digite o endereço da empresa ou use o aplicativo dela.</li>
+  <li><strong>Por um computador infectado</strong>, que troca os números na hora de abrir ou imprimir um boleto verdadeiro. É por isso que vale conferir até o que você mesmo baixou.</li>
+  <li><strong>Pelo correio</strong>, com aparência de taxa obrigatória para quem acabou de abrir empresa.</li>
+</ul>
+<p>As mensagens usam os mesmos truques do <a href="/blog/set25/post-phishing">phishing</a>: pressa, ameaça e link.</p>
+
+<h2>O jeito mais seguro de pagar</h2>
+<p>Ative o <strong>DDA</strong> no aplicativo do seu banco. Os boletos registrados no seu CPF aparecem lá, com beneficiário, valor e vencimento, sem depender do papel ou do e-mail. Um boleto que chegou por mensagem e não está no DDA merece uma ligação para a empresa. E um que está no DDA, mas você não reconhece, também não deve ser pago: qualquer empresa pode emitir um no seu nome.</p>
+
+<h2>Já paguei. O que fazer?</h2>
+<ol>
+  <li>Se estiver <strong>agendado</strong>, cancele agora.</li>
+  <li>Ligue para o seu banco, informe a fraude e anote o protocolo.</li>
+  <li>Guarde o boleto, o comprovante e a mensagem que o trouxe.</li>
+  <li>Registre boletim de ocorrência, em geral disponível pela internet.</li>
+  <li>Avise a empresa verdadeira: a sua conta com ela continua em aberto, e outros clientes podem estar recebendo o mesmo boleto.</li>
+</ol>
+<p>Se o banco não resolver, reclame na ouvidoria e depois no Banco Central ou no Procon. Pagou por PIX em vez de boleto? O caminho é outro, e está no guia de <a href="/blog/dez26/golpes-pix-fim-de-ano">golpes de PIX</a>.</p>

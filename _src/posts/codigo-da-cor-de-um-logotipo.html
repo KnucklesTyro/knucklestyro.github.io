@@ -1,0 +1,59 @@
+---
+{
+ "title": "Como descobrir o código da cor de um logotipo (HEX, RGB e CMYK)",
+ "description": "Perdeu o arquivo original da marca? Veja como achar o código exato da cor a partir de uma imagem, evitar o erro do JPG e saber qual código mandar para cada lugar.",
+ "date": "2027-01-02",
+ "path": "blog/jan27/codigo-da-cor-de-um-logotipo",
+ "image": "/assets/img/blog/codigo-da-cor-de-um-logotipo.webp",
+ "imageAlt": "Capa: como descobrir o código da cor de um logotipo",
+ "category": "Design",
+ "tool": "cor-imagem",
+ "faq": [
+  {"q": "Por que a cor impressa sai diferente da tela?", "a": "A tela emite luz e o papel reflete. Azuis e verdes muito vivos não existem na impressão comum de quatro tintas, então a gráfica usa o tom mais próximo. Peça uma prova impressa antes da tiragem."},
+  {"q": "Dá para descobrir a cor por uma foto da fachada?", "a": "Só de forma aproximada. Luz do sol, sombra e a câmera mudam o tom. Use a foto como último recurso e confira contra um material oficial."},
+  {"q": "Como achar o Pantone?", "a": "Não existe conversão exata a partir de uma imagem. A gráfica compara o material com um catálogo físico de cores. Leve o HEX como ponto de partida."}
+ ],
+ "sources": [
+  {"t": "W3C: contraste mínimo entre texto e fundo, WCAG 2.2 (em inglês)", "u": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"}
+ ]
+}
+---
+<p>A gráfica pede “o código do azul”. O criador da logo sumiu, o arquivo original também, e sobrou um PNG que veio pelo WhatsApp. Dá para resolver em dois minutos, desde que você escolha o ponto certo da imagem.</p>
+
+<h2>Passo a passo</h2>
+<ol>
+  <li>Separe a <strong>melhor versão</strong> da logo que você tiver, nesta ordem: SVG ou PDF, PNG, print do site oficial, JPG.</li>
+  <li>Abra a imagem no <a href="/pegar-cor-imagem">seletor de cor</a>. Também dá para colar um print com <strong>Ctrl+V</strong>. A imagem não sai do seu aparelho.</li>
+  <li>Use a lupa e clique no <strong>meio de uma área grande e lisa</strong>, longe das bordas.</li>
+  <li>Clique em mais dois pontos da mesma cor. Se os códigos forem iguais, achou.</li>
+  <li>Copie o HEX, o RGB e o CMYK e guarde junto com a logo.</li>
+</ol>
+<!--cta-->
+
+<h2>O erro mais comum: clicar na borda</h2>
+<p>O contorno de uma letra não tem uma cor só. Para a curva parecer suave, o computador mistura a cor da letra com a do fundo. Em uma logo azul <code>#1F6FEB</code> sobre branco, os pixels da borda aparecem em vários azuis mais claros, e nenhum deles é o da marca.</p>
+<p>Com JPG há um segundo problema: a compressão cria pequenas variações até em áreas lisas. Clicando em pontos vizinhos, você pode ver <code>#1F6FEB</code>, <code>#206EEA</code> e <code>#1E70EC</code>. Nesse caso, mude a amostra para <strong>3×3 ou 5×5</strong>, que calcula a média da região.</p>
+<p>Outro detalhe: logo com <strong>degradê</strong> não tem um código único. Anote a cor de cada ponta.</p>
+
+<h2>Qual código usar em cada lugar</h2>
+<div class="table-wrap"><table>
+<tr><th>Código</th><th>Exemplo</th><th>Onde usar</th></tr>
+<tr><td>HEX</td><td><code>#1F6FEB</code></td><td>Site, Canva, redes sociais, gerador de QR Code</td></tr>
+<tr><td>RGB</td><td><code>31, 111, 235</code></td><td>Word, PowerPoint, editores de foto e vídeo</td></tr>
+<tr><td>HSL</td><td><code>216, 84%, 52%</code></td><td>Criar versões mais claras e escuras da mesma cor</td></tr>
+<tr><td>CMYK</td><td><code>87, 53, 0, 8</code></td><td>Cartão, panfleto, adesivo e outros impressos</td></tr>
+</table></div>
+<p>HEX e RGB são a mesma informação escrita de dois jeitos: <code>1F</code> em hexadecimal é 31, <code>6F</code> é 111 e <code>EB</code> é 235. Já o <strong>CMYK é uma aproximação</strong>. O resultado real depende do papel, da tinta e da máquina, e a gráfica pode ajustar os valores.</p>
+
+<h2>Monte a ficha de cores da sua marca</h2>
+<p>Aproveite e resolva isso de vez. Um arquivo de texto com cinco linhas basta:</p>
+<div class="codebox">Principal: #1F6FEB | RGB 31,111,235 | CMYK 87,53,0,8
+Escura (textos): #0E1526
+Clara (fundos): #F6F7FB
+Destaque (botões): ______
+Fonte da logo: ______</div>
+<p>Deixe esse arquivo na mesma pasta da logo e mande os dois juntos para quem for fazer qualquer material. É o que evita ter um azul no cartão, outro no Instagram e um terceiro na fachada.</p>
+
+<h2>A cor serve para texto?</h2>
+<p>Uma cor bonita na logo pode ser ruim para ler. A recomendação internacional de acessibilidade pede contraste de pelo menos <strong>4,5 para 1</strong> entre texto comum e fundo. Amarelo, laranja claro e verde-limão sobre branco quase nunca chegam lá. Use a cor clara como fundo ou detalhe, e um tom escuro para as letras.</p>
+<p>A mesma ideia vale para QR Code: a câmera precisa de código escuro em fundo claro. Se for usar a cor da marca, veja o nosso <a href="/blog/out25/post-qrcode-com-logo">teste de QR Code com logo</a>.</p>

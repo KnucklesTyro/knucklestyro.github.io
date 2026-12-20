@@ -500,3 +500,10 @@ input[type="file"]::file-selector-button {
   .pk-stage, .pk-stage .drop { min-height: 220px; }
   #pk-view { max-height: 60vh; }
 }
+
+/* Autoria e fontes dos artigos */
+.byline { margin: 6px 0 10px; color: var(--muted); font-size: .9rem; }
+.sources { margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.sources h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.sources ul { margin: 0 0 10px; padding-left: 1.2em; }
+.sources li { margin: 4px 0; }

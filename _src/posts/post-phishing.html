@@ -1,32 +1,71 @@
 ---
 {
- "title": "O que é Phishing e como se proteger?",
- "description": "Phishing é o golpe da mensagem falsa que imita bancos e lojas. Saiba como reconhecer os sinais e o que fazer para não cair.",
+ "title": "Phishing: como reconhecer mensagens e sites falsos (com exemplos)",
+ "description": "Veja uma mensagem falsa analisada parte por parte, aprenda a ler o endereço de um site e saiba o que fazer se você já clicou ou digitou a senha.",
  "date": "2025-09-22",
+ "updated": "2026-12-20",
  "path": "blog/set25/post-phishing",
  "image": "/assets/img/blog/phishing.webp",
  "category": "Segurança",
  "tool": "cnpj",
  "ctaTitle": "Desconfiou de uma loja ou cobrança?",
- "ctaText": "Consulte o CNPJ e veja se a empresa existe e está ativa."
+ "ctaText": "Consulte o CNPJ e veja se a empresa existe e está ativa.",
+ "faq": [
+  {"q": "Só abrir o link já infecta o celular?", "a": "Na maioria dos casos, não. O golpe costuma depender de você digitar dados ou instalar algo. Feche a página, não baixe nada e mantenha o sistema atualizado, porque falhas antigas são a exceção a essa regra."},
+  {"q": "O site tem cadeado. Então é seguro?", "a": "Não necessariamente. O cadeado mostra que a conexão é criptografada. Qualquer pessoa consegue um certificado de graça, inclusive golpistas. O que vale é o endereço."},
+  {"q": "A mensagem tinha meu nome e CPF. Pode ser falsa mesmo assim?", "a": "Pode. Golpistas usam dados vazados para parecer verdadeiros. Confirme sempre pelo aplicativo ou telefone oficial."}
+ ],
+ "sources": [
+  {"t": "CERT.br: fascículo Golpes: Não se Deixe Enganar", "u": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"},
+  {"t": "CERT.br: fascículo Golpes: Evite Fraudes", "u": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"},
+  {"t": "CERT.br: fascículo Golpes: Caiu? Veja o que Fazer", "u": "https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf"}
+ ]
 }
 ---
-<p>Na era digital, um dos golpes mais comuns é o <strong>phishing</strong>. Ele ocorre quando criminosos tentam enganar usuários para roubar informações pessoais, como senhas, números de cartão de crédito ou dados bancários.</p>
-<h2>🎭 Como funciona o Phishing?</h2>
-<p>Normalmente, os golpistas se passam por empresas confiáveis, enviando e-mails, mensagens ou até criando sites falsos que parecem reais. O objetivo é convencer a vítima a clicar em links maliciosos ou fornecer informações sigilosas.</p>
-<h2>⚠️ Sinais de alerta</h2>
-<ul>
-<li>Mensagens com <strong>erros de português</strong> ou formatação estranha.</li>
-<li>Links que direcionam para <strong>sites diferentes</strong> do oficial.</li>
-<li>Pedidos urgentes de atualização de senha ou confirmação de dados.</li>
-<li>Promessas de prêmios ou vantagens muito boas para serem verdade.</li>
-</ul>
-<h2>🛡️ Como se proteger?</h2>
-<ul>
-<li>Sempre confira o <strong>endereço do site</strong> antes de inserir dados pessoais.</li>
-<li>Não clique em links suspeitos recebidos por e-mail ou mensagens.</li>
-<li>Ative a <strong>autenticação em duas etapas</strong> sempre que possível.</li>
-<li>Utilize <strong>antivírus e navegadores atualizados</strong>.</li>
-</ul>
-<p>O phishing pode parecer convincente, mas com atenção e boas práticas você evita cair em golpes e protege sua segurança digital.</p>
-<p>🔗 Confira mais dicas no nosso blog: <a href="/blog">www.utilidigital.com.br/blog</a></p>
+<p>Phishing é a fraude em que alguém se passa por uma empresa ou pessoa conhecida para você entregar senha, dados do cartão ou dinheiro. O nome vem de <em>fishing</em>, pescaria em inglês: a mensagem é a isca.</p>
+<p>O conselho antigo de “procurar erros de português” já não basta. Com inteligência artificial, a mensagem falsa chega bem escrita, com logotipo e, às vezes, com o seu nome completo. O que continua entregando o golpe é a <strong>estrutura</strong> dela.</p>
+
+<h2>Uma mensagem falsa, parte por parte</h2>
+<p>Este exemplo foi inventado por nós, no estilo das que circulam por SMS:</p>
+<blockquote>CORREIOS: Maria, sua encomenda foi RETIDA. Pague a taxa de R$ 18,47 ate hoje para evitar devolucao: correios.com.br.taxa-liberacao.top</blockquote>
+<ol>
+  <li><strong>“Maria”</strong>: o nome dá confiança, mas aparece em qualquer lista vazada.</li>
+  <li><strong>“foi RETIDA”</strong>: um problema que assusta e parece plausível. Em época de compras, muita gente está mesmo esperando um pacote.</li>
+  <li><strong>“R$ 18,47”</strong>: valor baixo e quebrado. Pouca gente discute por 18 reais, e o número exato parece real. O alvo pode ser o cartão, não a taxa.</li>
+  <li><strong>“até hoje”</strong>: a pressa existe para você não parar e pensar.</li>
+  <li><strong>O link</strong>: parece dos Correios, mas não é. É o próximo ponto, e o mais importante.</li>
+</ol>
+
+<h2>Como ler o endereço de um site</h2>
+<p>Vá até a primeira barra “/” depois do nome do site e leia <strong>de trás para a frente</strong>. Quem manda é o que está logo antes dessa barra:</p>
+<div class="table-wrap"><table>
+<tr><th>Endereço</th><th>Dono de verdade</th><th></th></tr>
+<tr><td><code>rastreamento.correios.com.br/app</code></td><td>correios.com.br</td><td>Verdadeiro</td></tr>
+<tr><td><code>correios.com.br.taxa-liberacao.top</code></td><td>taxa-liberacao.top</td><td>Falso</td></tr>
+<tr><td><code>correios-entregas.com/br</code></td><td>correios-entregas.com</td><td>Falso: o hífen cria outro nome</td></tr>
+<tr><td><code>bit.ly/3xEntrega</code></td><td>Não dá para saber</td><td>Não abra</td></tr>
+</table></div>
+<p>No celular, toque e <strong>segure</strong> o link para ver o endereço completo sem abrir. O mesmo cuidado vale para QR Code: a câmera mostra o endereço antes de você confirmar.</p>
+
+<h2>As iscas mais usadas no Brasil</h2>
+<p>O CERT.br, grupo que cuida de incidentes de segurança no país, lista temas que pedem desconfiança: CPF cancelado, encomenda retida, oferta de emprego, pagamento pendente, pontos expirando, recadastramento de token e atualização de aplicativo. Quase todos têm dois ingredientes em comum: uma perda iminente e um botão para resolver.</p>
+<p>Também há versões sem link: a ligação da falsa central do banco, o perfil falso de atendimento que responde sua reclamação na rede social e o áudio com a voz imitada de um parente.</p>
+
+<h2>A regra que resolve quase todos os casos</h2>
+<p><strong>Não use o caminho que a mensagem oferece.</strong> Se diz ser do banco, abra o aplicativo do banco. Se é dos Correios, digite o endereço e consulte o código de rastreio. Se é um parente, ligue para o número antigo. Se o problema for real, ele vai aparecer lá também.</p>
+<p>Quando a mensagem é de uma empresa que você não conhece, confira se ela existe. A <a href="/consulta-cnpj">consulta de CNPJ</a> mostra razão social, situação e data de abertura. Só lembre que golpistas também copiam CNPJ de empresas reais: o registro existir é o mínimo, não a prova final.</p>
+<!--cta-->
+
+<h2>Cliquei. E agora?</h2>
+<div class="table-wrap"><table>
+<tr><th>O que aconteceu</th><th>O que fazer, nesta ordem</th></tr>
+<tr><td>Só abri a página</td><td>Feche, não baixe nada e apague a mensagem.</td></tr>
+<tr><td>Digitei uma senha</td><td>Troque a senha pelo site oficial, encerre as sessões abertas e ative a <a href="/blog/set25/posts-2fa">verificação em duas etapas</a>. Troque também onde ela era repetida.</td></tr>
+<tr><td>Informei o cartão</td><td>Bloqueie o cartão no aplicativo, conteste compras que não reconhece e peça outro.</td></tr>
+<tr><td>Fiz um PIX</td><td>Avise o banco na hora e peça o MED. O passo a passo está no guia de <a href="/blog/dez26/golpes-pix-fim-de-ano">golpes de PIX</a>.</td></tr>
+<tr><td>Instalei um aplicativo</td><td>Desligue a internet, desinstale o aplicativo e, de <strong>outro aparelho</strong>, troque as senhas e avise o banco. Se ele pediu permissão de acessibilidade, o mais seguro é restaurar o celular.</td></tr>
+</table></div>
+<p>Guarde prints e o número de quem enviou, registre boletim de ocorrência se houve prejuízo e denuncie a mensagem no próprio aplicativo. Isso ajuda a derrubar a página antes que outra pessoa caia.</p>
+
+<h2>Como treinar a família</h2>
+<p>Mostre o exemplo dos Correios para quem mora com você e pergunte: “de quem é este site?”. Cinco minutos lendo endereços de trás para a frente ensinam mais que uma lista de avisos. E combinem uma palavra secreta para pedidos de dinheiro, útil até contra áudio imitado.</p>
