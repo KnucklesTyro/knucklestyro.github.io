@@ -22,11 +22,12 @@
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog UtiliDigital" href="/feed.xml">
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=sf7p1c">
+<link rel="stylesheet" href="/assets/css/site.css?v=1wy2hnb">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENPY20Q61N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());window.UD_PAGE={"grupo":"ferramenta","ferramenta":"senhas","ferramentas":{"/consulta-cpf-cnpj":"cpf-cnpj","/consulta-cnpj":"cnpj","/consulta-cep":"cep","/gerador-qrcode":"qrcode","/qrcode-pix":"pix","/qrcode-whatsapp":"whatsapp","/gerador-senhas":"senhas","/formatador-json":"json","/formatador-xml":"xml","/pegar-cor-imagem":"cor-imagem","/upload-base64":"base64","/calculoDano":"rpg"}};gtag('config','G-ENPY20Q61N',{content_group:UD_PAGE.grupo,ferramenta:UD_PAGE.ferramenta});</script>
 <meta name="google-adsense-account" content="ca-pub-6490162172128434">
@@ -98,7 +99,7 @@
       <section class="section" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><div class="faq"><details open><summary>As senhas geradas são seguras?</summary><p>Sim. Usamos <code>crypto.getRandomValues</code>, o gerador de números aleatórios criptográfico do navegador — o mesmo tipo usado por gerenciadores de senha. E como tudo acontece no seu aparelho, ninguém (nem nós) vê a senha.</p></details><details><summary>Qual o tamanho ideal de uma senha?</summary><p>Para contas importantes, <strong>16 caracteres ou mais</strong> misturando letras maiúsculas, minúsculas, números e símbolos. O medidor mostra a entropia em bits: acima de 80 bits a senha é considerada muito forte.</p></details><details><summary>Para que serve “evitar caracteres parecidos”?</summary><p>Remove caracteres que se confundem, como <code>l</code>, <code>1</code>, <code>I</code>, <code>O</code> e <code>0</code>. Útil quando a senha vai ser lida ou digitada à mão, por exemplo de um papel ou em uma TV.</p></details><details><summary>Como vou lembrar de uma senha aleatória?</summary><p>Não precisa lembrar: guarde-a em um <strong>gerenciador de senhas</strong> (Bitwarden, 1Password, o do Google ou da Apple) e ative a <a href="/blog/set25/posts-2fa">verificação em duas etapas</a>. Assim você só memoriza uma senha mestra.</p></details></div></section>
     </div>
     <aside class="aside">
-  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado ou guardado.</div></div></div>
+  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado aos nossos servidores.</div></div></div>
   <div class="aside-card"><h3>Ferramentas relacionadas</h3><a class="rel" href="/upload-base64"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Base64</a><a class="rel" href="/gerador-qrcode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR Code</a><a class="rel" href="/consulta-cpf-cnpj"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>CPF e CNPJ</a></div>
   <div class="aside-card"><h3>Para ler</h3><a class="rel" href="/blog/set25/posts-criar-senhas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Senhas seguras: guia completo para criar, guardar e trocar</a><a class="rel" href="/blog/set25/posts-2fa"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Verificação em duas etapas (2FA): qual usar e como ativar em cada conta</a><a class="rel" href="/blog/set25/post-phishing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Phishing: como reconhecer mensagens e sites falsos (com exemplos)</a></div>
 </aside>
@@ -117,7 +118,7 @@
     <div class="foot-bottom"><span>© 2025–2026 UtiliDigital. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
   </div>
 </footer>
-<script src="/assets/js/app.js?v=sf7p1c" defer></script>
-<script src="/assets/js/senhas.js?v=sf7p1c" defer></script>
+<script src="/assets/js/app.js?v=1wy2hnb" defer></script>
+<script src="/assets/js/senhas.js?v=1wy2hnb" defer></script>
 </body>
 </html>

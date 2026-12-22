@@ -20,7 +20,23 @@
     $('wa-link-wrap').hidden = false;
     UD.show($('wa-result'), 'ok', 'Link pronto! Quem escanear o QR Code abre a conversa' + (msg ? ' com a mensagem já escrita.' : '.'));
     UDQR.setText(link);
-    UD.track('gerar_whatsapp');
+    if ($('wa-lembrar').checked) UD.save('whatsapp', { ddi: ddi, tel: $('wa-tel').value, msg: msg });
+    else UD.save('whatsapp', null);
+    UD.track('gerar_whatsapp', null, { lembrar: $('wa-lembrar').checked ? 'sim' : 'nao' });
+  });
+  var salvo = UD.load('whatsapp');
+  if (salvo && salvo.tel) {
+    $('wa-ddi').value = salvo.ddi || '55'; $('wa-tel').value = salvo.tel; $('wa-msg').value = salvo.msg || '';
+    $('wa-count').textContent = $('wa-msg').value.length;
+    $('wa-memo').hidden = false;
+    UD.track('memoria', 'whatsapp_preenchido');
+  }
+  $('wa-esquecer').addEventListener('click', function () {
+    UD.save('whatsapp', null);
+    $('wa-tel').value = ''; $('wa-msg').value = ''; $('wa-count').textContent = '0';
+    $('wa-lembrar').checked = false; $('wa-memo').hidden = true;
+    UD.toast('Seus dados foram apagados deste aparelho.');
+    UD.track('memoria', 'whatsapp_esquecido');
   });
   $('wa-copy').addEventListener('click', function () { UD.copy($('wa-link').textContent, 'Link copiado!'); });
 })();

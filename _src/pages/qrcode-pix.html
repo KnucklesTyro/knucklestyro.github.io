@@ -22,6 +22,7 @@
 ---
 <section class="panel">
   <form id="pix-form" novalidate>
+    <p class="memo" id="pix-memo" hidden>Preenchemos com os dados que você salvou neste aparelho. Agora é só pôr o valor. <button type="button" class="link-btn" id="pix-esquecer">Esquecer meus dados</button></p>
     <div class="grid-2">
       <div class="field"><label for="pix-tipo">Tipo de chave</label>
         <select class="input" id="pix-tipo"><option value="cpf">CPF ou CNPJ</option><option value="tel">Celular</option><option value="email">E-mail</option><option value="evp">Chave aleatória</option></select></div>
@@ -32,6 +33,7 @@
       <div class="field"><label for="pix-txid">Identificador <span class="hint">(opcional)</span></label><input class="input mono" id="pix-txid" maxlength="25" placeholder="PEDIDO123"><span class="hint">Letras e números, para você reconhecer o pagamento</span></div>
     </div>
     <div class="field"><label for="pix-desc">Mensagem <span class="hint">(opcional)</span></label><input class="input" id="pix-desc" maxlength="40" placeholder="Ex.: Pedido 123"></div>
+    <label class="check"><input type="checkbox" id="pix-lembrar" checked> Lembrar chave, nome e cidade neste aparelho <span class="hint">(fica só no seu navegador)</span></label>
     <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Gerar PIX</button>
   </form>
   <div class="result" id="pix-result" role="status"></div>

@@ -20,11 +20,13 @@
 ---
 <section class="panel">
   <form id="wa-form" novalidate>
+    <p class="memo" id="wa-memo" hidden>Preenchemos com o número e a mensagem que você salvou neste aparelho. <button type="button" class="link-btn" id="wa-esquecer">Esquecer meus dados</button></p>
     <div class="field"><label for="wa-tel">Seu número de WhatsApp</label>
       <div class="input-group"><select class="input" id="wa-ddi" style="max-width:120px" aria-label="Código do país"><option value="55">🇧🇷 +55</option><option value="351">🇵🇹 +351</option><option value="1">🇺🇸 +1</option><option value="54">🇦🇷 +54</option><option value="595">🇵🇾 +595</option><option value="598">🇺🇾 +598</option></select>
         <input class="input mono" id="wa-tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 98765-4321"></div></div>
     <div class="field"><label for="wa-msg">Mensagem pronta <span class="hint">(opcional · <span id="wa-count">0</span> caracteres)</span></label>
       <textarea class="input" id="wa-msg" rows="3" style="font-family:var(--font);min-height:90px" placeholder="Olá! Vim pelo site e gostaria de mais informações."></textarea></div>
+    <label class="check"><input type="checkbox" id="wa-lembrar" checked> Lembrar número e mensagem neste aparelho <span class="hint">(fica só no seu navegador)</span></label>
     <button class="btn" type="submit">Gerar link e QR Code</button>
   </form>
   <div class="result" id="wa-result" role="status"></div>

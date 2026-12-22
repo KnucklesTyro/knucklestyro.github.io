@@ -22,11 +22,12 @@
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog UtiliDigital" href="/feed.xml">
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=sf7p1c">
+<link rel="stylesheet" href="/assets/css/site.css?v=1wy2hnb">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENPY20Q61N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());window.UD_PAGE={"grupo":"ferramenta","ferramenta":"pix","ferramentas":{"/consulta-cpf-cnpj":"cpf-cnpj","/consulta-cnpj":"cnpj","/consulta-cep":"cep","/gerador-qrcode":"qrcode","/qrcode-pix":"pix","/qrcode-whatsapp":"whatsapp","/gerador-senhas":"senhas","/formatador-json":"json","/formatador-xml":"xml","/pegar-cor-imagem":"cor-imagem","/upload-base64":"base64","/calculoDano":"rpg"}};gtag('config','G-ENPY20Q61N',{content_group:UD_PAGE.grupo,ferramenta:UD_PAGE.ferramenta});</script>
 <meta name="google-adsense-account" content="ca-pub-6490162172128434">
@@ -64,6 +65,7 @@
     <div>
       <section class="panel">
   <form id="pix-form" novalidate>
+    <p class="memo" id="pix-memo" hidden>Preenchemos com os dados que você salvou neste aparelho. Agora é só pôr o valor. <button type="button" class="link-btn" id="pix-esquecer">Esquecer meus dados</button></p>
     <div class="grid-2">
       <div class="field"><label for="pix-tipo">Tipo de chave</label>
         <select class="input" id="pix-tipo"><option value="cpf">CPF ou CNPJ</option><option value="tel">Celular</option><option value="email">E-mail</option><option value="evp">Chave aleatória</option></select></div>
@@ -74,6 +76,7 @@
       <div class="field"><label for="pix-txid">Identificador <span class="hint">(opcional)</span></label><input class="input mono" id="pix-txid" maxlength="25" placeholder="PEDIDO123"><span class="hint">Letras e números, para você reconhecer o pagamento</span></div>
     </div>
     <div class="field"><label for="pix-desc">Mensagem <span class="hint">(opcional)</span></label><input class="input" id="pix-desc" maxlength="40" placeholder="Ex.: Pedido 123"></div>
+    <label class="check"><input type="checkbox" id="pix-lembrar" checked> Lembrar chave, nome e cidade neste aparelho <span class="hint">(fica só no seu navegador)</span></label>
     <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Gerar PIX</button>
   </form>
   <div class="result" id="pix-result" role="status"></div>
@@ -124,7 +127,7 @@
       <section class="section" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><div class="faq"><details open><summary>Por que não basta colocar a chave PIX num QR Code comum?</summary><p>Porque o aplicativo do banco não reconhece. O PIX exige um texto no padrão <strong>BR Code</strong> (EMV), com identificação do recebedor, cidade, moeda e um código de verificação (CRC). Este gerador monta exatamente esse texto — o mesmo que os bancos geram.</p></details><details><summary>O dinheiro passa pela UtiliDigital?</summary><p>Não. O código só contém os dados da sua chave; o pagamento vai direto do banco de quem paga para a sua conta. Nós não vemos, não intermediamos e não guardamos nada — o código é gerado no seu navegador.</p></details><details><summary>Qual a diferença entre PIX com valor e sem valor?</summary><p>Com valor, quem paga já vê o total preenchido (bom para cobranças específicas). Sem valor, o QR Code pode ser usado para sempre e a pessoa digita quanto vai pagar (bom para balcão, doações e cartazes).</p></details><details><summary>O QR Code PIX expira?</summary><p>Não. É um PIX <strong>estático</strong>, que vale enquanto a chave existir na sua conta. Se você trocar ou excluir a chave, gere um novo código.</p></details><details><summary>Preciso preencher nome e cidade exatamente como no banco?</summary><p>Não é obrigatório ser idêntico — o banco confirma o nome verdadeiro do titular da chave antes do pagamento. Mas use o seu nome ou o da empresa para o cliente reconhecer na hora. Acentos são removidos automaticamente, como exige o padrão.</p></details><details><summary>Como o cliente confere se o PIX é meu mesmo?</summary><p>Antes de confirmar, todo app de banco mostra o <strong>nome do recebedor</strong> e parte do documento. Oriente seus clientes a conferir — e faça você mesmo um teste de R$ 0,01 antes de divulgar o QR Code.</p></details></div></section>
     </div>
     <aside class="aside">
-  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado ou guardado.</div></div></div>
+  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado aos nossos servidores.</div></div></div>
   <div class="aside-card"><h3>Ferramentas relacionadas</h3><a class="rel" href="/qrcode-whatsapp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 10.5c.5 1.5 2 3 3.5 3.5l1-1 2 .8-.3 1.4c-3 .4-6.6-3.2-6.2-6.2l1.4-.3.8 2Z"/></svg>QR Code WhatsApp</a><a class="rel" href="/gerador-qrcode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR Code</a><a class="rel" href="/consulta-cnpj"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Consulta CNPJ</a></div>
   <div class="aside-card"><h3>Para ler</h3><a class="rel" href="/blog/dez26/golpes-pix-fim-de-ano"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Golpes de PIX no fim de ano: os 6 mais comuns e como não cair</a><a class="rel" href="/blog/out25/post-qrcode-com-logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>QR Code com logo: testamos até que tamanho ele continua funcionando</a></div>
 </aside>
@@ -143,9 +146,9 @@
     <div class="foot-bottom"><span>© 2025–2026 UtiliDigital. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
   </div>
 </footer>
-<script src="/assets/js/app.js?v=sf7p1c" defer></script>
+<script src="/assets/js/app.js?v=1wy2hnb" defer></script>
 <script src="/assets/js/vendor/qrcode-generator.min.js" defer></script>
-<script src="/assets/js/qr.js?v=sf7p1c" defer></script>
-<script src="/assets/js/pix.js?v=sf7p1c" defer></script>
+<script src="/assets/js/qr.js?v=1wy2hnb" defer></script>
+<script src="/assets/js/pix.js?v=1wy2hnb" defer></script>
 </body>
 </html>

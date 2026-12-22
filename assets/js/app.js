@@ -175,5 +175,88 @@
     });
   }
 
-  window.UD = { toast: toast, copy: copy, download: download, track: track, randInt: randInt, show: show, hide: hide, esc: esc, outputRow: outputRow, ICONS: ICONS };
+  // ---------- Memória no aparelho (localStorage; nada sai do navegador) ----------
+  function load(key, def) { try { var v = localStorage.getItem('ud-' + key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function save(key, val) { try { if (val == null) localStorage.removeItem('ud-' + key); else localStorage.setItem('ud-' + key, JSON.stringify(val)); } catch (e) {} }
+  // lista das últimas N consultas, sem repetir (a mais recente primeiro)
+  function remember(key, item, max) {
+    var list = load(key, []).filter(function (x) { return x.id !== item.id; });
+    list.unshift(item); save(key, list.slice(0, max || 6)); return list;
+  }
+  // chips "Últimas consultas" com botão de limpar
+  function recentList(el, key, onPick) {
+    if (!el) return;
+    var list = load(key, []);
+    if (!list.length) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="recent-head"><span class="label">Suas últimas consultas</span><button type="button" class="link-btn" data-recent-clear>Limpar</button></div>' +
+      '<div class="recent-list">' + list.map(function (x, i) { return '<button type="button" class="chip" data-recent="' + i + '">' + esc(x.label) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</button>'; }).join('') + '</div>' +
+      '<p class="hint">Guardado só neste aparelho, para você não precisar digitar de novo.</p>';
+    el.onclick = function (e) {
+      var c = e.target.closest('[data-recent-clear]');
+      if (c) { save(key, null); recentList(el, key, onPick); track('memoria', 'limpar_historico'); return; }
+      var b = e.target.closest('[data-recent]');
+      if (b) { track('memoria', 'usar_historico'); onPick(list[+b.getAttribute('data-recent')]); }
+    };
+  }
+
+  // ---------- App na tela inicial (PWA) ----------
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  if (standalone) {
+    try { if (!sessionStorage.getItem('ud-app-aberto')) { sessionStorage.setItem('ud-app-aberto', '1'); setTimeout(function () { track('app_aberto'); }, 0); } } catch (e) {}
+  }
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', function () { save('app-instalado', 1); hideInvite(); track('app_instalado'); });
+  var ua = navigator.userAgent || '';
+  var iosSafari = /iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV/.test(ua);
+  var inviteEl, invited = false;
+  function hideInvite() { if (inviteEl) inviteEl.classList.remove('show'); }
+  function maybeInvite() {
+    if (invited || standalone || load('app-instalado') || PG.grupo !== 'ferramenta') return;
+    if (Date.now() < (load('app-convite-ate') || 0)) return;
+    if (!installEvt && !iosSafari) return;
+    invited = true;
+    setTimeout(function () {
+      inviteEl = document.createElement('div');
+      inviteEl.className = 'install-card';
+      inviteEl.setAttribute('role', 'dialog');
+      inviteEl.setAttribute('aria-label', 'Adicionar a UtiliDigital à tela inicial');
+      inviteEl.innerHTML = '<img src="/assets/img/icon-192.png" alt="" width="44" height="44">' +
+        '<div class="install-txt"><strong>Deixe a UtiliDigital a um toque</strong><span>' +
+        (installEvt ? 'Adicione o ícone à tela inicial e abra suas ferramentas como um app, sem pesquisar de novo.'
+          : 'Toque em <b>Compartilhar</b> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> e depois em <b>Adicionar à Tela de Início</b>.') +
+        '</span></div><div class="install-act">' +
+        (installEvt ? '<button type="button" class="btn btn-sm" data-install-ok>Adicionar</button>' : '') +
+        '<button type="button" class="btn btn-ghost btn-sm" data-install-no>' + (installEvt ? 'Agora não' : 'Entendi') + '</button></div>';
+      document.body.appendChild(inviteEl);
+      requestAnimationFrame(function () { inviteEl.classList.add('show'); });
+      track('app_convite', 'exibido', { plataforma: installEvt ? 'android_pc' : 'iphone' });
+      inviteEl.addEventListener('click', function (e) {
+        if (e.target.closest('[data-install-ok]') && installEvt) {
+          var ev = installEvt; installEvt = null; hideInvite();
+          ev.prompt();
+          ev.userChoice.then(function (c) {
+            track('app_convite', c.outcome === 'accepted' ? 'aceito' : 'recusado_no_navegador');
+            if (c.outcome !== 'accepted') save('app-convite-ate', Date.now() + 14 * 864e5);
+          });
+        } else if (e.target.closest('[data-install-no]')) {
+          hideInvite(); save('app-convite-ate', Date.now() + 30 * 864e5);
+          track('app_convite', installEvt ? 'agora_nao' : 'entendi');
+        }
+      });
+    }, 1800);
+  }
+  // o convite aparece logo depois que a pessoa conseguiu o que veio buscar
+  var SUCESSO = /^(gerar_|pegar_cor$|copiar$|baixar$|validar_c)|^consulta_(cnpj|cep|endereco)$|^reparar_json$/;
+  var track0 = track;
+  track = function (action, label, extra) {
+    track0(action, label, extra);
+    if (SUCESSO.test(action) && !/erro|nao_encontrado|falhou/.test(String(label || ''))) maybeInvite();
+  };
+
+  window.UD = { toast: toast, copy: copy, download: download, track: function (a, l, x) { track(a, l, x); }, randInt: randInt, show: show, hide: hide, esc: esc, outputRow: outputRow, ICONS: ICONS, load: load, save: save, remember: remember, recentList: recentList };
 })();

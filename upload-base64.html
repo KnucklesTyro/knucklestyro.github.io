@@ -22,11 +22,12 @@
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog UtiliDigital" href="/feed.xml">
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=sf7p1c">
+<link rel="stylesheet" href="/assets/css/site.css?v=1wy2hnb">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENPY20Q61N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());window.UD_PAGE={"grupo":"ferramenta","ferramenta":"base64","ferramentas":{"/consulta-cpf-cnpj":"cpf-cnpj","/consulta-cnpj":"cnpj","/consulta-cep":"cep","/gerador-qrcode":"qrcode","/qrcode-pix":"pix","/qrcode-whatsapp":"whatsapp","/gerador-senhas":"senhas","/formatador-json":"json","/formatador-xml":"xml","/pegar-cor-imagem":"cor-imagem","/upload-base64":"base64","/calculoDano":"rpg"}};gtag('config','G-ENPY20Q61N',{content_group:UD_PAGE.grupo,ferramenta:UD_PAGE.ferramenta});</script>
 <meta name="google-adsense-account" content="ca-pub-6490162172128434">
@@ -127,7 +128,7 @@
       <section class="section" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><div class="faq"><details open><summary>Meus arquivos são enviados para algum servidor?</summary><p>Não. A leitura e a conversão usam APIs do próprio navegador (FileReader, TextEncoder). Você pode até desconectar a internet depois de abrir a página que a ferramenta continua funcionando.</p></details><details><summary>Qual a diferença entre “Data URI completo” e “Somente Base64”?</summary><p>O <strong>Data URI</strong> inclui o prefixo com o tipo do arquivo (<code>data:image/png;base64,...</code>) e pode ser usado direto em <code>&lt;img src&gt;</code> no HTML ou em <code>url()</code> no CSS. O <strong>somente Base64</strong> é só o conteúdo codificado, o formato que a maioria das APIs e campos JSON espera.</p></details><details><summary>Base64 é criptografia?</summary><p>Não. Base64 é só uma forma de representar dados binários como texto; qualquer pessoa decodifica. Nunca use Base64 para “esconder” senhas ou dados sensíveis.</p></details><details><summary>Por que o resultado fica maior que o arquivo?</summary><p>O Base64 usa 4 caracteres para cada 3 bytes, então o texto final fica cerca de 33% maior que o arquivo original.</p></details><details><summary>O que é Base64 URL-safe?</summary><p>Uma variação que troca <code>+</code> por <code>-</code> e <code>/</code> por <code>_</code> e remove o <code>=</code> do final, para o texto poder ir em URLs e nomes de arquivo. É o formato usado em tokens JWT.</p></details></div></section>
     </div>
     <aside class="aside">
-  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado ou guardado.</div></div></div>
+  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Privado por padrão</strong><br>Tudo é processado no seu navegador. Nada do que você digita é enviado aos nossos servidores.</div></div></div>
   <div class="aside-card"><h3>Ferramentas relacionadas</h3><a class="rel" href="/gerador-senhas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>Gerador de senhas</a><a class="rel" href="/gerador-qrcode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>QR Code</a><a class="rel" href="/consulta-cpf-cnpj"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>CPF e CNPJ</a></div>
   <div class="aside-card"><h3>Para ler</h3><a class="rel" href="/blog/set25/post-base64"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Base64: o que é, quando usar e quando evitar (com exemplos)</a></div>
 </aside>
@@ -146,7 +147,7 @@
     <div class="foot-bottom"><span>© 2025–2026 UtiliDigital. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
   </div>
 </footer>
-<script src="/assets/js/app.js?v=sf7p1c" defer></script>
-<script src="/assets/js/base64.js?v=sf7p1c" defer></script>
+<script src="/assets/js/app.js?v=1wy2hnb" defer></script>
+<script src="/assets/js/base64.js?v=1wy2hnb" defer></script>
 </body>
 </html>

@@ -57,11 +57,16 @@
     UD.show($('cep-result'), 'info', '<span class="spinner"></span> Buscando…');
     porCep(cep).then(function (d) {
       UD.hide($('cep-result')); $('cep-out').innerHTML = card(d); UD.track('consulta_cep', 'ok');
+      UD.remember('cep-hist', { id: cep, label: fmtCep(cep), sub: [d.rua, d.cidade && d.cidade + '/' + d.uf].filter(Boolean).join(' · ') });
+      UD.recentList($('cep-recent'), 'cep-hist', pickCep);
     }).catch(function (err) {
       UD.show($('cep-result'), err.notFound ? 'warn' : 'bad', err.notFound ? 'CEP não encontrado. Confira os números ou busque pelo endereço.' : 'O serviço de CEP não respondeu. Tente de novo em instantes.');
       UD.track('consulta_cep', err.notFound ? 'nao_encontrado' : 'erro');
     });
   });
+
+  function pickCep(x) { inp.value = fmtCep(x.id); $('cep-form').requestSubmit ? $('cep-form').requestSubmit() : $('cep-form').dispatchEvent(new Event('submit')); }
+  UD.recentList($('cep-recent'), 'cep-hist', pickCep);
 
   $('end-form').addEventListener('submit', function (e) {
     e.preventDefault();

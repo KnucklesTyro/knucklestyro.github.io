@@ -22,11 +22,12 @@
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog UtiliDigital" href="/feed.xml">
 <script>(function(){try{var t=localStorage.getItem('ud-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=sf7p1c">
+<link rel="stylesheet" href="/assets/css/site.css?v=1wy2hnb">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENPY20Q61N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());window.UD_PAGE={"grupo":"ferramenta","ferramenta":"cnpj","ferramentas":{"/consulta-cpf-cnpj":"cpf-cnpj","/consulta-cnpj":"cnpj","/consulta-cep":"cep","/gerador-qrcode":"qrcode","/qrcode-pix":"pix","/qrcode-whatsapp":"whatsapp","/gerador-senhas":"senhas","/formatador-json":"json","/formatador-xml":"xml","/pegar-cor-imagem":"cor-imagem","/upload-base64":"base64","/calculoDano":"rpg"}};gtag('config','G-ENPY20Q61N',{content_group:UD_PAGE.grupo,ferramenta:UD_PAGE.ferramenta});</script>
 <meta name="google-adsense-account" content="ca-pub-6490162172128434">
@@ -69,6 +70,7 @@
         <button class="btn" type="submit" id="cnpj-q-btn"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Consultar</button></div>
       <span class="hint">Dica: o CNPJ costuma estar no rodapé de lojas online, na nota fiscal e no comprovante do PIX.</span></div>
   </form>
+  <div class="recent" id="cnpj-recent" hidden></div>
   <div class="result" id="cnpj-q-result" role="status"></div>
   <div id="cnpj-q-out" aria-live="polite"></div>
 </section>
@@ -94,7 +96,7 @@
       <section class="section" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><div class="faq"><details open><summary>A consulta de CNPJ é gratuita?</summary><p>Sim, sem limite de uso razoável e sem cadastro. Os dados de CNPJ são públicos por lei e vêm da base aberta da Receita Federal.</p></details><details><summary>De onde vêm os dados?</summary><p>Da base pública de CNPJ da Receita Federal, acessada pela <a href="https://brasilapi.com.br" target="_blank" rel="noopener">BrasilAPI</a> (projeto aberto) e, se ela estiver fora do ar, pela CNPJ.ws. A Receita atualiza essa base periodicamente, então mudanças muito recentes podem levar alguns dias para aparecer.</p></details><details><summary>O que significa situação cadastral “Ativa”, “Inapta” ou “Baixada”?</summary><p><strong>Ativa</strong>: a empresa está regular no cadastro. <strong>Suspensa</strong>: há pendência temporária. <strong>Inapta</strong>: deixou de entregar declarações obrigatórias. <strong>Baixada</strong>: a empresa foi encerrada. Desconfie de quem vende ou cobra usando um CNPJ que não está ativo.</p></details><details><summary>Como usar a consulta para saber se uma loja é confiável?</summary><p>Confira se o CNPJ mostrado no rodapé do site existe, está <strong>ativo</strong>, tem uma atividade compatível com o que a loja vende e não foi aberto há poucas semanas. Depois compare a razão social com o nome que aparece no PIX ou no boleto. Veja mais dicas no <a href="/blog">nosso blog</a>.</p></details><details><summary>Consigo consultar CPF da mesma forma?</summary><p>Não. Dados de CPF são pessoais e protegidos pela LGPD; não existe consulta pública de nome por CPF. Você pode apenas <a href="/consulta-cpf-cnpj">validar se o número de CPF é válido</a>.</p></details></div></section>
     </div>
     <aside class="aside">
-  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Consulta em fonte pública</strong><br>Os dados vêm de bases públicas oficiais. Não guardamos o que você pesquisa.</div></div></div>
+  <div class="aside-card"><div class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><strong>Consulta em fonte pública</strong><br>Os dados vêm de bases públicas oficiais. O que você pesquisa não fica guardado em nossos servidores.</div></div></div>
   <div class="aside-card"><h3>Ferramentas relacionadas</h3><a class="rel" href="/consulta-cpf-cnpj"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>CPF e CNPJ</a><a class="rel" href="/consulta-cep"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Consulta CEP</a><a class="rel" href="/qrcode-pix"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 4.2 4.2a2 2 0 0 0 1.4.6h.9l-3.7 3.7a2.5 2.5 0 0 1-3.6 0L7.5 7.3h.9a2 2 0 0 0 1.4-.6Z"/><path d="m12 21.5-4.2-4.2a2 2 0 0 0-1.4-.6h-.9l3.7-3.7a2.5 2.5 0 0 1 3.6 0l3.7 3.7h-.9a2 2 0 0 0-1.4.6Z"/><path d="M4 9.5 2.5 12 4 14.5M20 9.5l1.5 2.5-1.5 2.5"/></svg>QR Code PIX</a></div>
   <div class="aside-card"><h3>Para ler</h3><a class="rel" href="/blog/dez26/como-saber-se-loja-online-e-confiavel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Como saber se uma loja online é confiável: 8 verificações antes de comprar</a><a class="rel" href="/blog/dez26/golpes-pix-fim-de-ano"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Golpes de PIX no fim de ano: os 6 mais comuns e como não cair</a><a class="rel" href="/blog/set25/post-phishing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Phishing: como reconhecer mensagens e sites falsos (com exemplos)</a></div>
 </aside>
@@ -113,7 +115,7 @@
     <div class="foot-bottom"><span>© 2025–2026 UtiliDigital. Todos os direitos reservados.</span><span>Feito no Brasil · ferramentas que rodam no seu navegador</span></div>
   </div>
 </footer>
-<script src="/assets/js/app.js?v=sf7p1c" defer></script>
-<script src="/assets/js/consulta-cnpj.js?v=sf7p1c" defer></script>
+<script src="/assets/js/app.js?v=1wy2hnb" defer></script>
+<script src="/assets/js/consulta-cnpj.js?v=1wy2hnb" defer></script>
 </body>
 </html>

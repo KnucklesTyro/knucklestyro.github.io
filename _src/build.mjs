@@ -142,6 +142,7 @@ ${o.published ? `<meta property="article:published_time" content="${o.published}
 <meta property="article:modified_time" content="${o.modified}">` : ''}
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Blog ${NAME}" href="/feed.xml">
@@ -224,7 +225,7 @@ function relatedAside(o) {
   const rel = (o.related || TOOLS.filter(x => x.cat === t?.cat && x.id !== o.tool).map(x => x.id)).map(id => toolById[id]).filter(Boolean).slice(0, 4);
   const posts = (o.relatedPosts || []).map(p => POSTS.find(x => x.path === p)).filter(Boolean).filter(isLive);
   return `<aside class="aside">
-  <div class="aside-card"><div class="privacy-note">${icon('lock')}<div><strong>${o.online ? 'Consulta em fonte pública' : 'Privado por padrão'}</strong><br>${o.online ? 'Os dados vêm de bases públicas oficiais. Não guardamos o que você pesquisa.' : 'Tudo é processado no seu navegador. Nada do que você digita é enviado ou guardado.'}</div></div></div>
+  <div class="aside-card"><div class="privacy-note">${icon('lock')}<div><strong>${o.online ? 'Consulta em fonte pública' : 'Privado por padrão'}</strong><br>${o.online ? 'Os dados vêm de bases públicas oficiais. O que você pesquisa não fica guardado em nossos servidores.' : 'Tudo é processado no seu navegador. Nada do que você digita é enviado aos nossos servidores.'}</div></div></div>
   ${rel.length ? `<div class="aside-card"><h3>Ferramentas relacionadas</h3>${rel.map(r => `<a class="rel" href="${url(r.path)}">${icon(r.icon)}${r.short}</a>`).join('')}</div>` : ''}
   ${posts.length ? `<div class="aside-card"><h3>Para ler</h3>${posts.map(p => `<a class="rel" href="${url(p.path)}">${icon('book')}${esc(p.title)}</a>`).join('')}</div>` : ''}
 </aside>`;
@@ -520,7 +521,37 @@ Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
 `;
-const MANIFEST = JSON.stringify({ name: NAME, short_name: NAME, lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: '#f6f7fb', theme_color: '#1f6feb', icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2);
+// App na tela inicial: atalhos (toque longo no ícone) para as ferramentas mais usadas
+const SHORTCUTS = ['pix', 'cnpj', 'qrcode', 'cep'].map(id => toolById[id]).map(t => ({ name: t.short, short_name: t.short, description: t.desc, url: url(t.path), icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }] }));
+const MANIFEST = JSON.stringify({
+  id: '/', name: `${NAME}: ferramentas online grátis`, short_name: NAME, description: 'PIX copia e cola, QR Code, consulta CNPJ e CEP, CPF/CNPJ, senhas e mais. Grátis e sem cadastro.',
+  lang: 'pt-BR', dir: 'ltr', start_url: '/', scope: '/', display: 'standalone', background_color: '#f6f7fb', theme_color: '#1f6feb', categories: ['utilities', 'productivity', 'business'],
+  icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }],
+  shortcuts: SHORTCUTS,
+}, null, 2);
+// Service worker próprio (substitui o antigo do Monetag): abre as páginas já visitadas mesmo sem internet.
+// Páginas: rede primeiro, cópia guardada se cair. Arquivos do site: cópia guardada, atualizada em segundo plano.
+const SW = () => `/* UtiliDigital — gerado por _src/build.mjs. Versão ${VERSION} */
+const CACHE = 'ud-${VERSION}';
+const BASE = ['/', '/assets/css/site.css?v=${VERSION}', '/assets/js/app.js?v=${VERSION}', '/assets/img/icon-192.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; })
+      .catch(() => caches.match(r).then(m => m || caches.match('/'))));
+    return;
+  }
+  if (u.pathname.startsWith('/assets/')) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(r).then(m => {
+      const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => m || Response.error());
+      return m || net;
+    })));
+  }
+});
+`;
 
 // ---------------------------------------------------------------- execução
 const VERSION = (() => {
@@ -547,6 +578,7 @@ out.set('robots.txt', ROBOTS);
 if (CONFIG.indexNowKey) out.set(`${CONFIG.indexNowKey}.txt`, CONFIG.indexNowKey);
 if (ADSENSE) out.set('ads.txt', `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 out.set('manifest.webmanifest', MANIFEST);
+out.set('sw.js', SW());
 
 // checagem de links internos
 const known = new Set([...out.keys()].map(k => '/' + k.replace(/\.html$/, '').replace(/^index$/, '')));

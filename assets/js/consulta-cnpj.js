@@ -122,12 +122,16 @@
     history.replaceState(null, '', '?cnpj=' + c);
     consulta(c).then(function (d) {
       UD.hide(res); render(d); UD.track('consulta_cnpj', 'ok');
+      UD.remember('cnpj-hist', { id: c, label: titulo(d.fantasia || d.razao || mask(c)), sub: mask(c) + (d.situacao ? ' · ' + titulo(d.situacao) : '') });
+      UD.recentList($('cnpj-recent'), 'cnpj-hist', pick);
     }).catch(function (err) {
       if (err.notFound) UD.show(res, 'warn', 'CNPJ não encontrado na base pública da Receita. Ele pode ser muito recente ou não existir.');
       else UD.show(res, 'bad', 'O serviço de consulta não respondeu agora. Tente de novo em alguns segundos.');
       UD.track('consulta_cnpj', err.notFound ? 'nao_encontrado' : 'erro');
     }).then(function () { btn.disabled = false; btn.innerHTML = label; });
   });
+  function pick(x) { input.value = mask(x.id); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); }
+  UD.recentList($('cnpj-recent'), 'cnpj-hist', pick);
   var qs = new URLSearchParams(location.search).get('cnpj');
   if (qs) { input.value = mask(qs); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); }
 })();

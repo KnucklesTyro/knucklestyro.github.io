@@ -86,7 +86,25 @@
     $('pix-code-wrap').hidden = false;
     UD.show($('pix-result'), 'ok', 'PIX gerado' + (valor ? ' no valor de <strong>R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + '</strong>' : ' (valor livre: quem paga digita o valor)') + '. Faça um teste pagando R$ 0,01 antes de divulgar.');
     UDQR.setText(code);
-    UD.track('gerar_pix', tipo);
+    if ($('pix-lembrar').checked) UD.save('pix', { tipo: tipo, chave: $('pix-chave').value.trim(), nome: $('pix-nome').value.trim(), cidade: $('pix-cidade').value.trim() });
+    else UD.save('pix', null);
+    UD.track('gerar_pix', tipo, { lembrar: $('pix-lembrar').checked ? 'sim' : 'nao' });
+  });
+  // dados salvos neste aparelho: na próxima visita é só digitar o valor
+  var salvo = UD.load('pix');
+  if (salvo && salvo.chave) {
+    $('pix-tipo').value = salvo.tipo || 'cpf';
+    $('pix-chave').placeholder = PH[$('pix-tipo').value];
+    $('pix-chave').value = salvo.chave; $('pix-nome').value = salvo.nome || ''; $('pix-cidade').value = salvo.cidade || '';
+    $('pix-memo').hidden = false;
+    UD.track('memoria', 'pix_preenchido');
+  }
+  $('pix-esquecer').addEventListener('click', function () {
+    UD.save('pix', null);
+    $('pix-chave').value = ''; $('pix-nome').value = ''; $('pix-cidade').value = '';
+    $('pix-lembrar').checked = false; $('pix-memo').hidden = true;
+    UD.toast('Seus dados foram apagados deste aparelho.');
+    UD.track('memoria', 'pix_esquecido');
   });
   $('pix-copy').addEventListener('click', function () { UD.copy($('pix-code').textContent, 'Código PIX copiado!'); });
 

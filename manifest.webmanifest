@@ -1,21 +1,86 @@
 {
-  "name": "UtiliDigital",
+  "id": "/",
+  "name": "UtiliDigital: ferramentas online grátis",
   "short_name": "UtiliDigital",
+  "description": "PIX copia e cola, QR Code, consulta CNPJ e CEP, CPF/CNPJ, senhas e mais. Grátis e sem cadastro.",
   "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#1f6feb",
+  "categories": [
+    "utilities",
+    "productivity",
+    "business"
+  ],
   "icons": [
     {
       "src": "/assets/img/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/assets/img/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "QR Code PIX",
+      "short_name": "QR Code PIX",
+      "description": "Crie o código PIX copia e cola e o QR Code oficial, com ou sem valor.",
+      "url": "/qrcode-pix",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Consulta CNPJ",
+      "short_name": "Consulta CNPJ",
+      "description": "Razão social, situação na Receita, endereço, atividade e sócios de qualquer empresa.",
+      "url": "/consulta-cnpj",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "QR Code",
+      "short_name": "QR Code",
+      "description": "QR Code personalizado com suas cores e logo. Baixe em PNG de alta resolução ou SVG.",
+      "url": "/gerador-qrcode",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Consulta CEP",
+      "short_name": "Consulta CEP",
+      "description": "Descubra o endereço de um CEP ou o CEP de uma rua, com DDD e código IBGE.",
+      "url": "/consulta-cep",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
