@@ -1,6 +1,6 @@
-/* UtiliDigital — gerado por _src/build.mjs. Versão 1wy2hnb */
-const CACHE = 'ud-1wy2hnb';
-const BASE = ['/', '/assets/css/site.css?v=1wy2hnb', '/assets/js/app.js?v=1wy2hnb', '/assets/img/icon-192.png'];
+/* UtiliDigital — gerado por _src/build.mjs. Versão qbek9b */
+const CACHE = 'ud-qbek9b';
+const BASE = ['/', '/assets/css/site.css?v=qbek9b', '/assets/js/app.js?v=qbek9b', '/assets/img/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

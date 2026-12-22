@@ -530,3 +530,12 @@ input[type="file"]::file-selector-button {
 .install-txt .icon { width: 15px; height: 15px; vertical-align: -2px; }
 .install-act { display: flex; flex-direction: column; gap: 6px; flex: none; }
 @media (max-width: 480px) { .install-card { flex-wrap: wrap; } .install-act { flex-direction: row; width: 100%; } .install-act .btn { flex: 1; } }
+.install-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 600 .9rem var(--font); cursor: pointer; text-align: left; }
+.install-link:hover { border-color: var(--brand); color: var(--brand-ink); }
+.install-link small { display: block; font-weight: 500; font-size: .78rem; color: var(--muted); }
+.install-link .icon, .nav-install .icon { width: 18px; height: 18px; color: var(--brand); }
+.install-link[hidden], .nav-install[hidden] { display: none; }
+.nav-install { display: none; }
+@media (max-width: 860px) { .nav-install:not([hidden]) { display: flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-ink); border: 0; border-radius: 10px; padding: 12px 14px; font: 600 1rem var(--font); cursor: pointer; } }
+/* com o menu do celular aberto, o desfoque do cabeçalho prendia o menu à altura do cabeçalho */
+@media (max-width: 860px) { body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); } }

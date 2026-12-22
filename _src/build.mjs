@@ -174,6 +174,7 @@ function header(active) {
       <a href="/qrcode-pix"${cur('qrcode-pix')}>PIX</a>
       <a href="/blog"${cur('blog')}>Blog</a>
       <a href="/contato"${cur('contato')}>Contato</a>
+      <button type="button" class="nav-install" data-install hidden>${icon('download')}Instalar app</button>
       <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Alternar tema claro/escuro">${icon('sun', 'sun')}${icon('moon', 'moon')}</button>
     </nav>
     <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Alternar tema claro/escuro" style="margin-left:auto" data-mobile-only>${icon('sun', 'sun')}${icon('moon', 'moon')}</button>
@@ -188,7 +189,8 @@ function footer() {
   <div class="wrap">
     <div class="foot-grid">
       <div><a class="brand" href="/">${LOGO}<span>Utili<b>Digital</b></span></a>
-        <p class="about">Ferramentas online gratuitas para o dia a dia: documentos, PIX, QR Code e segurança. Sem cadastro, direto no navegador.</p></div>
+        <p class="about">Ferramentas online gratuitas para o dia a dia: documentos, PIX, QR Code e segurança. Sem cadastro, direto no navegador.</p>
+        <button type="button" class="install-link" data-install hidden>${icon('download')}<span>Instalar como app<small>Ícone na tela inicial, sem loja e grátis</small></span></button></div>
       ${col('Ferramentas', TOOLS.slice(0, 6).map(t => [url(t.path), t.short]))}
       ${col('Mais', [['/pegar-cor-imagem', 'Cor da imagem'], ['/formatador-json', 'Formatador JSON'], ['/formatador-xml', 'Formatador XML'], ['/gerador-senhas', 'Gerador de senhas'], ['/upload-base64', 'Conversor Base64'], ['/blog', 'Blog'], ['/feed.xml', 'RSS do blog']])}
       ${col('Institucional', [['/sobre', 'Sobre'], ['/contato', 'Contato'], ['/politica-privacidade', 'Política de Privacidade'], ['/termos-uso', 'Termos de Uso']])}

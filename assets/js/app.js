@@ -209,46 +209,66 @@
     try { if (!sessionStorage.getItem('ud-app-aberto')) { sessionStorage.setItem('ud-app-aberto', '1'); setTimeout(function () { track('app_aberto'); }, 0); } } catch (e) {}
   }
   var installEvt = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
-  window.addEventListener('appinstalled', function () { save('app-instalado', 1); hideInvite(); track('app_instalado'); });
   var ua = navigator.userAgent || '';
   var iosSafari = /iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV/.test(ua);
+  // botões fixos "Instalar app" (rodapé e menu): só aparecem quando o aparelho permite instalar
+  function installButtons(show) {
+    document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = !show; });
+  }
+  if (!standalone && iosSafari) installButtons(true);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; if (!standalone) installButtons(true); });
+  window.addEventListener('appinstalled', function () { save('app-instalado', 1); hideInvite(); installButtons(false); track('app_instalado'); });
   var inviteEl, invited = false;
   function hideInvite() { if (inviteEl) inviteEl.classList.remove('show'); }
+  function askBrowser(origem) {
+    var ev = installEvt; installEvt = null; hideInvite();
+    ev.prompt();
+    ev.userChoice.then(function (c) {
+      track('app_convite', c.outcome === 'accepted' ? 'aceito' : 'recusado_no_navegador', { origem: origem });
+      if (c.outcome === 'accepted') installButtons(false);
+      else if (origem === 'convite') save('app-convite-ate', Date.now() + 14 * 864e5);
+    });
+  }
+  function showCard(origem) {
+    if (inviteEl) inviteEl.remove();
+    inviteEl = document.createElement('div');
+    inviteEl.className = 'install-card';
+    inviteEl.setAttribute('role', 'dialog');
+    inviteEl.setAttribute('aria-label', 'Adicionar a UtiliDigital à tela inicial');
+    inviteEl.innerHTML = '<img src="/assets/img/icon-192.png" alt="" width="44" height="44">' +
+      '<div class="install-txt"><strong>Deixe a UtiliDigital a um toque</strong><span>' +
+      (installEvt ? 'Adicione o ícone à tela inicial e abra suas ferramentas como um app, sem pesquisar de novo.'
+        : 'Toque em <b>Compartilhar</b> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> e depois em <b>Adicionar à Tela de Início</b>.') +
+      '</span></div><div class="install-act">' +
+      (installEvt ? '<button type="button" class="btn btn-sm" data-install-ok>Adicionar</button>' : '') +
+      '<button type="button" class="btn btn-ghost btn-sm" data-install-no>' + (installEvt ? 'Agora não' : 'Entendi') + '</button></div>';
+    document.body.appendChild(inviteEl);
+    requestAnimationFrame(function () { inviteEl.classList.add('show'); });
+    track('app_convite', 'exibido', { plataforma: installEvt ? 'android_pc' : 'iphone', origem: origem });
+    inviteEl.addEventListener('click', function (e) {
+      if (e.target.closest('[data-install-ok]') && installEvt) askBrowser(origem);
+      else if (e.target.closest('[data-install-no]')) {
+        hideInvite();
+        if (origem === 'convite') save('app-convite-ate', Date.now() + 30 * 864e5);
+        track('app_convite', installEvt ? 'agora_nao' : 'entendi', { origem: origem });
+      }
+    });
+  }
+  // clique no botão fixo: pede direto ao navegador (ou mostra o passo a passo no iPhone)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-install]');
+    if (!b) return;
+    document.body.classList.remove('menu-open');
+    var origem = b.closest('footer') ? 'rodape' : 'menu';
+    if (installEvt) { track('app_convite', 'exibido', { plataforma: 'android_pc', origem: origem }); askBrowser(origem); }
+    else showCard(origem);
+  });
   function maybeInvite() {
     if (invited || standalone || load('app-instalado') || PG.grupo !== 'ferramenta') return;
     if (Date.now() < (load('app-convite-ate') || 0)) return;
     if (!installEvt && !iosSafari) return;
     invited = true;
-    setTimeout(function () {
-      inviteEl = document.createElement('div');
-      inviteEl.className = 'install-card';
-      inviteEl.setAttribute('role', 'dialog');
-      inviteEl.setAttribute('aria-label', 'Adicionar a UtiliDigital à tela inicial');
-      inviteEl.innerHTML = '<img src="/assets/img/icon-192.png" alt="" width="44" height="44">' +
-        '<div class="install-txt"><strong>Deixe a UtiliDigital a um toque</strong><span>' +
-        (installEvt ? 'Adicione o ícone à tela inicial e abra suas ferramentas como um app, sem pesquisar de novo.'
-          : 'Toque em <b>Compartilhar</b> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> e depois em <b>Adicionar à Tela de Início</b>.') +
-        '</span></div><div class="install-act">' +
-        (installEvt ? '<button type="button" class="btn btn-sm" data-install-ok>Adicionar</button>' : '') +
-        '<button type="button" class="btn btn-ghost btn-sm" data-install-no>' + (installEvt ? 'Agora não' : 'Entendi') + '</button></div>';
-      document.body.appendChild(inviteEl);
-      requestAnimationFrame(function () { inviteEl.classList.add('show'); });
-      track('app_convite', 'exibido', { plataforma: installEvt ? 'android_pc' : 'iphone' });
-      inviteEl.addEventListener('click', function (e) {
-        if (e.target.closest('[data-install-ok]') && installEvt) {
-          var ev = installEvt; installEvt = null; hideInvite();
-          ev.prompt();
-          ev.userChoice.then(function (c) {
-            track('app_convite', c.outcome === 'accepted' ? 'aceito' : 'recusado_no_navegador');
-            if (c.outcome !== 'accepted') save('app-convite-ate', Date.now() + 14 * 864e5);
-          });
-        } else if (e.target.closest('[data-install-no]')) {
-          hideInvite(); save('app-convite-ate', Date.now() + 30 * 864e5);
-          track('app_convite', installEvt ? 'agora_nao' : 'entendi');
-        }
-      });
-    }, 1800);
+    setTimeout(function () { if (installEvt || iosSafari) showCard('convite'); }, 1800);
   }
   // o convite aparece logo depois que a pessoa conseguiu o que veio buscar
   var SUCESSO = /^(gerar_|pegar_cor$|copiar$|baixar$|validar_c)|^consulta_(cnpj|cep|endereco)$|^reparar_json$/;
