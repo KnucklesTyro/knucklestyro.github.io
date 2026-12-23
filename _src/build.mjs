@@ -547,10 +547,11 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.pathname.startsWith('/assets/')) {
-    e.respondWith(caches.open(CACHE).then(c => c.match(r).then(m => {
-      const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => m || Response.error());
-      return m || net;
-    })));
+    // Rede primeiro: o cache só entra sem internet, então uma cópia ruim nunca quebra a página.
+    e.respondWith(fetch(r).then(res => {
+      if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }
+      return res;
+    }).catch(() => caches.match(r).then(m => m || Response.error())));
   }
 });
 `;
