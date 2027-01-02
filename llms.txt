@@ -30,6 +30,7 @@ Contato: contato.utilidigital@gmail.com
 
 ## Blog
 
+- [Como descobrir o código da cor de um logotipo (HEX, RGB e CMYK)](https://utilidigital.com.br/blog/jan27/codigo-da-cor-de-um-logotipo): Perdeu o arquivo original da marca? Veja como achar o código exato da cor a partir de uma imagem, evitar o erro do JPG e saber qual código mandar para cada lugar.
 - [Como descobrir o CEP certo de um endereço (e por que o CEP errado atrasa a entrega)](https://utilidigital.com.br/blog/dez26/como-descobrir-cep-endereco): Entenda como o CEP funciona, por que uma mesma rua pode ter mais de um, como achar o CEP pelo endereço e o que fazer quando a cidade tem CEP único.
 - [Como ler o XML da nota fiscal (NF-e): o que significa cada parte](https://utilidigital.com.br/blog/dez26/como-ler-xml-nota-fiscal): Recebeu o XML de uma NF-e e não entende nada? Veja como abrir o arquivo, onde ficam emitente, produtos, impostos e valor total, e o que significa cada número da chave de acesso.
 - [Como receber PIX com QR Code sem maquininha (e com o valor já preenchido)](https://utilidigital.com.br/blog/dez26/receber-pix-qr-code-sem-maquininha): Feira de Natal, freela, vaquinha ou pequeno comércio: veja como criar um QR Code PIX grátis, com ou sem valor, imprimir e evitar os erros mais comuns.
